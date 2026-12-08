@@ -277,9 +277,8 @@ def page(lang, slug, title, description, body, nav_slug=None):
 <link rel="manifest" href="/mubarmeg/site.webmanifest">
 <link rel="alternate" hreflang="en" href="{site}{alt_en}">
 <link rel="alternate" hreflang="ar" href="{site}{alt_ar}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/mubarmeg/assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v={v}">
 <link rel="stylesheet" href="/mubarmeg/assets/site.css?v={v}">
 </head>
 <body>
