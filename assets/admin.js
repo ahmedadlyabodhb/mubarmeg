@@ -21,7 +21,7 @@
       linkbad: 'That did not save. The link may have expired, or the password is the same as the old one. Ask for a new link and try a different password.',
       load: 'Could not load the messages.', loadRetry: 'Try again',
       deleted: 'Message deleted.', deleteFail: 'That did not delete. Try again.',
-      marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.',
+      marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleSettings: 'Settings',
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
       total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests',
@@ -58,7 +58,7 @@
       saveEmail: 'Change the email', emailSent: 'Confirmation sent. Check both inboxes.', emailFail: 'That did not send. Try again.',
       setPassword: 'Password', newPassword: 'New password', repeatPassword: 'Repeat the new password', savePassword: 'Save the password',
       passwordSaved: 'Password saved.', passwordFail: 'That did not save. Try a longer password.',
-      setNotify: 'Notifications', notifyHint: 'Show a browser notification and a toast when a new message arrives. The dashboard checks every minute.',
+      setNotify: 'Notifications', notifyToggle: 'Notify me about new messages', themeLabel: 'Theme', notifyHint: 'Show a browser notification and a toast when a new message arrives. The dashboard checks every minute.',
       notifyOn: 'Notifications are on.', notifyOff: 'Notifications are off.', notifyDenied: 'The browser blocked notifications for this site.',
       appearance: 'Appearance', themeDark: 'Dark', themeLight: 'Light',
       languageLabel: 'Language', langHint: 'The dashboard in the other language.',
@@ -79,7 +79,7 @@
       linkbad: 'محصلش. ممكن اللينك انتهت صلاحيته، أو الباسورد هو نفسه القديم. اطلب لينك جديد وجرب باسورد مختلف.',
       load: 'الرسايل مجابتش.', loadRetry: 'جرب تاني',
       deleted: 'الرسالة اتمسحت.', deleteFail: 'مش اتمسحت. جرب تاني.',
-      marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.',
+      marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleSettings: 'الإعدادات',
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
       total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات',
@@ -116,7 +116,7 @@
       saveEmail: 'غيّر الإيميل', emailSent: 'اتبعت لينك التأكيد. بص على الإيميلين.', emailFail: 'مش اتبعت. جرب تاني.',
       setPassword: 'الباسورد', newPassword: 'الباسورد الجديد', repeatPassword: 'كرر الباسورد الجديد', savePassword: 'احفظ الباسورد',
       passwordSaved: 'الباسورد اتحفظ.', passwordFail: 'محصلش. جرب باسورد أطول.',
-      setNotify: 'الإشعارات', notifyHint: 'إشعار من المتصفح ورسالة صغيرة أول ما رسالة جديدة توصل. الدشبورد بيتأكد كل دقيقة.',
+      setNotify: 'الإشعارات', notifyToggle: 'بلّغني أول ما رسالة جديدة توصل', themeLabel: 'الوضع', notifyHint: 'إشعار من المتصفح ورسالة صغيرة أول ما رسالة جديدة توصل. الدشبورد بيتأكد كل دقيقة.',
       notifyOn: 'الإشعارات شغالة.', notifyOff: 'الإشعارات مقفولة.', notifyDenied: 'المتصفح رفض الإشعارات للموقع ده.',
       appearance: 'الشكل', themeDark: 'غامق', themeLight: 'فاتح',
       languageLabel: 'اللغة', langHint: 'الدشبورد باللغة التانية.',
@@ -356,7 +356,7 @@
       if (res && res.error) { toast(COPY.markFail, false); return; }
       state.pendingLogIds = [id];
       logEvent('note', text.slice(0, 120));
-      toast(COPY.saved, true);
+      toast(COPY.savedMsg, true);
       loadDetail(id);
     }, function () { toast(COPY.markFail, false); });
   }
@@ -716,11 +716,11 @@
       '<input class="input" type="password" data-pass2 autocomplete="new-password" minlength="8" placeholder="' + esc(COPY.repeatPassword) + '">' +
       '<button class="btn btn-primary btn-sm" type="button" data-save-pass>' + esc(COPY.savePassword) + '</button></fieldset>' +
       '<fieldset class="fieldset" style="margin-block-start:1.2rem"><legend>' + esc(COPY.setNotify) + '</legend>' +
-      '<label class="switch"><input type="checkbox" data-notify' + (notifyOn ? ' checked' : '') + '><span>' + esc(COPY.setNotify) + '</span></label>' +
+      '<label class="switch"><input type="checkbox" data-notify' + (notifyOn ? ' checked' : '') + '><span>' + esc(COPY.notifyToggle) + '</span></label>' +
       '<p class="hint">' + esc(COPY.notifyHint) + '</p></fieldset>' +
       '</section>' +
       '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.appearance) + '</h3></div>' +
-      '<fieldset class="fieldset"><legend>' + esc(COPY.appearance) + '</legend>' +
+      '<fieldset class="fieldset"><legend>' + esc(COPY.themeLabel) + '</legend>' +
       '<div class="status-row"><button class="btn btn-ghost btn-sm" type="button" data-set-theme="dark">' + esc(COPY.themeDark) + '</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-set-theme="light">' + esc(COPY.themeLight) + '</button></div></fieldset>' +
       '<fieldset class="fieldset" style="margin-block-start:1.2rem"><legend>' + esc(COPY.languageLabel) + '</legend>' +
@@ -917,7 +917,7 @@
         var val = t.value;
         if (!val) return;
         var ids = pickedIds();
-        updateRows(ids, { status: val }, 'status', null, COPY.saved);
+        updateRows(ids, { status: val }, 'status', null, COPY.savedMsg);
         return;
       }
       if (t.matches('[data-notify]')) {
@@ -944,7 +944,7 @@
     if (kind === 'unread') { updateRows(ids, { is_read: false }, 'unread', null, COPY.unmarked); state.picked = {}; return; }
     if (kind === 'archive') {
       var anyArchived = ids.some(function (id) { var r = findRow(id); return r && r.is_archived; });
-      updateRows(ids, { is_archived: !anyArchived }, anyArchived ? 'unarchive' : 'archive', null, COPY.saved);
+      updateRows(ids, { is_archived: !anyArchived }, anyArchived ? 'unarchive' : 'archive', null, COPY.savedMsg);
       state.picked = {};
       return;
     }
@@ -972,7 +972,7 @@
       var arch = t.closest('[data-archive]');
       if (arch) {
         var r3 = findRow(arch.getAttribute('data-archive'));
-        if (r3) updateRows([r3.id], { is_archived: !r3.is_archived }, r3.is_archived ? 'unarchive' : 'archive', null, COPY.saved);
+        if (r3) updateRows([r3.id], { is_archived: !r3.is_archived }, r3.is_archived ? 'unarchive' : 'archive', null, COPY.savedMsg);
         return;
       }
       var del = t.closest('[data-ask-delete]');
@@ -987,7 +987,7 @@
       var from = row ? (row.status || 'new') : 'new';
       var to = sel.value;
       if (from === to) return;
-      updateRows([id], { status: to }, 'status', from + '>' + to, COPY.saved);
+      updateRows([id], { status: to }, 'status', from + '>' + to, COPY.savedMsg);
     });
 
     drawer.addEventListener('submit', function (event) {

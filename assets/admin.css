@@ -457,9 +457,11 @@ html[lang="ar"] .section-label{text-transform:none;letter-spacing:0;font-size:.8
 
 /* ---------- settings ---------- */
 .settings{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.fieldset{display:grid;gap:.7rem;margin:0}
-.fieldset legend{font-family:var(--f-head);font-size:1rem;font-weight:600;padding:0}
+.fieldset{display:grid;gap:.6rem;margin:0;border:0;padding:0}
+.fieldset legend{padding:0;font-family:var(--f-body);font-size:.78rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2)}
+html[lang="ar"] .fieldset legend{text-transform:none;letter-spacing:0;font-size:.86rem}
 .fieldset .hint{margin:0;color:var(--muted-2);font-size:.85rem}
+.fieldset .btn{justify-self:start}
 .input{
   width:100%;min-height:42px;padding:.55rem .8rem;font:inherit;font-size:.94rem;
   border:1px solid var(--line-2);border-radius:var(--radius-sm);
