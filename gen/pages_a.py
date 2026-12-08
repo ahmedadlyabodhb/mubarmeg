@@ -27,7 +27,7 @@ def home(lang):
         contact=u("contact", lang), cta=t["cta"], services=u("services", lang),
         view=d(lang, "View services", "شوف الخدمات"), tick=ICONS["tick"],
         c1=esc(d(lang, "100% online", "١٠٠٪ أونلاين")),
-        c2=esc(d(lang, "Fixed prices", "أسعار ثابتة")),
+        c2=esc(d(lang, "Fixed quotes", "سعر ثابت مكتوب")),
         c3=esc(d(lang, "Reply within 24 hours", "رد خلال ٢٤ ساعة")))
 
     svc_cards = "".join(card(s["icon"], esc(s[lang][0]), esc(s[lang][1]),
@@ -154,8 +154,8 @@ def home(lang):
          d(lang, "We are a new studio, so we do not publish a client list yet, and we will not invent one. Ask us on a call and we will walk you through how we build.",
               "إحنا استوديو جديد، فمفيش قائمة عملاء منشورة، ومش هنألف واحدة. اسألنا في مكالمة وإحنا نشرحلك بنبني إزاي.")),
         (d(lang, "How do you price a project?", "بتسعّروا المشروع إزاي؟"),
-         d(lang, "The figures on this site are starting points. After a short brief you get one fixed price in writing, and it does not move unless you change the scope.",
-              "الأرقام اللي على الموقع نقطة بداية. بعد بريف قصير بتاخد سعر ثابت مكتوب، ومش بيتحرك إلا لو إنت غيّرت النطاق.")),
+         d(lang, "There is no price list on this site. After a short brief you get one fixed price in writing, and it does not move unless you change the scope.",
+              "مفيش قائمة أسعار على الموقع. بعد بريف قصير بتاخد سعر ثابت مكتوب، ومش بيتحرك إلا لو إنت غيّرت النطاق.")),
         (d(lang, "What do you need from me to start?", "محتاجين مني إيه عشان تبدأوا؟"),
          d(lang, "Your content, access to your domain if you have one, and one person who can answer questions quickly.",
               "المحتوى بتاعك، والدومين لو عندك واحد، وشخص واحد يقدر يجاوب على الأسئلة بسرعة.")),
@@ -172,14 +172,14 @@ def home(lang):
     body = hero + services + audience + how + why + standards + tech + faq + cta_band(lang)
     return page(lang, "", d(lang, "Custom software for small businesses", "برمجيات مخصصة للأعمال الصغيرة"),
                 d(lang,
-                  "Mubarmeg builds websites, online stores, management systems and automations for small businesses. Fixed prices, delivered fully online.",
-                  "مبرمج بتبني مواقع ومتاجر وأنظمة إدارة وأتمتة للأعمال الصغيرة. أسعار ثابتة وتسليم أونلاين بالكامل."),
+                  "Mubarmeg builds websites, online stores, management systems and automations for small businesses. Fixed quotes, delivered fully online.",
+                  "مبرمج بتبني مواقع ومتاجر وأنظمة إدارة وأتمتة للأعمال الصغيرة. سعر ثابت مكتوب وتسليم أونلاين بالكامل."),
                 body)
 
 
 def services_overview(lang):
     hero = page_hero(lang, [], esc(d(lang, "Services", "الخدمات")),
-                     esc(d(lang, "What we build, and what it starts at.", "بنعمل إيه، وبيبدأ بكام.")))
+                     esc(d(lang, "What we build, and how we price it.", "بنعمل إيه، والسعر بيتحدد إزاي.")))
     rows = "".join("""<a class="card" href="{href}" style="padding:clamp(1.5rem,3vw,2.2rem)">
   <div style="display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap">
     <div class="icon" style="margin:0">{icon}</div>
@@ -215,11 +215,11 @@ def services_overview(lang):
   </div>
 </div>""".format(
         h=esc(d(lang, "How the price is set", "السعر بيتحدد إزاي")),
-        p1=esc(d(lang, "The figures above are starting points, not a menu. A business site with five pages is not the same job as a store with two hundred products.",
-                 "الأرقام اللي فوق نقطة بداية، مش منيو. موقع خمس صفحات مش نفس شغل متجر فيه مئتين منتج.")),
+        p1=esc(d(lang, "Every project is quoted on its own, not from a menu. A business site with five pages is not the same job as a store with two hundred products.",
+                 "كل مشروع بيتسعّر لوحده، مش من منيو. موقع خمس صفحات مش نفس شغل متجر فيه مئتين منتج.")),
         p2=esc(d(lang, "After a short written brief we send one fixed price and a delivery date. If the scope does not change, the price does not change.",
                  "بعد بريف مكتوب قصير بنبعت سعر ثابت واحد وميعاد تسليم. لو النطاق ما اتغيرش، السعر ما بيتغيرش.")),
-        a=esc(d(lang, "Currency", "العملة")), av=esc(d(lang, "Egyptian pounds (EGP)", "الجنيه المصري")),
+        a=esc(d(lang, "Pricing", "التسعير")), av=esc(d(lang, "Agreed after a short scope", "بنحدده بعد ما نشوف الطلب")),
         b=esc(d(lang, "Quotation", "عرض السعر")), bv=esc(d(lang, "Within 24 hours of your brief", "خلال ٢٤ ساعة من البريف")),
         c=esc(d(lang, "Delivery", "التسليم")), cv=esc(d(lang, "3 to 7 days for most projects", "من ٣ لـ ٧ أيام لمعظم المشاريع")),
         dd=esc(d(lang, "What changes the price", "اللي بيغيّر السعر")),
@@ -230,9 +230,9 @@ def services_overview(lang):
                       '<div class="grid" style="gap:1rem">{}</div>'.format(rows))
             + section("", "", "", pricing, alt=True)
             + cta_band(lang))
-    return page(lang, "services", d(lang, "Services and starting prices", "الخدمات والأسعار المبدئية"),
-                d(lang, "Websites, online stores, management systems, automation and monthly support. Starting prices in EGP, fixed quote after the brief.",
-                  "مواقع ومتاجر وأنظمة إدارة وأتمتة ودعم شهري. أسعار مبدئية بالجنيه، وسعر ثابت بعد البريف."),
+    return page(lang, "services", d(lang, "Services and how we price", "الخدمات وإزاي بنسعّر"),
+                d(lang, "Websites, online stores, management systems, automation and monthly support. One fixed quote after the brief.",
+                  "مواقع ومتاجر وأنظمة إدارة وأتمتة ودعم شهري. سعر ثابت واحد بعد البريف."),
                 body)
 
 
@@ -254,7 +254,7 @@ DETAIL = {
             "steps": [("Send your content", "Text, photos, prices and the pages you need. Rough is fine, we will shape it."),
                       ("Review on a staging link", "You see the real site on your own phone before it goes public."),
                       ("Launch and hand over", "We point your domain, set up email links and record a walkthrough.")],
-            "cost": "Business sites start at 3,500 EGP. Stores start higher because of products and checkout. The final number depends on page count, languages and whether there is a cart. You get it in writing before work starts.",
+            "cost": "Price agreed after a short scope. A five page business site is a different job from a store with a catalogue and a cart, so we quote yours in writing before anything starts.",
         },
         "ar": {
             "lede": "موقع أو متجر بيشبه شغلك، بيفتح بسرعة على الموبايل، وبياخد أوردرات والمحل مقفول.",
@@ -272,7 +272,7 @@ DETAIL = {
             "steps": [("ابعت المحتوى", "نصوص وصور وأسعار والصفحات اللي محتاجها. لو مش مرتب مش مشكلة، إحنا نظبطه."),
                       ("راجع على لينك تجربة", "بتشوف الموقع الحقيقي على موبايلك قبل ما ينشر."),
                       ("إطلاق وتسليم", "بنربط الدومين، نظبط إيميلات التواصل، ونسجّل شرح للتسليم.")],
-            "cost": "المواقع تبدأ من ٣٥٠٠ جنيه. المتاجر أعلى بسبب المنتجات والدفع. السعر النهائي بيتوقف على عدد الصفحات واللغات وهل فيه سلة. بتاخده مكتوب قبل ما الشغل يبدأ.",
+            "cost": "السعر بنتفق عليه بعد ما نشوف الطلب. موقع خمس صفحات مش زي متجر فيه كتالوج وسلة، فبنبعتلك عرض مكتوب قبل ما أي شغل يبدأ.",
         },
     },
     "services/systems": {
@@ -293,7 +293,7 @@ DETAIL = {
             "steps": [("Map what you do today", "We write down your current process and the fields you actually use."),
                       ("Build the core first", "Stock, invoices and customers working, then reports and roles."),
                       ("Train the people using it", "Sessions with the staff who will touch it every day, plus documentation.")],
-            "cost": "Systems start at 5,000 EGP for a core build. Modules such as purchasing, payroll or multi-branch reporting are quoted separately. The price is fixed once the scope is written.",
+            "cost": "One fixed quote after a short scope. Modules such as purchasing, payroll or multi-branch reporting are scoped and quoted with the core build, not bolted on later.",
         },
         "ar": {
             "lede": "مكان واحد للمخزون والفواتير والعملاء والموظفين، بدل خمس دفاتر وفولدر إكسل.",
@@ -312,7 +312,7 @@ DETAIL = {
             "steps": [("نرسم اللي بتعمله دلوقتي", "بنكتب خطوات شغلك الحالية والحقول اللي بتستخدمها فعلًا."),
                       ("نبني الأساس الأول", "المخزون والفواتير والعملاء شغالين، وبعدها التقارير والصلاحيات."),
                       ("ندرّب اللي هيستخدموه", "جلسات مع الموظفين اللي هيلمسوه كل يوم، ومعاها توثيق.")],
-            "cost": "الأنظمة تبدأ من ٥٠٠٠ جنيه للنسخة الأساسية. وحدات زي المشتريات أو المرتبات أو تقارير الفروع بتتسعّر لوحدها. السعر ثابت بعد ما النطاق يتكتب.",
+            "cost": "سعر ثابت واحد بعد ما نكتب النطاق. وحدات زي المشتريات أو المرتبات أو تقارير الفروع بتتحدد مع النسخة الأساسية، مش بتتضاف بعدين.",
         },
     },
     "services/automation": {
@@ -332,7 +332,7 @@ DETAIL = {
             "steps": [("Find the repeated step", "We list every place a value is typed by hand and what it costs you."),
                       ("Automate one flow first", "The highest-value connection, proven on real data before the next one."),
                       ("Document and monitor", "Each flow gets a diagram, an owner and an alert if it stops.")],
-            "cost": "Automations start at 2,500 EGP per flow. Flows that touch a third-party API with no documentation cost more, because that work is discovery, not typing.",
+            "cost": "Price agreed after a short scope. Flows that touch a third-party API with no documentation take longer, because that work is discovery, not typing, and we say so in the quote.",
         },
         "ar": {
             "lede": "الأدوات اللي بتستخدمها بالفعل، مربوطة ببعضها فالأوردر مش بيتكتب تلات مرات.",
@@ -350,7 +350,7 @@ DETAIL = {
             "steps": [("نلاقي الخطوة المتكررة", "بنحصر كل مكان القيمة بتتكتب فيه بإيد وبتكلفك قد إيه."),
                       ("نأتمت مسار واحد الأول", "أهم ربط، ونتأكد منه على بيانات حقيقية قبل اللي بعده."),
                       ("توثيق ومتابعة", "كل مسار بياخد رسمة ومسؤول وتنبيه لو وقف.")],
-            "cost": "الأتمتة تبدأ من ٢٥٠٠ جنيه للمسار. المسارات اللي بتلمس API خارجي من غير توثيق بتكلف أكتر، لأن الشغل فيها استكشاف مش كتابة.",
+            "cost": "السعر بنتفق عليه بعد ما نشوف الطلب. المسارات اللي بتلمس API خارجي من غير توثيق بتاخد وقت أطول، لأن الشغل فيها استكشاف مش كتابة، وبنقول ده في العرض.",
         },
     },
     "services/support": {
@@ -370,7 +370,7 @@ DETAIL = {
             "steps": [("Send the list", "Bugs, wishes, and the things that annoy you daily, in one message."),
                       ("We plan the month", "We agree what gets built this month against the allowance."),
                       ("Report and review", "A short report at the end of the month, and the next list starts.")],
-            "cost": "Support starts at 800 EGP per month. The plan covers a fixed monthly allowance of development time; anything beyond it is quoted before it starts.",
+            "cost": "A monthly price agreed after a short scope. The plan covers a fixed monthly allowance of development time; anything beyond it is agreed before it starts.",
         },
         "ar": {
             "lede": "خطة شهرية للبرنامج اللي شغلك بقى معتمد عليه، عشان يفضل شغال ويتحسّن.",
@@ -388,7 +388,7 @@ DETAIL = {
             "steps": [("ابعت القائمة", "أخطاء وطلبات والحاجات اللي مضايقاك كل يوم، في رسالة واحدة."),
                       ("نخطط الشهر", "بنتفق إيه اللي هيتبني الشهر ده في حدود الرصيد."),
                       ("تقرير ومراجعة", "تقرير قصير آخر الشهر، وقائمة الشهر الجديد تبدأ.")],
-            "cost": "الدعم يبدأ من ٨٠٠ جنيه شهريًا. الخطة بتغطي رصيد وقت تطوير شهري ثابت، وأي حاجة زيادة بتتسعّر قبل ما تبدأ.",
+            "cost": "سعر شهري بنتفق عليه بعد ما نشوف الطلب. الخطة بتغطي رصيد وقت تطوير شهري ثابت، وأي حاجة زيادة بتتفق قبل ما تبدأ.",
         },
     },
 }
@@ -422,8 +422,8 @@ def service_page(lang, slug):
                    '<div class="note" style="margin-block-start:1.5rem">{}</div></div>'
                    '<div class="panel"><h3>{}</h3>{}</div></div>'.format(
                        esc(det["cost"]),
-                       esc(d(lang, "Prices are in Egyptian pounds. The figure above is a starting point, and the written quote is what applies.",
-                             "الأسعار بالجنيه المصري. الرقم اللي فوق نقطة بداية، واللي بيمشي هو العرض المكتوب.")),
+                       esc(d(lang, "Every quote is written down, and the written quote is what applies.",
+                             "كل عرض بنبعته مكتوب، واللي بيمشي هو المكتوب.")),
                        esc(d(lang, "Other services", "خدمات تانية")),
                        '<ul class="checks">' + "".join(
                            '<li>{}<span><a href="{}">{}</a></li>'.format(ICONS["tick"], u(o["slug"], lang), esc(o[lang][0]))

@@ -21,17 +21,17 @@ ICONS = {
 
 SERVICES = [
     {"slug": "services/websites", "icon": "globe",
-     "en": ("Websites & Online Stores", "A professional website or online store that sells while you sleep. Mobile-friendly, fast, with WhatsApp integration.", "from 3,500 EGP", "Egyptian pounds, starting point"),
-     "ar": ("مواقع ومتاجر إلكترونية", "موقع احترافي أو متجر إلكتروني بيبيع وإنت نايم. سريع، مظبوط على الموبايل، ومربوط بواتساب.", "من ٣٥٠٠ جنيه", "بالجنيه المصري، سعر مبدئي")},
+     "en": ("Websites & Online Stores", "A professional website or online store that sells while you sleep. Mobile-friendly, fast, with WhatsApp integration.", "Price agreed after a short scope", "Quoted per project"),
+     "ar": ("مواقع ومتاجر إلكترونية", "موقع احترافي أو متجر إلكتروني بيبيع وإنت نايم. سريع، مظبوط على الموبايل، ومربوط بواتساب.", "السعر بنتفق عليه بعد ما نشوف الطلب", "بيتحدد لكل مشروع")},
     {"slug": "services/systems", "icon": "layers",
-     "en": ("Small Management Systems", "Dashboard, inventory, invoices and customers. Replace messy notebooks and Excel sheets.", "from 5,000 EGP", "Egyptian pounds, starting point"),
-     "ar": ("أنظمة إدارة صغيرة", "لوحة تحكم، مخزون، فواتير وعملاء. بدل الدفاتر وشيتات الإكسل المبعثرة.", "من ٥٠٠٠ جنيه", "بالجنيه المصري، سعر مبدئي")},
+     "en": ("Small Management Systems", "Dashboard, inventory, invoices and customers. Replace messy notebooks and Excel sheets.", "One fixed quote after the scope", "Quoted per project"),
+     "ar": ("أنظمة إدارة صغيرة", "لوحة تحكم، مخزون، فواتير وعملاء. بدل الدفاتر وشيتات الإكسل المبعثرة.", "سعر ثابت واحد بعد ما نكتب النطاق", "بيتحدد لكل مشروع")},
     {"slug": "services/automation", "icon": "bolt",
-     "en": ("Automation & Integrations", "Connect WhatsApp, Excel and inventory together. A customer message arrives and the invoice is created automatically.", "from 2,500 EGP", "Egyptian pounds, starting point"),
-     "ar": ("أتمتة وربط الأنظمة", "نربط واتساب وإكسل والمخزون ببعض. رسالة العميل توصل والفاتورة تتكتب لوحدها.", "من ٢٥٠٠ جنيه", "بالجنيه المصري، سعر مبدئي")},
+     "en": ("Automation & Integrations", "Connect WhatsApp, Excel and inventory together. A customer message arrives and the invoice is created automatically.", "Price agreed after a short scope", "Per flow, quoted"),
+     "ar": ("أتمتة وربط الأنظمة", "نربط واتساب وإكسل والمخزون ببعض. رسالة العميل توصل والفاتورة تتكتب لوحدها.", "السعر بنتفق عليه بعد ما نشوف الطلب", "بيتحدد لكل مسار")},
     {"slug": "services/support", "icon": "shield",
-     "en": ("Monthly Support", "A fixed monthly subscription. Updates, bug fixes and new features every month.", "from 800 EGP / month", "Egyptian pounds, per month"),
-     "ar": ("دعم شهري", "اشتراك شهري ثابت. تحديثات، إصلاح أخطاء، وميزات جديدة كل شهر.", "من ٨٠٠ جنيه / شهر", "بالجنيه المصري، شهريًا")},
+     "en": ("Monthly Support", "A fixed monthly subscription. Updates, bug fixes and new features every month.", "Monthly price agreed after a short scope", "Billed monthly"),
+     "ar": ("دعم شهري", "اشتراك شهري ثابت. تحديثات، إصلاح أخطاء، وميزات جديدة كل شهر.", "سعر شهري بنتفق عليه بعد ما نشوف الطلب", "بيتحاسب شهريًا")},
 ]
 
 NAV = {
@@ -48,7 +48,7 @@ NAV = {
         {"label": "Technologies", "href": "technologies"},
         {"label": "Company", "href": "about", "menu": [
             {"label": "About us", "href": "about", "desc": "Who we are and how we are set up"},
-            {"label": "FAQ", "href": "faq", "desc": "Prices, timelines, ownership"},
+            {"label": "FAQ", "href": "faq", "desc": "Quotes, timelines, ownership"},
         ]},
     ],
     "ar": [
@@ -64,7 +64,7 @@ NAV = {
         {"label": "التقنيات", "href": "technologies"},
         {"label": "الشركة", "href": "about", "menu": [
             {"label": "عننا", "href": "about", "desc": "مين إحنا وإزاي شغالين"},
-            {"label": "أسئلة شائعة", "href": "faq", "desc": "الأسعار والمدة والملكية"},
+            {"label": "أسئلة شائعة", "href": "faq", "desc": "السعر والمدة والملكية"},
         ]},
     ],
 }

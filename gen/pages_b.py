@@ -324,14 +324,14 @@ def faq_page(lang):
          d(lang, "No. We do not have an office, and we are not going to pretend to have one. Work happens over email, calls and staging links.",
           "لأ. مفيش مكتب، ومش هنقول إن فيه. الشغل بيحصل بالإيميل والمكالمات ولينكات التجربة.")),
         (d(lang, "How can I contact you?", "أتواصل معاكم إزاي؟"),
-         d(lang, "By email at hello@mubarmeg.com, or through the form on the contact page. There is no phone line yet, and we do not publish a personal number.",
-          "بالإيميل على hello@mubarmeg.com، أو من الفورم في صفحة التواصل. مفيش خط تليفون لحد الآن، ومش بننشر رقم شخصي.")),
+         d(lang, "By email at ahmed.ai.dev12@gmail.com, or through the form on the contact page. There is no phone line yet, and we do not publish a personal number.",
+          "بالإيميل على ahmed.ai.dev12@gmail.com، أو من الفورم في صفحة التواصل. مفيش خط تليفون لحد الآن، ومش بننشر رقم شخصي.")),
         (d(lang, "Can I see projects you have delivered?", "أشوف مشاريع سلّمتوها؟"),
          d(lang, "We are a new studio, so we do not have a public portfolio yet and we will not fabricate one. What we can show is our capability, our process and our standards, and we will walk you through a build on a call.",
           "إحنا استوديو جديد، فمفيش بورتفوليو منشور لحد الآن ومش هنألف واحد. اللي نقدر نوريه هو قدرتنا وطريقتنا ومعاييرنا، وهنمشي معاك في بناء على مكالمة.")),
         (d(lang, "How much does a project cost?", "المشروع بكام؟"),
-         d(lang, "Starting prices are on each service page, in Egyptian pounds. They are starting points: after a short written brief you get one fixed price, and it only changes if you change the scope.",
-          "الأسعار المبدئية على صفحة كل خدمة، بالجنيه المصري. دي نقطة بداية: بعد بريف مكتوب قصير بتاخد سعر ثابت واحد، ومش بيتغير إلا لو إنت غيّرت النطاق.")),
+         d(lang, "There is no price list. Every project is quoted on its own: after a short written brief you get one fixed price, and it only changes if you change the scope.",
+          "مفيش قائمة أسعار. كل مشروع بيتسعّر لوحده: بعد بريف مكتوب قصير بتاخد سعر ثابت واحد، ومش بيتغير إلا لو إنت غيّرت النطاق.")),
         (d(lang, "How long does it take?", "بياخد وقت قد إيه؟"),
          d(lang, "Most projects are delivered in 3 to 7 days from the approved scope. Larger systems take longer, and the delivery date is in the quote before you commit.",
           "معظم المشاريع بتتسلّم في ٣ لـ ٧ أيام من اعتماد النطاق. الأنظمة الأكبر بتاخد وقت أطول، وميعاد التسليم بيبقى في العرض قبل ما تلتزم.")),
@@ -425,8 +425,8 @@ def contact(lang):
             + section("", "", "", '<div class="split"><div>{}</div><div>{}</div></div>'.format(form, side))
             + cta_band(lang))
     return page(lang, "contact", d(lang, "Contact Mubarmeg", "تواصل مع مبرمج"),
-                d(lang, "Contact Mubarmeg by email at hello@mubarmeg.com or through the form. Reply within 24 hours, fully online.",
-                  "تواصل مع مبرمج على hello@mubarmeg.com أو من الفورم. رد خلال ٢٤ ساعة، أونلاين بالكامل."),
+                d(lang, "Contact Mubarmeg by email at ahmed.ai.dev12@gmail.com or through the form. Reply within 24 hours, fully online.",
+                  "تواصل مع مبرمج على ahmed.ai.dev12@gmail.com أو من الفورم. رد خلال ٢٤ ساعة، أونلاين بالكامل."),
                 body)
 
 
@@ -448,8 +448,8 @@ def privacy(lang):
          d(lang, "Enquiries are kept in email while we are in contact, and for a reasonable period afterwards in case you come back to the project. Ask us to delete them and we will.",
           "الاستفسارات بتفضل في الإيميل طول ما إحنا على تواصل، وفترة معقولة بعدها في حالة رجوعك للمشروع. اطلب حذفها وإحنا نحذفها.")),
         (d(lang, "Your choices", "اختياراتك"),
-         d(lang, "Write to hello@mubarmeg.com to ask what we hold about you, to correct it, or to have it deleted.",
-          "اكتب على hello@mubarmeg.com تسأل عن اللي محفوظ عنك، أو تصححه، أو تحذفه.")),
+         d(lang, "Write to ahmed.ai.dev12@gmail.com to ask what we hold about you, to correct it, or to have it deleted.",
+          "اكتب على ahmed.ai.dev12@gmail.com تسأل عن اللي محفوظ عنك، أو تصححه، أو تحذفه.")),
         (d(lang, "Changes", "التغييرات"),
          d(lang, "If this policy changes, the new version is published on this page with a new date. This version is dated December 2026.",
           "لو السياسة اتغيرت، النسخة الجديدة بتتنشر على الصفحة دي بتاريخ جديد. النسخة دي بتاريخ ديسمبر ٢٠٢٦.")),
@@ -472,8 +472,8 @@ def terms(lang):
          d(lang, "This site describes what Mubarmeg does. It is information, not an offer, and nothing on it creates a contract on its own.",
           "الموقع بيوصف مبرمج بتعمل إيه. ده تعريف، مش عرض، ومفيش حاجة فيه بتعمل عقد لوحدها.")),
         (d(lang, "Prices", "الأسعار"),
-         d(lang, "Prices shown are starting points in Egyptian pounds, before any taxes that may apply. The price that applies to your project is the one in your written quote.",
-          "الأسعار المعروضة نقطة بداية بالجنيه المصري، قبل أي ضرائب قد تنطبق. السعر اللي بيمشي على مشروعك هو اللي في العرض المكتوب.")),
+         d(lang, "The price that applies to your project is the one in your written quote, agreed before work starts and before any taxes that may apply.",
+          "السعر اللي بيمشي على مشروعك هو اللي في العرض المكتوب، واللي بيتفق عليه قبل بداية الشغل وقبل أي ضرائب قد تنطبق.")),
         (d(lang, "Quotes and scope", "العروض والنطاق"),
          d(lang, "A quote is based on the scope written with it. If the scope changes, the price and the delivery date are re-quoted before the extra work starts.",
           "العرض مبني على النطاق المكتوب معاه. لو النطاق اتغير، السعر وميعاد التسليم بيتعاد تسعيرهم قبل ما الشغل الزيادة يبدأ.")),
@@ -493,8 +493,8 @@ def terms(lang):
          d(lang, "Any agreement with Mubarmeg is governed by the laws of the Arab Republic of Egypt.",
           "أي اتفاق مع مبرمج بيخضع لقوانين جمهورية مصر العربية.")),
         (d(lang, "Contact", "التواصل"),
-         d(lang, "Questions about these terms: hello@mubarmeg.com. Last updated December 2026.",
-          "أسئلة عن الشروط: hello@mubarmeg.com. آخر تحديث ديسمبر ٢٠٢٦.")),
+         d(lang, "Questions about these terms: ahmed.ai.dev12@gmail.com. Last updated December 2026.",
+          "أسئلة عن الشروط: ahmed.ai.dev12@gmail.com. آخر تحديث ديسمبر ٢٠٢٦.")),
     ]
     body_html = "".join('<h2 style="font-size:1.2rem;margin-block:2rem .7rem">{}</h2><p style="color:var(--muted)">{}</p>'.format(esc(h), esc(p))
                         for h, p in sections)
