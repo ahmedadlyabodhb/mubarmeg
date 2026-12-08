@@ -314,7 +314,7 @@ def page(lang, slug, title, description, body, nav_slug=None, extra_ld=None):
 <html lang="{lang}" dir="{dir}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=1280">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
