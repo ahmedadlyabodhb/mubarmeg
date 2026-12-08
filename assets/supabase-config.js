@@ -7,6 +7,6 @@
                security is what protects the data. Never put the service_role
                key in this file. */
 window.MUBARMEG_SUPABASE = {
-  url: "",
-  anonKey: ""
+  url: "https://szbxdlrdxhdgbctfpujh.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6YnhkbHJkeGhkZ2JjdGZwdWpoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NjAwOTUsImV4cCI6MjExMjMzNjA5NX0.6ovnPffe8fllzbbcNRYFRxHtgDIzkSMJfQEwi5iyWRQ"
 };
