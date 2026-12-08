@@ -480,11 +480,15 @@
     var top = Math.ceil(max), W = 560, H = 210, left = 34, right = 10, bottom = 30, topPad = 12;
     var plotW = W - left - right, plotH = H - bottom - topPad, step = plotW / days.length;
     var barW = Math.min(26, step * 0.56), grid = '', pts = [];
-    for (var g = 0; g <= 3; g++) {
-      var value = Math.round(top * g / 3), y = topPad + plotH - (plotH * g / 3);
+    var ticks = [];
+    if (top <= 4) { for (var t0 = 0; t0 <= top; t0++) ticks.push(t0); }
+    else { for (var t1 = 0; t1 <= 3; t1++) ticks.push(Math.round(top * t1 / 3)); }
+    ticks = ticks.filter(function (v, i) { return ticks.indexOf(v) === i; });
+    ticks.forEach(function (value) {
+      var y = topPad + plotH - (plotH * value / top);
       grid += '<line x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (W - right) + '" y2="' + y.toFixed(1) + '"></line>' +
         '<text class="chart-axis" x="' + (left - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + value + '</text>';
-    }
+    });
     var bars = '';
     days.forEach(function (day, i) {
       var h = (day.n / top) * plotH;
@@ -503,7 +507,7 @@
       '<stop offset="100%" stop-color="#7C5CF5"></stop></linearGradient></defs>' +
       '<g class="chart-grid">' + grid + '</g>' + bars +
       '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#5FE3C0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"></polyline>' +
-      '</svg><p class="card-note">' + esc(COPY.chartMsg) + ' ▮ &nbsp; ' + esc(COPY.chartReq) + ' —</p></div>';
+      '</svg></div>';
   }
 
   /* ---------- dashboard ---------- */
@@ -611,7 +615,7 @@
       '<select class="select" data-status-filter aria-label="' + esc(COPY.colStatus) + '">' +
       option('all', COPY.allStatus, state.status) +
       STATUS_ORDER.map(function (k) { return option(k, STATUS[k].label, state.status); }).join('') + '</select></div>' +
-      bulkBarHtml();
+      '<div data-bulk-slot>' + bulkBarHtml() + '</div>';
 
     if (state.loading) {
       head += '<div class="skel"><span></span><span></span><span></span><span></span></div>';
@@ -872,9 +876,8 @@
       var pick = t.closest('[data-pick]');
       if (pick) {
         event.stopPropagation();
-        var pid = pick.getAttribute('data-pick');
-        state.picked[pid] = pick.checked;
-        render();
+        state.picked[pick.getAttribute('data-pick')] = pick.checked;
+        paintBulk();
         return;
       }
       if (t.closest('[data-check-all]')) {
@@ -923,10 +926,20 @@
     });
   }
 
+  function paintBulk() {
+    var slot = view.querySelector('[data-bulk-slot]');
+    if (slot) slot.innerHTML = bulkBarHtml();
+    var all = view.querySelector('[data-check-all]');
+    if (all) {
+      var rows = filteredRows();
+      all.checked = rows.length > 0 && rows.every(function (r) { return state.picked[r.id]; });
+    }
+  }
+
   function runBulk(kind) {
     var ids = pickedIds();
     if (!ids.length) return;
-    if (kind === 'clear') { state.picked = {}; render(); return; }
+    if (kind === 'clear') { state.picked = {}; paintBulk(); render(); return; }
     if (kind === 'read') { updateRows(ids, { is_read: true }, 'read', null, COPY.marked); state.picked = {}; return; }
     if (kind === 'unread') { updateRows(ids, { is_read: false }, 'unread', null, COPY.unmarked); state.picked = {}; return; }
     if (kind === 'archive') {
