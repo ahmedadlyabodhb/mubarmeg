@@ -131,7 +131,10 @@ html[lang="ar"]{--font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-h
 .nav-toggle svg{width:20px;height:20px;stroke:var(--white)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-block-end:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;border-block-end:1px solid var(--line);
+  /* violet as light: one static wash on the hero element itself, so it survives
+     every viewport and costs nothing to paint */
+  background:radial-gradient(130% 95% at 50% -18%,rgba(124,92,245,.20),rgba(124,92,245,.05) 46%,transparent 72%);}
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:
@@ -144,9 +147,9 @@ html[lang="ar"]{--font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-h
   animation:drift 26s linear infinite;
 }
 .hero::after{
-  content:"";position:absolute;inset-block-start:-32%;inset-inline-start:50%;
-  width:min(900px,120vw);height:min(900px,120vw);transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(46,123,246,.22),rgba(124,92,245,.14) 40%,rgba(46,123,246,.05) 62%,transparent 76%);
+  content:"";position:absolute;inset-block-start:-20%;inset-inline-start:50%;
+  width:min(820px,126vw);height:min(820px,126vw);transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(124,92,245,.30),rgba(46,123,246,.15) 42%,rgba(124,92,245,.06) 64%,transparent 78%);
   pointer-events:none;
 }
 @keyframes drift{from{background-position:0 0,0 0}to{background-position:64px 64px,64px 64px}}
