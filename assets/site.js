@@ -64,3 +64,84 @@
     });
   }
 })();
+
+// Visual effects. All optional: no JS means the same static page.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var frame = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+
+  // Reveal on scroll, once, with a short stagger across the cards in a row.
+  if ('IntersectionObserver' in window && !reduce) {
+    var perParent = new Map();
+    var targets = document.querySelectorAll(
+      'section.band .section-head, section.band .card, section.band .step, ' +
+      'section.band .member, section.band .panel, section.band table.spec'
+    );
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        el.classList.add('is-in');
+        var delay = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0;
+        setTimeout(function () {
+          el.classList.remove('reveal', 'is-in');
+          el.style.removeProperty('--reveal-delay');
+        }, 460 + delay);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+
+    Array.prototype.forEach.call(targets, function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) return; // already on screen
+      var parent = el.parentElement;
+      var index = perParent.get(parent) || 0;
+      perParent.set(parent, index + 1);
+      el.style.setProperty('--reveal-delay', Math.min(index, 4) * 70 + 'ms');
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
+
+  if (!fine || reduce) return;
+
+  // Hero: a soft glow that follows the pointer, blended into the grid.
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var glow = document.createElement('span');
+    glow.className = 'hero-pointer';
+    glow.setAttribute('aria-hidden', 'true');
+    hero.appendChild(glow);
+    var gx = 0, gy = 0, gqueued = false;
+    hero.addEventListener('pointermove', function (event) {
+      var box = hero.getBoundingClientRect();
+      gx = event.clientX - box.left;
+      gy = event.clientY - box.top;
+      if (gqueued) return;
+      gqueued = true;
+      frame(function () {
+        glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+        glow.classList.add('is-on');
+        gqueued = false;
+      });
+    });
+    hero.addEventListener('pointerleave', function () { glow.classList.remove('is-on'); });
+  }
+
+  // Cards: a faint accent glow under the cursor.
+  Array.prototype.forEach.call(document.querySelectorAll('.card, .step, .member'), function (card) {
+    var cx = 0, cy = 0, queued = false;
+    card.addEventListener('pointermove', function (event) {
+      var box = card.getBoundingClientRect();
+      cx = event.clientX - box.left;
+      cy = event.clientY - box.top;
+      if (queued) return;
+      queued = true;
+      frame(function () {
+        card.style.setProperty('--cx', cx + 'px');
+        card.style.setProperty('--cy', cy + 'px');
+        queued = false;
+      });
+    });
+  });
+})();

@@ -6,7 +6,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208a"            # cache-busting stamp for site.css and site.js
+V = "20261208b"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -19,6 +19,10 @@ ICONS = {
     "arrow": '<svg class="arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     "menu": '<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 }
+
+TECH = ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python",
+        "PostgreSQL", "MySQL", "REST APIs", "Webhooks", "Google Sheets API",
+        "WhatsApp Business API", "Excel automation", "Linux", "Docker", "GitHub Pages"]
 
 SERVICES = [
     {"slug": "services/websites", "icon": "globe",
@@ -47,6 +51,7 @@ NAV = {
         {"label": "Work", "href": "work"},
         {"label": "Process", "href": "process"},
         {"label": "Technologies", "href": "technologies"},
+        {"label": "Insights", "href": "insights"},
         {"label": "Company", "href": "about", "menu": [
             {"label": "About us", "href": "about", "desc": "Who we are and how we are set up"},
             {"label": "FAQ", "href": "faq", "desc": "Quotes, timelines, ownership"},
@@ -63,6 +68,7 @@ NAV = {
         {"label": "شغلنا", "href": "work"},
         {"label": "طريقة العمل", "href": "process"},
         {"label": "التقنيات", "href": "technologies"},
+        {"label": "مقالات", "href": "insights"},
         {"label": "الشركة", "href": "about", "menu": [
             {"label": "عننا", "href": "about", "desc": "مين إحنا وإزاي شغالين"},
             {"label": "أسئلة شائعة", "href": "faq", "desc": "السعر والمدة والملكية"},
@@ -141,7 +147,7 @@ def header(lang, slug, t):
     nav_items = []
     for item in NAV[lang]:
         href = u(item["href"], lang)
-        current = ' aria-current="page"' if slug == item["href"] or (item.get("menu") and slug.startswith(item["href"] + "/")) else ""
+        current = ' aria-current="page"' if slug == item["href"] or slug.startswith(item["href"] + "/") else ""
         if item.get("menu"):
             rows = "".join(
                 '<a href="{h}"><strong>{l}</strong><span>{d}</span></a>'.format(
@@ -196,6 +202,7 @@ def footer(lang, t):
         ("work", d(lang, "Our work", "شغلنا")),
         ("process", d(lang, "Process", "طريقة العمل")),
         ("technologies", d(lang, "Technologies", "التقنيات")),
+        ("insights", d(lang, "Insights", "مقالات")),
         ("faq", d(lang, "FAQ", "أسئلة شائعة")),
         ("contact", t["contact"]),
     ])
@@ -317,6 +324,16 @@ def page_hero(lang, crumbs, h1, lede):
     <p class="lede">{lede}</p>
   </div>
 </section>""".format(crumb_block=crumb_block, h1=h1, lede=lede)
+
+
+def marquee(lang):
+    """A slow strip of technology names in type, duplicated once for a seamless loop."""
+    def row(hidden):
+        return "".join('<span class="mq-item"{h}>{t}</span>'.format(
+            h=' aria-hidden="true"' if hidden else "", t=esc(x)) for x in TECH)
+    return ('<div class="marquee" aria-label="{label}"><div class="marquee-track">{a}{b}</div></div>'
+            .format(label=esc(d(lang, "Technologies we build with", "تقنيات بنبني بيها")),
+                    a=row(False), b=row(True)))
 
 
 def section(kicker, h2, intro, inner, alt=False, head_class=""):

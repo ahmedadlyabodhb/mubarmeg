@@ -1,6 +1,6 @@
 # Home, services overview and the four service pages.
 from common import (SERVICES, ICONS, T, EMAIL, d, u, page, page_hero, section, card, checks,
-                    step, cta_band, esc)
+                    step, cta_band, esc, marquee, TECH)
 
 
 def home(lang):
@@ -133,10 +133,7 @@ def home(lang):
             note=esc(d(lang, "If you already have a site, we read it first and tell you what is worth keeping.",
                       "لو عندك موقع قديم، بنقراه الأول ونقولك إيه اللي يستاهل يفضل."))))
 
-    tech_chips = "".join('<span class="chip">{}</span>'.format(x) for x in [
-        "HTML / CSS / JavaScript", "TypeScript", "React", "Next.js", "Node.js", "Python",
-        "PostgreSQL", "MySQL", "REST APIs", "Webhooks", "Google Sheets API", "WhatsApp Business API",
-        "Excel automation", "Linux", "Netlify", "Docker"])
+    tech_chips = "".join('<span class="chip">{}</span>'.format(x) for x in TECH)
     tech = section(
         d(lang, "Technologies", "التقنيات"),
         d(lang, "Boring tools, chosen on purpose.", "أدوات مضمونة، ومختارة بقصد."),
@@ -169,7 +166,8 @@ def home(lang):
         '<p style="margin-block-start:1.6rem"><a class="more" href="{}">{} {}</a></p>'.format(
             u("faq", lang), esc(d(lang, "All questions", "كل الأسئلة")), ICONS["arrow"]), alt=True)
 
-    body = hero + services + audience + how + why + standards + tech + faq + cta_band(lang)
+    body = (hero + services + audience + how + why + standards + marquee(lang) + tech + faq
+            + cta_band(lang))
     return page(lang, "", d(lang, "Custom software for small businesses", "برمجيات مخصصة للأعمال الصغيرة"),
                 d(lang,
                   "Mubarmeg builds websites, online stores, management systems and automations for small businesses. Fixed quotes, delivered fully online.",

@@ -1,6 +1,6 @@
 # Work, About, Technologies, Process, FAQ, Contact, legal pages and 404.
 from common import (SERVICES, ICONS, T, EMAIL, d, u, page, page_hero, section, card, checks,
-                    step, cta_band, esc)
+                    step, cta_band, esc, marquee)
 
 
 def work(lang):
@@ -208,7 +208,7 @@ def technologies(lang):
          d(lang, "We integrate with what you already pay for instead of asking you to switch.",
               "بنربط مع اللي بتدفع فيه بالفعل بدل ما نطلب منك تغيّره.")),
         (d(lang, "Infrastructure", "التشغيل"),
-         ["Linux", "Nginx", "Docker", "Netlify", "Cloudflare", "GitHub Actions"],
+         ["Linux", "Nginx", "Docker", "GitHub Pages", "Cloudflare", "GitHub Actions"],
          d(lang, "Managed hosting where it fits, a plain server where it does not. Backups on a schedule.",
               "استضافة مُدارة لو تناسب، وسيرفر عادي لو ما ناسبتش. نسخ احتياطي بمواعيد.")),
         (d(lang, "Working tools", "أدوات الشغل"),
@@ -231,7 +231,7 @@ def technologies(lang):
     rules_html = '<div class="grid g4">' + "".join(
         card("code", esc(t_), esc(x_)) for t_, x_ in rules) + '</div>'
 
-    body = (hero
+    body = (hero + marquee(lang)
             + section("", esc(d(lang, "What we work with", "بنشتغل بإيه")), "",
                       groups_html)
             + section(d(lang, "How we choose", "بنختار إزاي"),

@@ -1,7 +1,7 @@
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import OUT, SITE, BASE, SERVICES, u
-import pages_a, pages_b
+import pages_a, pages_b, pages_insights
 
 ROOT = OUT                      # GitHub Pages serves the repository root
 MANIFEST = os.path.join(ROOT, ".build-manifest")
@@ -45,6 +45,7 @@ def main():
     made = []
     pages_a.build(made)
     pages_b.build(made)
+    pages_insights.build(made)
     made.append(pages_b.notfound("en"))
     made.append(pages_b.notfound("ar"))
 
@@ -56,7 +57,9 @@ def main():
     # sitemap
     slugs = ["", "services", "services/websites", "services/systems", "services/automation",
              "services/support", "work", "about", "technologies", "process", "faq",
-             "contact", "privacy", "terms"]
+             "contact", "privacy", "terms", "insights",
+             "insights/whatsapp-late-replies", "insights/clinic-patient-records",
+             "insights/spreadsheet-or-system"]
     rows = []
     for slug in slugs:
         for lang in ("en", "ar"):
