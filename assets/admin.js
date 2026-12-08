@@ -87,7 +87,9 @@
       card.setAttribute('data-read', m.is_read ? 'true' : 'false');
 
       var head = el('div', 'msg-head');
-      head.appendChild(el('span', 'msg-who', m.name || ''));
+      var who = el('span', 'msg-who', m.name || '');
+      who.dir = 'auto';
+      head.appendChild(who);
       head.appendChild(el('span', 'msg-when', when(m.created_at)));
       card.appendChild(head);
 
@@ -102,7 +104,9 @@
       }
       card.appendChild(contact);
 
-      card.appendChild(el('p', 'msg-body', m.message || ''));
+      var body = el('p', 'msg-body', m.message || '');
+      body.dir = 'auto';
+      card.appendChild(body);
 
       // Email, service and the page it came from stay available but out of the way.
       var extra = el('details', 'msg-more');
