@@ -1,4 +1,5 @@
 # Shared framework for the Mubarmeg site build.
+import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -6,7 +7,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208h"            # cache-busting stamp for site.css and site.js
+V = "20261208j"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -120,6 +121,59 @@ T = {
         "more": "اعرف أكثر",
     },
 }
+
+
+# Breadcrumb labels, keyed by slug. Used for the visible crumb trail and BreadcrumbList.
+CRUMBS = {
+    "services": ("Services", "الخدمات"),
+    "services/websites": ("Websites & Online Stores", "مواقع ومتاجر إلكترونية"),
+    "services/systems": ("Small Management Systems", "أنظمة إدارة صغيرة"),
+    "services/automation": ("Automation & Integrations", "أتمتة وربط الأنظمة"),
+    "services/support": ("Monthly Support", "دعم شهري"),
+    "work": ("Work", "شغلنا"),
+    "about": ("About", "عننا"),
+    "technologies": ("Technologies", "التقنيات"),
+    "process": ("Process", "طريقة العمل"),
+    "faq": ("FAQ", "أسئلة شائعة"),
+    "contact": ("Contact", "تواصل معنا"),
+    "privacy": ("Privacy", "الخصوصية"),
+    "terms": ("Terms", "الشروط"),
+    "insights": ("Insights", "مقالات"),
+    "insights/whatsapp-late-replies": ("A late reply on WhatsApp costs a shop the order",
+                                       "الرد المتأخر على واتساب بيكلّف المحل الأوردر"),
+    "insights/clinic-patient-records": ("What a small clinic actually needs from patient records",
+                                        "العيادة الصغيرة محتاجة إيه فعلًا من ملف المريض"),
+    "insights/spreadsheet-or-system": ("When a spreadsheet is fine, and when it has become the problem",
+                                       "الشيت كفاية امتى، وبيبقى هو المشكلة امتى"),
+}
+
+
+def structured_data(lang, slug, title, description, extra=None):
+    """Organization and WebSite everywhere, BreadcrumbList on inner pages, plus any page type."""
+    root = SITE + BASE + "/"
+    graph = [
+        {"@type": "Organization", "@id": root + "#organization", "name": "Mubarmeg",
+         "alternateName": "مبرمج", "url": root,
+         "logo": {"@type": "ImageObject", "url": root + "assets/icon-512.png", "width": 512, "height": 512},
+         "image": root + "assets/og.png", "email": EMAIL,
+         "description": d(lang,
+                          "A software studio building websites, management systems and automations for small businesses, delivered fully online.",
+                          "استوديو برمجيات بيبني مواقع وأنظمة إدارة وأتمتة للأعمال الصغيرة، وكل حاجة بتتسلّم أونلاين.")},
+        {"@type": "WebSite", "@id": root + "#website", "url": root, "name": "Mubarmeg",
+         "inLanguage": ["en", "ar"], "publisher": {"@id": root + "#organization"}},
+    ]
+    if slug and slug != "404":
+        items = [{"@type": "ListItem", "position": 1, "name": T[lang]["home"], "item": SITE + u("", lang)}]
+        parts = slug.strip("/").split("/")
+        for i in range(len(parts)):
+            sub = "/".join(parts[:i + 1])
+            label = CRUMBS.get(sub, (title, title))[0 if lang == "en" else 1]
+            items.append({"@type": "ListItem", "position": i + 2, "name": label, "item": SITE + u(sub, lang)})
+        graph.append({"@type": "BreadcrumbList", "@id": SITE + u(slug, lang) + "#breadcrumb",
+                      "itemListElement": items})
+    if extra:
+        graph.append(extra)
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
 def u(slug, lang):
@@ -253,7 +307,7 @@ def footer(lang, t):
         contact_href=u("contact", lang), contact=t["contact"])
 
 
-def page(lang, slug, title, description, body, nav_slug=None):
+def page(lang, slug, title, description, body, nav_slug=None, extra_ld=None):
     t = T[lang]
     full_title = "{} | Mubarmeg".format(title) if lang == "en" else "{} | مبرمج".format(title)
     html = """<!doctype html>
@@ -270,20 +324,23 @@ def page(lang, slug, title, description, body, nav_slug=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{site}/assets/og.png">
+<meta property="og:image" content="{site}/mubarmeg/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{og_alt}">
 <meta property="og:locale" content="{locale}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{site}/assets/og.png">
+<meta name="twitter:image" content="{site}/mubarmeg/assets/og.png">
 <link rel="icon" href="/mubarmeg/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/mubarmeg/assets/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/mubarmeg/assets/apple-touch-icon.png">
 <link rel="manifest" href="/mubarmeg/site.webmanifest">
 <link rel="alternate" hreflang="en" href="{site}{alt_en}">
 <link rel="alternate" hreflang="ar" href="{site}{alt_ar}">
+<link rel="alternate" hreflang="x-default" href="{site}{alt_en}">
+<script type="application/ld+json">{jsonld}</script>
 {preload}
 <link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v={v}">
 <link rel="stylesheet" href="/mubarmeg/assets/site.css?v={v}">
@@ -301,6 +358,9 @@ def page(lang, slug, title, description, body, nav_slug=None):
         alt_en=u(slug, "en"), alt_ar=u(slug, "ar"),
         preload=('<link rel="preload" href="/mubarmeg/assets/fonts/plex-400-arabic.woff2?v=2" as="font" '
                  'type="font/woff2" crossorigin>') if lang == "ar" else "",
+        og_alt=esc(d(lang, "Mubarmeg, a software studio for small businesses",
+                        "مبرمج، استوديو برمجيات للأعمال الصغيرة")),
+        jsonld=structured_data(lang, nav_slug if nav_slug is not None else slug, title, description, extra_ld),
         v=V, header=header(lang, nav_slug if nav_slug is not None else slug, t),
         body=body, footer=footer(lang, t))
     # copy uses <b> inside translated strings that pass through esc(); restore those tags

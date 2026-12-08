@@ -6,8 +6,7 @@ from pages_insights import teaser
 
 def home(lang):
     t = T[lang]
-    hero = """<section class="hero"><div class="wrap hero-inner">
-  <span class="eyebrow"><span class="dot"></span>{eyebrow}</span>
+    hero_copy = """  <span class="eyebrow"><span class="dot"></span>{eyebrow}</span>
   <h1 class="hero-title">{h1}</h1>
   <p class="hero-sub">{sub}</p>
   <div class="hero-actions">
@@ -16,8 +15,7 @@ def home(lang):
   </div>
   <div class="commit-strip">
     <span>{tick}{c1}</span><span>{tick}{c2}</span><span>{tick}{c3}</span>
-  </div>
-</div></section>""".format(
+  </div>""".format(
         eyebrow=esc(d(lang, "Software studio · working fully online", "استوديو برمجيات · شغل أونلاين بالكامل")),
         h1=esc(d(lang,
                  "Your Business Online, Without an Office or Headache",
@@ -30,6 +28,8 @@ def home(lang):
         c1=esc(d(lang, "100% online", "١٠٠٪ أونلاين")),
         c2=esc(d(lang, "Arabic and English", "عربي وإنجليزي")),
         c3=esc(d(lang, "Reply within 24 hours", "رد خلال ٢٤ ساعة")))
+
+    hero = '<section class="hero"><div class="wrap hero-inner">' + hero_copy + '</div></section>'
 
     svc_cards = "".join(card(s["icon"], esc(s[lang][0]), esc(s[lang][1]),
                              price='<b>{}</b>'.format(esc(s[lang][2])),

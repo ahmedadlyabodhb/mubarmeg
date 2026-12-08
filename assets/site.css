@@ -11,6 +11,11 @@
   --blue:#2E7BF6;
   --blue-hover:#4A8FF8;
   --cyan:#7FB0FF;
+  /* violet is light only: soft glow behind the hero, second stop in gradients.
+     Never on text, never on a primary button. */
+  --violet:#7C5CF5;
+  --violet-soft:rgba(124,92,245,.20);
+  --violet-deep:#2A1E5C;
   --white:#F3F0EB;
   --muted:#A8A6A2;
   --muted-2:#8B8F98;
@@ -126,7 +131,10 @@ html[lang="ar"]{--font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-h
 .nav-toggle svg{width:20px;height:20px;stroke:var(--white)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-block-end:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;border-block-end:1px solid var(--line);
+  /* violet as light: one static wash on the hero element itself, so it survives
+     every viewport and costs nothing to paint */
+  background:radial-gradient(130% 95% at 50% -18%,rgba(124,92,245,.20),rgba(124,92,245,.05) 46%,transparent 72%);}
 .hero::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background-image:
@@ -139,9 +147,9 @@ html[lang="ar"]{--font-body:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-h
   animation:drift 26s linear infinite;
 }
 .hero::after{
-  content:"";position:absolute;inset-block-start:-32%;inset-inline-start:50%;
-  width:min(900px,120vw);height:min(900px,120vw);transform:translateX(-50%);
-  background:radial-gradient(circle,rgba(46,123,246,.20),rgba(0,229,255,.06) 45%,transparent 68%);
+  content:"";position:absolute;inset-block-start:-20%;inset-inline-start:50%;
+  width:min(820px,126vw);height:min(820px,126vw);transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(124,92,245,.30),rgba(46,123,246,.15) 42%,rgba(124,92,245,.06) 64%,transparent 78%);
   pointer-events:none;
 }
 @keyframes drift{from{background-position:0 0,0 0}to{background-position:64px 64px,64px 64px}}
@@ -279,7 +287,7 @@ details.faq p{margin-block-start:.85rem;color:var(--muted);font-size:.96rem}
 .cta-band{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--navy-2)}
 .cta-band::before{
   content:"";position:absolute;inset-block-start:-60%;inset-inline-start:50%;transform:translateX(-50%);
-  width:700px;height:700px;background:radial-gradient(circle,rgba(46,123,246,.16),transparent 62%);
+  width:700px;height:700px;background:radial-gradient(circle,rgba(46,123,246,.17),rgba(124,92,245,.12) 44%,transparent 66%);
   pointer-events:none;
 }
 .cta-inner{position:relative;padding-block:var(--pad-y);text-align:center}
@@ -313,7 +321,7 @@ form.contact{display:grid;gap:1rem}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 
 /* footer */
-.site-footer{background:#081120;border-block-start:1px solid var(--line);padding-block:clamp(2.6rem,5vw,4rem) 0}
+.site-footer{background:linear-gradient(180deg,#081120 0%,#0A0E1C 100%);border-block-start:1px solid var(--line);padding-block:clamp(2.6rem,5vw,4rem) 0}
 .footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
 .footer-brand .brand{margin-block-end:1rem}
 .footer-brand p{color:var(--muted);font-size:.92rem;max-width:34ch}
@@ -403,7 +411,7 @@ body::after{
 .card,.step,.member{position:relative;isolation:isolate}
 .card::before,.step::after,.member::before{
   content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
-  background:radial-gradient(230px circle at var(--cx,50%) var(--cy,50%),rgba(46,123,246,.17),transparent 68%);
+  background:radial-gradient(230px circle at var(--cx,50%) var(--cy,50%),rgba(46,123,246,.17),rgba(124,92,245,.09) 52%,transparent 72%);
   opacity:0;transition:opacity .28s var(--ease);
 }
 .card:hover::before,.step:hover::after,.member:hover::before{opacity:1}
@@ -426,7 +434,7 @@ a.card:active{transform:translateY(-1px)}
 .hero-pointer{
   position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;
   border-radius:50%;pointer-events:none;z-index:0;opacity:0;
-  background:radial-gradient(circle,rgba(102,166,255,.26),rgba(46,123,246,.10) 42%,transparent 66%);
+  background:radial-gradient(circle,rgba(102,166,255,.26),rgba(124,92,245,.13) 44%,transparent 66%);
   transition:opacity .35s var(--ease);will-change:transform;
 }
 .hero-pointer.is-on{opacity:1}
