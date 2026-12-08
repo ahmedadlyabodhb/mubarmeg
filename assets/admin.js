@@ -52,6 +52,13 @@
   var countEl = root.querySelector('[data-count]');
   var signoutBtn = root.querySelector('[data-signout]');
   var sb = null;
+  // Decorative avatar: if the photo fails to load, the letter behind it stays visible.
+  var avatarImg = root.querySelector("[data-avatar] img");
+  if (avatarImg) {
+    var dropAvatar = function () { avatarImg.style.display = "none"; };
+    avatarImg.addEventListener("error", dropAvatar);
+    if (avatarImg.complete && avatarImg.naturalWidth === 0) dropAvatar();
+  }
 
   function say(text, ok) {
     if (!statusEl) return;

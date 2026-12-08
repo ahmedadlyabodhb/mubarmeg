@@ -335,6 +335,12 @@ form.contact{display:grid;gap:1rem}
 .admin-count{color:var(--muted-2);font-size:.9rem;margin-block:.6rem 0}
 .admin-list{display:grid;gap:1rem;margin-block-start:1.2rem}
 .admin-empty{color:var(--muted-2)}
+/* Signed-in avatar beside the sign-out button: small and round, with a letter behind
+   the photo so the bar still looks right if the image fails to load. */
+.admin-user{display:flex;align-items:center;gap:.7rem}
+.admin-avatar{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:.85rem;font-weight:600;line-height:1;box-shadow:0 0 0 1px var(--line-strong)}
+.admin-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
 .msg-card{
   border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
   padding:1.1rem 1.2rem;
