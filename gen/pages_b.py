@@ -521,7 +521,8 @@ def notfound(lang):
         home=u("", lang), home_l=T[lang]["home"], services=u("services", lang),
         services_l=esc(d(lang, "Services", "الخدمات")))
     return page(lang, "404", d(lang, "Page not found", "الصفحة غير موجودة"),
-                d(lang, "That page does not exist on mubarmeg.", "الصفحة دي مش موجودة على مبرمج."),
+                d(lang, "This address does not exist on the Mubarmeg site. Use the menu, or the button below, to get back to the services page and the contact page.",
+                       "العنوان ده مش موجود على موقع مبرمج. استخدم المنيو، أو الزرار اللي تحت، ترجع للخدمات ولصفحة التواصل."),
                 body)
 
 

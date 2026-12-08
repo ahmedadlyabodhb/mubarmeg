@@ -1,5 +1,5 @@
 # Insights: the index and the individual articles, in English and Arabic.
-from common import u, page, page_hero, section, cta_band, esc, d, ICONS
+from common import u, page, page_hero, section, cta_band, esc, d, ICONS, SITE, BASE
 
 POSTS = [
     {
@@ -164,7 +164,7 @@ POSTS = [
         "slug": "insights/spreadsheet-or-system",
         "date_en": "December 2026", "date_ar": "ديسمبر ٢٠٢٦",
         "en": {
-            "title": "When a spreadsheet is fine, and when it has become the problem",
+            "title": "When a spreadsheet stops being enough",
             "desc": "The spreadsheet is not the villain. Four signals that it has quietly become the bottleneck, what a small system does differently, and the middle path between the two.",
             "lede": "Every small business runs on a spreadsheet somewhere, and most of the time that is the correct decision. The question is not whether spreadsheets are good. It is when one stops being a tool and starts being the thing that breaks.",
             "blocks": [
@@ -274,9 +274,18 @@ def post(lang, slug):
         date=esc(p["date_ar"] if lang == "ar" else p["date_en"]),
         lede=esc(data["lede"]), blocks=_render(p, lang),
         index=u("insights", lang), back=esc(d(lang, "All insights", "كل المقالات")), arrow=ICONS["arrow"])
+    root = SITE + BASE + "/"
+    article = {"@type": "Article", "@id": SITE + u(p["slug"], lang) + "#article",
+               "headline": data["title"], "description": data["desc"], "inLanguage": lang,
+               "datePublished": "2026-12-08", "dateModified": "2026-12-08",
+               "author": {"@id": root + "#organization"}, "publisher": {"@id": root + "#organization"},
+               "image": root + "assets/og.png",
+               "mainEntityOfPage": {"@id": SITE + u(p["slug"], lang)},
+               "isPartOf": {"@id": root + "#website"}}
     return page(lang, p["slug"], data["title"], data["desc"],
                 page_hero(lang, [(u("insights", lang), esc(d(lang, "Insights", "مقالات")))],
-                          esc(data["title"]), esc(data["lede"])) + body + cta_band(lang))
+                          esc(data["title"]), esc(data["lede"])) + body + cta_band(lang),
+                extra_ld=article)
 
 
 def index(lang):
