@@ -6,6 +6,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
+V = "20261208a"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -279,7 +280,7 @@ def page(lang, slug, title, description, body, nav_slug=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/mubarmeg/assets/site.css">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css?v={v}">
 </head>
 <body>
 {header}
@@ -292,7 +293,7 @@ def page(lang, slug, title, description, body, nav_slug=None):
         lang=lang, dir="rtl" if lang == "ar" else "ltr", title=esc(full_title), desc=esc(description),
         canon=SITE + u(slug, lang), site=SITE, locale="ar_EG" if lang == "ar" else "en_US",
         alt_en=u(slug, "en"), alt_ar=u(slug, "ar"),
-        header=header(lang, nav_slug if nav_slug is not None else slug, t),
+        v=V, header=header(lang, nav_slug if nav_slug is not None else slug, t),
         body=body, footer=footer(lang, t))
     # copy uses <b> inside translated strings that pass through esc(); restore those tags
     html = html.replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
