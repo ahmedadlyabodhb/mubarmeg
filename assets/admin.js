@@ -94,6 +94,7 @@
       var contact = el('div', 'msg-contact');
       if (m.phone) {
         var tel = el('a', null, m.phone);
+        tel.dir = 'ltr';
         tel.href = 'tel:' + String(m.phone).replace(/[^0-9+]/g, '');
         contact.appendChild(tel);
       } else {
@@ -149,14 +150,18 @@
       }, function () { say(COPY.load, false); });
   }
 
+  var heroLede = document.querySelector('.page-hero .lede');
+
   function showSession(session) {
     if (session) {
       if (signinForm) signinForm.hidden = true;
       if (inbox) inbox.hidden = false;
+      if (heroLede) heroLede.hidden = true;
       load();
     } else {
       if (signinForm) signinForm.hidden = false;
       if (inbox) inbox.hidden = true;
+      if (heroLede) heroLede.hidden = false;
       if (listEl) listEl.textContent = '';
       if (countEl) countEl.textContent = '';
     }
