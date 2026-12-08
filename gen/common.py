@@ -6,7 +6,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208g"            # cache-busting stamp for site.css and site.js
+V = "20261208h"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -299,7 +299,7 @@ def page(lang, slug, title, description, body, nav_slug=None):
         lang=lang, dir="rtl" if lang == "ar" else "ltr", title=esc(full_title), desc=esc(description),
         canon=SITE + u(slug, lang), site=SITE, locale="ar_EG" if lang == "ar" else "en_US",
         alt_en=u(slug, "en"), alt_ar=u(slug, "ar"),
-        preload=('<link rel="preload" href="/mubarmeg/assets/fonts/plex-400-arabic.woff2" as="font" '
+        preload=('<link rel="preload" href="/mubarmeg/assets/fonts/plex-400-arabic.woff2?v=2" as="font" '
                  'type="font/woff2" crossorigin>') if lang == "ar" else "",
         v=V, header=header(lang, nav_slug if nav_slug is not None else slug, t),
         body=body, footer=footer(lang, t))
