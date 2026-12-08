@@ -28,9 +28,10 @@ drop policy if exists "owner can update messages" on public.messages;
 drop policy if exists "admin can read messages"   on public.messages;
 drop policy if exists "admin can update messages" on public.messages;
 
--- The public form may add a row, and nothing else.
+-- The public form may add a row, and nothing else. It also works while the owner is
+-- signed in: the browser sends the owner's token, and the role is then authenticated.
 create policy "public can send a message"
-  on public.messages for insert to anon
+  on public.messages for insert to anon, authenticated
   with check (true);
 
 -- Only the owner's account may read or change a row. Keyed on the email inside the
@@ -50,7 +51,7 @@ revoke all on public.messages from anon;
 revoke all on public.messages from authenticated;
 
 grant insert (name, phone, email, service, message, lang, path, client_ts)
-  on public.messages to anon;
+  on public.messages to anon, authenticated;
 grant select on public.messages to authenticated;
 grant update (is_read) on public.messages to authenticated;
 

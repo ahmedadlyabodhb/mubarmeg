@@ -31,7 +31,7 @@
       signedin: 'تم تسجيل الدخول.',
       badsignin: 'الإيميل أو الباسورد مش مظبوطين.',
       empty: 'مفيش رسايل لسه.',
-      count: function (n, unread) { return n + ' رسالة، ' + unread + ' مش مقروءة.'; },
+      count: function (n, unread) { return n + (n === 1 ? ' رسالة، ' : ' رسايل، ') + unread + ' مش مقروءة.'; },
       load: 'الرسايل مجابتش.',
       more: 'تفاصيل',
       emailLabel: 'الإيميل',
