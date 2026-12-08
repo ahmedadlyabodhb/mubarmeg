@@ -550,3 +550,15 @@ html[dir="rtl"] .marquee-track{animation-name:marquee-rtl}
   .hero-inner{padding-block:3.2rem 3.6rem}
   .section-head{margin-block-end:1.8rem}
 }
+
+/* Admin pages (the inbox) carry the violet accent; the public pages stay blue.
+   body.admin-page only exists on /admin/ and /ar/admin/, so nothing else moves. */
+.admin-page{--blue:#8B6BF8;--blue-hover:#9D82FA;--cyan:#C6B6FF}
+.admin-page .page-hero::before{
+  background-image:linear-gradient(to right,rgba(124,92,245,.20) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(124,92,245,.20) 1px,transparent 1px)}
+.admin-page .admin-signin,.admin-page .admin-recover{
+  padding:1.5rem;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,rgba(124,92,245,.08),rgba(124,92,245,0) 70%)}
+.admin-page .field input:focus{background:rgba(124,92,245,.09)}
+.admin-page .admin-avatar{background:linear-gradient(145deg,#9D82FA,#6B45E6);box-shadow:0 0 0 1px rgba(124,92,245,.55)}
