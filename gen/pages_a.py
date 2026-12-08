@@ -1,6 +1,7 @@
 # Home, services overview and the four service pages.
 from common import (SERVICES, ICONS, T, EMAIL, d, u, page, page_hero, section, card, checks,
                     step, cta_band, esc, marquee, TECH)
+from pages_insights import teaser
 
 
 def home(lang):
@@ -167,7 +168,7 @@ def home(lang):
             u("faq", lang), esc(d(lang, "All questions", "كل الأسئلة")), ICONS["arrow"]), alt=True)
 
     body = (hero + services + audience + how + why + standards + marquee(lang) + tech + faq
-            + cta_band(lang))
+            + teaser(lang) + cta_band(lang))
     return page(lang, "", d(lang, "Custom software for small businesses", "برمجيات مخصصة للأعمال الصغيرة"),
                 d(lang,
                   "Mubarmeg builds websites, online stores, management systems and automations for small businesses. Fixed quotes, delivered fully online.",

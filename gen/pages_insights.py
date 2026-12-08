@@ -296,6 +296,27 @@ def index(lang):
                 body)
 
 
+def teaser(lang):
+    """Home-page strip: the three articles, so they are reachable without the nav."""
+    cards = "".join(
+        '<a class="card" href="{h}" style="padding:1.35rem">'
+        '<h3 style="font-size:1.02rem;margin-block-end:.45rem">{t}</h3>'
+        '<p style="font-size:.93rem;line-height:1.65">{x}</p>'
+        '<span class="more" style="font-size:.86rem;margin-block-start:auto;padding-block-start:1rem">{more} {arrow}</span>'
+        '</a>'.format(h=u(p["slug"], lang), t=esc(p[lang]["title"]), x=esc(p[lang]["desc"]),
+                      more=esc(d(lang, "Read", "اقرا")), arrow=ICONS["arrow"])
+        for p in POSTS)
+    inner = ('<div class="grid g3">{cards}</div>'
+             '<p style="margin-block-start:1.7rem"><a class="more" href="{index}">{all} {arrow}</a></p>'
+             ).format(cards=cards, index=u("insights", lang),
+                      all=esc(d(lang, "All articles", "كل المقالات")), arrow=ICONS["arrow"])
+    return section(d(lang, "Insights", "مقالات"),
+                   esc(d(lang, "Notes from the work.", "ملاحظات من الشغل.")),
+                   esc(d(lang, "Three short pieces on the questions we hear most from shop, clinic and office owners.",
+                          "تلات مقالات قصيرة عن أكتر أسئلة بتوصلنا من أصحاب المحلات والعيادات والمكاتب.")),
+                   inner)
+
+
 def build(pages_out):
     for lang in ("en", "ar"):
         pages_out.append(index(lang))
