@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mubarmeg.netlify.app/sitemap.xml

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mubarmeg.netlify.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/services/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/services/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/services/websites/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/services/websites/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/services/systems/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/services/systems/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/services/automation/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/services/automation/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/services/support/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/services/support/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/work/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/work/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/technologies/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/technologies/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/process/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/process/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/faq/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/faq/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/contact/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/contact/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/privacy/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/privacy/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/terms/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mubarmeg.netlify.app/ar/terms/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
