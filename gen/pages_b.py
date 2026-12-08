@@ -1,5 +1,5 @@
 # Work, About, Technologies, Process, FAQ, Contact, legal pages and 404.
-from common import (SERVICES, ICONS, T, EMAIL, d, u, page, page_hero, section, card, checks,
+from common import (SERVICES, ICONS, T, EMAIL, V, d, u, page, page_hero, section, card, checks,
                     step, cta_band, esc, marquee)
 
 
@@ -373,20 +373,29 @@ def contact(lang):
                             "Tell us what you need. Fill the form or write to us directly, and we will reply within 24 hours.",
                             "قولنا محتاج إيه. املأ الفورم أو اكتبلنا مباشرة، وإحنا نرد خلال ٢٤ ساعة.")))
 
-    form = """<form class="contact" novalidate>
+    form = """<form class="contact" novalidate data-lang="{lang}" data-email="{email_addr}">
   <div class="form-row">
     <div class="field"><label for="name">{name}</label>
       <input id="name" name="name" type="text" autocomplete="name" required></div>
     <div class="field"><label for="phone">{phone}</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
   </div>
-  <div class="field"><label for="service">{service}</label>
-    <select id="service" name="service">
-      {options}
-    </select></div>
+  <div class="form-row">
+    <div class="field"><label for="contact-email">{email_l}</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label for="service">{service}</label>
+      <select id="service" name="service">
+        {options}
+      </select></div>
+  </div>
   <div class="field"><label for="message">{message}</label>
     <textarea id="message" name="message" required></textarea></div>
+  <div class="hp" aria-hidden="true">
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+  </div>
   <button class="btn btn-primary" type="submit">{send}</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
   <p class="form-note">{note}</p>
 </form>""".format(
         name=esc(d(lang, "Name", "الاسم")),
@@ -396,10 +405,12 @@ def contact(lang):
                         for s in SERVICES) +
                 '<option value="{v}">{l}</option>'.format(
                     v=esc(d(lang, "Something else", "حاجة تانية")), l=esc(d(lang, "Something else", "حاجة تانية"))),
+        lang=lang, email_addr=EMAIL,
+        email_l=esc(d(lang, "Email (optional)", "الإيميل (اختياري)")),
         message=esc(d(lang, "Message", "الرسالة")),
         send=esc(d(lang, "Send request", "ابعت الطلب")),
-        note=esc(d(lang, "This opens your mail app with the details filled in. Nothing is stored on this site.",
-                  "ده بيفتح برنامج البريد عندك والتفاصيل متكتوبة. مفيش حاجة بتتخزن على الموقع.")))
+        note=esc(d(lang, "Your message is stored so we can reply to it, and for nothing else. If the form is not connected yet, you will see our email address here instead.",
+                  "رسالتك بتتخزن عشان نقدر نرد عليها، وخلاص. ولو الفورم لسه مش متوصل، هتشوف إيميلنا هنا بدلها.")))
 
     side = """<div class="panel">
   <h3>{h}</h3>
@@ -421,9 +432,11 @@ def contact(lang):
         c=esc(d(lang, "A delivery date before anything starts", "ميعاد تسليم قبل ما أي حاجة تبدأ")),
         e=esc(d(lang, "No phone calls needed, unless you want one", "مفيش مكالمات إجبارية، إلا لو إنت عايز")))
 
+    scripts = ('<script src="/mubarmeg/assets/supabase-config.js?v={v}"></script>'
+               '<script src="/mubarmeg/assets/forms.js?v={v}" defer></script>').format(v=V)
     body = (hero
             + section("", "", "", '<div class="split"><div>{}</div><div>{}</div></div>'.format(form, side))
-            + cta_band(lang))
+            + cta_band(lang) + scripts)
     return page(lang, "contact", d(lang, "Contact Mubarmeg", "تواصل مع مبرمج"),
                 d(lang, "Contact Mubarmeg by email at ahmed.ai.dev12@gmail.com or through the form. Reply within 24 hours, fully online.",
                   "تواصل مع مبرمج على ahmed.ai.dev12@gmail.com أو من الفورم. رد خلال ٢٤ ساعة، أونلاين بالكامل."),
@@ -526,6 +539,45 @@ def notfound(lang):
                 body)
 
 
+def admin(lang):
+    """Private inbox. No message content exists in this page; everything is fetched after sign-in."""
+    hero = page_hero(lang, [], esc(d(lang, "Inbox", "الرسايل")),
+                     esc(d(lang, "Sign in to read the messages sent from the site.",
+                            "سجّل الدخول عشان تقرا الرسايل اللي جت من الموقع.")))
+    body = hero + """<section class="band"><div class="wrap">
+  <div class="admin" data-admin data-lang="{lang}">
+    <form class="admin-signin" novalidate>
+      <div class="field"><label for="admin-email">{email_l}</label>
+        <input id="admin-email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="admin-pass">{pass_l}</label>
+        <input id="admin-pass" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">{signin}</button>
+    </form>
+    <div class="admin-inbox" hidden>
+      <div class="admin-bar">
+        <h2>{inbox}</h2>
+        <button class="btn btn-ghost btn-sm" type="button" data-signout>{signout}</button>
+      </div>
+      <p class="admin-count" data-count></p>
+      <div class="admin-list" data-list></div>
+    </div>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </div>
+</div></section>
+<script src="/mubarmeg/assets/supabase-config.js?v={v}"></script>
+<script src="/mubarmeg/assets/admin.js?v={v}" defer></script>""".format(
+        lang=lang, v=V,
+        email_l=esc(d(lang, "Email", "الإيميل")),
+        pass_l=esc(d(lang, "Password", "الباسورد")),
+        signin=esc(d(lang, "Sign in", "تسجيل الدخول")),
+        inbox=esc(d(lang, "Messages", "الرسايل")),
+        signout=esc(d(lang, "Sign out", "خروج")))
+    return page(lang, "admin", d(lang, "Inbox", "الرسايل"),
+                d(lang, "Private inbox for the messages sent from the Mubarmeg site. Sign in to read them.",
+                  "صندوق خاص للرسايل اللي جت من موقع مبرمج. سجّل الدخول عشان تقراها."),
+                body, noindex=True)
+
+
 def build(pages_out):
     for lang in ("en", "ar"):
         pages_out.append(work(lang))
@@ -534,5 +586,6 @@ def build(pages_out):
         pages_out.append(process_page(lang))
         pages_out.append(faq_page(lang))
         pages_out.append(contact(lang))
+        pages_out.append(admin(lang))
         pages_out.append(privacy(lang))
         pages_out.append(terms(lang))

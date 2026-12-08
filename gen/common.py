@@ -7,7 +7,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208l"            # cache-busting stamp for site.css and site.js
+V = "20261208m"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -332,7 +332,7 @@ def footer(lang, t):
         contact_href=u("contact", lang), contact=t["contact"])
 
 
-def page(lang, slug, title, description, body, nav_slug=None, extra_ld=None):
+def page(lang, slug, title, description, body, nav_slug=None, extra_ld=None, noindex=False):
     t = T[lang]
     full_title = "{} | Mubarmeg".format(title) if lang == "en" else "{} | مبرمج".format(title)
     html = """<!doctype html>
@@ -390,6 +390,8 @@ def page(lang, slug, title, description, body, nav_slug=None, extra_ld=None):
         body=body, footer=footer(lang, t))
     # copy uses <b> inside translated strings that pass through esc(); restore those tags
     html = html.replace("&lt;b&gt;", "<b>").replace("&lt;/b&gt;", "</b>")
+    if noindex:
+        html = html.replace("</title>", '</title>\n<meta name="robots" content="noindex,nofollow">', 1)
     path = os.path.join(OUT, "ar" if lang == "ar" else "", slug.strip("/"))
     if slug in ("", "/"):
         path = os.path.join(OUT, "ar" if lang == "ar" else "")

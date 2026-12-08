@@ -30,8 +30,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ahmedadlyabodhb.github.io/mubarmeg/contact/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization", "name": "Mubarmeg", "alternateName": "مبرمج", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "logo": {"@type": "ImageObject", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/icon-512.png", "width": 512, "height": 512}, "image": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/og.png", "email": "ahmed.ai.dev12@gmail.com", "description": "A software studio building websites, management systems and automations for small businesses, delivered fully online."}, {"@type": "WebSite", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#website", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "name": "Mubarmeg", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/contact/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/contact/"}]}]}</script>
 
-<link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208l">
-<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261208l">
+<link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208m">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261208m">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,21 +61,30 @@
     <h1>Contact</h1>
     <p class="lede">Tell us what you need. Fill the form or write to us directly, and we will reply within 24 hours.</p>
   </div>
-</section><section class="band"><div class="wrap"><div class="split"><div><form class="contact" novalidate>
+</section><section class="band"><div class="wrap"><div class="split"><div><form class="contact" novalidate data-lang="en" data-email="ahmed.ai.dev12@gmail.com">
   <div class="form-row">
     <div class="field"><label for="name">Name</label>
       <input id="name" name="name" type="text" autocomplete="name" required></div>
     <div class="field"><label for="phone">WhatsApp number (optional)</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
   </div>
-  <div class="field"><label for="service">Service needed</label>
-    <select id="service" name="service">
-      <option value="Websites &amp; Online Stores">Websites &amp; Online Stores</option><option value="Small Management Systems">Small Management Systems</option><option value="Automation &amp; Integrations">Automation &amp; Integrations</option><option value="Monthly Support">Monthly Support</option><option value="Something else">Something else</option>
-    </select></div>
+  <div class="form-row">
+    <div class="field"><label for="contact-email">Email (optional)</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label for="service">Service needed</label>
+      <select id="service" name="service">
+        <option value="Websites &amp; Online Stores">Websites &amp; Online Stores</option><option value="Small Management Systems">Small Management Systems</option><option value="Automation &amp; Integrations">Automation &amp; Integrations</option><option value="Monthly Support">Monthly Support</option><option value="Something else">Something else</option>
+      </select></div>
+  </div>
   <div class="field"><label for="message">Message</label>
     <textarea id="message" name="message" required></textarea></div>
+  <div class="hp" aria-hidden="true">
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+  </div>
   <button class="btn btn-primary" type="submit">Send request</button>
-  <p class="form-note">This opens your mail app with the details filled in. Nothing is stored on this site.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="form-note">Your message is stored so we can reply to it, and for nothing else. If the form is not connected yet, you will see our email address here instead.</p>
 </form></div><div><div class="panel">
   <h3>What happens next</h3>
   <p style="color:var(--muted)">We read every message ourselves. No chatbot, no ticket number.</p>
@@ -93,7 +102,7 @@
     <a class="btn btn-primary" href="/mubarmeg/contact/">Order your service</a>
     <a class="btn btn-ghost" href="mailto:ahmed.ai.dev12@gmail.com">Email us</a>
   </div>
-</div></section>
+</div></section><script src="/mubarmeg/assets/supabase-config.js?v=20261208m"></script><script src="/mubarmeg/assets/forms.js?v=20261208m" defer></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

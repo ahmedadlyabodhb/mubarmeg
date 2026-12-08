@@ -30,8 +30,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ahmedadlyabodhb.github.io/mubarmeg/contact/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization", "name": "Mubarmeg", "alternateName": "مبرمج", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "logo": {"@type": "ImageObject", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/icon-512.png", "width": 512, "height": 512}, "image": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/og.png", "email": "ahmed.ai.dev12@gmail.com", "description": "استوديو برمجيات بيبني مواقع وأنظمة إدارة وأتمتة للأعمال الصغيرة، وكل حاجة بتتسلّم أونلاين."}, {"@type": "WebSite", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#website", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "name": "Mubarmeg", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/ar/contact/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/ar/"}, {"@type": "ListItem", "position": 2, "name": "تواصل معنا", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/ar/contact/"}]}]}</script>
 <link rel="preload" href="/mubarmeg/assets/fonts/plex-400-arabic.woff2?v=2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208l">
-<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261208l">
+<link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208m">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261208m">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -61,21 +61,30 @@
     <h1>تواصل معنا</h1>
     <p class="lede">قولنا محتاج إيه. املأ الفورم أو اكتبلنا مباشرة، وإحنا نرد خلال ٢٤ ساعة.</p>
   </div>
-</section><section class="band"><div class="wrap"><div class="split"><div><form class="contact" novalidate>
+</section><section class="band"><div class="wrap"><div class="split"><div><form class="contact" novalidate data-lang="ar" data-email="ahmed.ai.dev12@gmail.com">
   <div class="form-row">
     <div class="field"><label for="name">الاسم</label>
       <input id="name" name="name" type="text" autocomplete="name" required></div>
     <div class="field"><label for="phone">رقم واتساب (اختياري)</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
   </div>
-  <div class="field"><label for="service">الخدمة المطلوبة</label>
-    <select id="service" name="service">
-      <option value="مواقع ومتاجر إلكترونية">مواقع ومتاجر إلكترونية</option><option value="أنظمة إدارة صغيرة">أنظمة إدارة صغيرة</option><option value="أتمتة وربط الأنظمة">أتمتة وربط الأنظمة</option><option value="دعم شهري">دعم شهري</option><option value="حاجة تانية">حاجة تانية</option>
-    </select></div>
+  <div class="form-row">
+    <div class="field"><label for="contact-email">الإيميل (اختياري)</label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" inputmode="email"></div>
+    <div class="field"><label for="service">الخدمة المطلوبة</label>
+      <select id="service" name="service">
+        <option value="مواقع ومتاجر إلكترونية">مواقع ومتاجر إلكترونية</option><option value="أنظمة إدارة صغيرة">أنظمة إدارة صغيرة</option><option value="أتمتة وربط الأنظمة">أتمتة وربط الأنظمة</option><option value="دعم شهري">دعم شهري</option><option value="حاجة تانية">حاجة تانية</option>
+      </select></div>
+  </div>
   <div class="field"><label for="message">الرسالة</label>
     <textarea id="message" name="message" required></textarea></div>
+  <div class="hp" aria-hidden="true">
+    <label for="company">Company</label>
+    <input id="company" name="company" type="text" tabindex="-1" autocomplete="off">
+  </div>
   <button class="btn btn-primary" type="submit">ابعت الطلب</button>
-  <p class="form-note">ده بيفتح برنامج البريد عندك والتفاصيل متكتوبة. مفيش حاجة بتتخزن على الموقع.</p>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="form-note">رسالتك بتتخزن عشان نقدر نرد عليها، وخلاص. ولو الفورم لسه مش متوصل، هتشوف إيميلنا هنا بدلها.</p>
 </form></div><div><div class="panel">
   <h3>بيحصل إيه بعد كده</h3>
   <p style="color:var(--muted)">إحنا بنقرا كل رسالة بنفسنا. مفيش شات بوت ولا رقم تذكرة.</p>
@@ -93,7 +102,7 @@
     <a class="btn btn-primary" href="/mubarmeg/ar/contact/">اطلب خدمتك</a>
     <a class="btn btn-ghost" href="mailto:ahmed.ai.dev12@gmail.com">راسلنا بالإيميل</a>
   </div>
-</div></section>
+</div></section><script src="/mubarmeg/assets/supabase-config.js?v=20261208m"></script><script src="/mubarmeg/assets/forms.js?v=20261208m" defer></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">
