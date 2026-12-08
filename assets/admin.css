@@ -472,3 +472,16 @@ html[lang="ar"] .fieldset legend{text-transform:none;letter-spacing:0;font-size:
 .switch input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
 .kv{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between;font-size:.92rem}
 .kv span:last-child{color:var(--muted)}
+
+/* Light theme needs darker ink for the pills and links that sit on white. */
+html[data-theme="light"] .pill.st-new{background:rgba(124,92,245,.12);border-color:rgba(124,92,245,.38);color:#5334C4}
+html[data-theme="light"] .pill.st-review{background:rgba(224,165,74,.18);border-color:rgba(196,138,40,.45);color:#835509}
+html[data-theme="light"] .pill.st-progress{background:rgba(70,150,235,.14);border-color:rgba(48,120,200,.4);color:#1F5C9B}
+html[data-theme="light"] .pill.st-done{background:rgba(63,185,132,.16);border-color:rgba(35,150,105,.4);color:#156B4A}
+html[data-theme="light"] .pill.st-rejected{background:rgba(228,99,107,.14);border-color:rgba(200,70,78,.4);color:#A32B33}
+html[data-theme="light"] .dl dd a,
+html[data-theme="light"] .gate-aside a,
+html[data-theme="light"] .cust-open{color:#5334C4}
+html[data-theme="light"] .side-badge{background:#6B45E6}
+html[data-theme="light"] .toast{background:#FFFFFF;border-color:rgba(28,20,60,.16)}
+html[data-theme="light"] .chart-empty{border-color:rgba(28,20,60,.2)}
