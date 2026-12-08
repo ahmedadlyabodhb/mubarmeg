@@ -27,7 +27,7 @@ def home(lang):
         contact=u("contact", lang), cta=t["cta"], services=u("services", lang),
         view=d(lang, "View services", "شوف الخدمات"), tick=ICONS["tick"],
         c1=esc(d(lang, "100% online", "١٠٠٪ أونلاين")),
-        c2=esc(d(lang, "Fixed quotes", "سعر ثابت مكتوب")),
+        c2=esc(d(lang, "Arabic and English", "عربي وإنجليزي")),
         c3=esc(d(lang, "Reply within 24 hours", "رد خلال ٢٤ ساعة")))
 
     svc_cards = "".join(card(s["icon"], esc(s[lang][0]), esc(s[lang][1]),
