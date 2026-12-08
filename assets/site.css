@@ -17,9 +17,17 @@
   --radius:14px;
   --radius-sm:8px;
   --container:1180px;
+  /* one spacing and type scale, used by every page */
+  --pad-y:clamp(3.5rem,7vw,6rem);
+  --card-pad:1.6rem;
+  --grid-gap:1.1rem;
+  --h1:clamp(1.85rem,4vw,3rem);
+  --h2:clamp(1.6rem,3.1vw,2.5rem);
+  --h3:1.16rem;
+  --body-sm:.965rem;
   --ease:cubic-bezier(.22,.61,.36,1);
-  --font-head:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --font-body:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,sans-serif;
+  --font-head:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,sans-serif;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -43,7 +51,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.022em}
 html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] h4{
-  font-family:"IBM Plex Sans Arabic","Space Grotesk",sans-serif;letter-spacing:0;line-height:1.35;
+  font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;line-height:1.35;
 }
 p{margin:0}
 
@@ -168,30 +176,30 @@ html[lang="ar"] h1.hero-title{max-width:24ch;letter-spacing:0}
   mask-image:radial-gradient(ellipse 70% 100% at 50% 0%,#000 10%,transparent 75%);
 }
 .page-hero-inner{position:relative;padding-block:clamp(3rem,6vw,5rem)}
-.page-hero h1{font-size:clamp(1.85rem,4vw,3rem);max-width:24ch}
+.page-hero h1{font-size:var(--h1);max-width:24ch}
 .page-hero .lede{margin-block-start:1.1rem;max-width:62ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.1rem)}
 .crumbs{font-size:.82rem;color:var(--muted-2);margin-block-end:1.2rem;letter-spacing:.02em}
 .crumbs a:hover{color:var(--white)}
 .crumbs span{margin-inline:.45rem;opacity:.6}
 
 /* ---------- sections ---------- */
-section.band{padding-block:clamp(3.5rem,7vw,6rem)}
+section.band{padding-block:var(--pad-y)}
 .band-alt{background:var(--navy-2);border-block:1px solid var(--line)}
 .section-head{max-width:70ch;margin-block-end:clamp(2rem,4vw,3rem)}
 .section-head .kicker{
   display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--blue);font-weight:600;margin-block-end:.8rem;
 }
-.section-head h2{font-size:clamp(1.6rem,3.1vw,2.5rem)}
+.section-head h2{font-size:var(--h2)}
 .section-head p{margin-block-start:1rem;color:var(--muted)}
-.grid{display:grid;gap:1.1rem}
+.grid{display:grid;gap:var(--grid-gap)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 
 .card{
   position:relative;display:flex;flex-direction:column;
-  padding:1.6rem;border:1px solid var(--line);border-radius:var(--radius);
+  padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
   transition:border-color .2s var(--ease),transform .2s var(--ease),background .2s var(--ease);
 }
@@ -202,19 +210,19 @@ a.card:hover{border-color:rgba(46,123,246,.55);transform:translateY(-2px);backgr
   margin-block-end:1.1rem;
 }
 .card .icon svg{width:20px;height:20px}
-.card h3{font-size:1.16rem;margin-block-end:.6rem}
-.card p{color:var(--muted);font-size:.965rem}
+.card h3{font-size:var(--h3);margin-block-end:.6rem}
+.card p{color:var(--muted);font-size:var(--body-sm)}
 .card .price{
   margin-block-start:auto;padding-block-start:1.1rem;font-size:.9rem;color:var(--muted-2);
   white-space:nowrap;
 }
 .card .price b{color:var(--white);font-size:1rem;font-weight:600}
-.card .more{color:var(--blue);font-weight:600;font-size:.9rem;margin-block-start:1rem;display:inline-flex;align-items:center;gap:.4rem}
+.card .more{color:var(--blue);font-weight:600;font-size:.9rem;margin-block-start:auto;padding-block-start:1rem;display:inline-flex;align-items:center;gap:.4rem}
 a.card:hover .more{gap:.6rem}
 html[dir="rtl"] .more svg,html[dir="rtl"] .arrow{transform:scaleX(-1)}
 
 .steps{counter-reset:step;display:grid;gap:1.1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
-.step{position:relative;padding:1.6rem;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.022)}
+.step{position:relative;padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.022)}
 .step::before{
   counter-increment:step;content:counter(step,decimal-leading-zero);
   display:inline-block;font-family:var(--font-head);font-size:.85rem;font-weight:600;
@@ -274,14 +282,14 @@ details.faq p{margin-block-start:.85rem;color:var(--muted);font-size:.96rem}
   width:700px;height:700px;background:radial-gradient(circle,rgba(46,123,246,.16),transparent 62%);
   pointer-events:none;
 }
-.cta-inner{position:relative;padding-block:clamp(3rem,6vw,5rem);text-align:center}
+.cta-inner{position:relative;padding-block:var(--pad-y);text-align:center}
 .cta-inner h2{font-size:clamp(1.6rem,3.4vw,2.6rem);max-width:24ch;margin-inline:auto}
 .cta-inner p{color:var(--muted);max-width:52ch;margin:1rem auto 0}
 .cta-inner .hero-actions{margin-block-start:1.8rem}
 
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
-.member{padding:1.4rem;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.022)}
+.member{padding:var(--card-pad);border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.022)}
 .member .avatar{
   width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
   background:rgba(46,123,246,.13);border:1px solid rgba(46,123,246,.3);
@@ -447,6 +455,15 @@ html[dir="rtl"] .marquee-track{animation-name:marquee-rtl}
   .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:.5rem 0;padding-inline:1rem}
 }
 
+/* article body: one scale, shared by every insight */
+.prose h2{font-size:clamp(1.24rem,1.9vw,1.42rem);margin-block:2.2rem .8rem}
+.prose p{color:var(--muted);margin-block-end:1.1rem}
+.prose ul{margin-block-end:1.4rem}
+.prose .meta{color:var(--muted-2);font-size:.9rem;margin-block-end:1.6rem}
+.prose .lede{font-size:1.12rem;line-height:1.62;color:var(--white);margin-block-end:1.8rem}
+.prose .back{margin-block-start:2.4rem}
+.more-row{margin-block-start:1.7rem}
+
 /* ---------- mobile and touch: plain, fast, nothing compositing the whole page ----------
    Under 900px, or on any coarse-pointer device, the expensive effects are switched off
    entirely: no blend modes, no backdrop blur, no animated grid, no marquee animation,
@@ -460,13 +477,16 @@ html[dir="rtl"] .marquee-track{animation-name:marquee-rtl}
   .card:hover::before,.step:hover::after,.member:hover::before{opacity:0}
   .marquee{-webkit-mask-image:none;mask-image:none;padding-block:.9rem}
   .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;gap:.45rem 0;padding-inline:1rem}
+  html[dir="rtl"] .marquee-track{animation:none}
 
   /* tap targets: nothing under 44px */
   .lang-toggle a,.lang-toggle span{display:inline-flex;align-items:center;min-height:44px;padding-inline:.7rem}
   .nav-toggle{min-width:44px;min-height:44px;justify-content:center}
   .brand{min-height:44px}
   .btn{min-height:46px}
-  .more,.footer-col a,.footer-bottom a,.crumbs a{display:inline-flex;align-items:center;min-height:44px}
+  .more,.footer-col a,.footer-bottom a,.crumbs a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .lang-toggle a,.lang-toggle span{min-width:44px;justify-content:center}
+  .footer-brand p a,.panel a[href^="mailto"]{display:inline-flex;align-items:center;min-height:44px}
   .footer-col ul{gap:.1rem}
   .footer-bottom nav{gap:.9rem}
   details.faq summary{min-height:44px;align-items:center}

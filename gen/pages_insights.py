@@ -253,11 +253,11 @@ def _render(post, lang):
     out = []
     for kind, payload in post[lang]["blocks"]:
         if kind == "h2":
-            out.append('<h2 style="font-size:1.35rem;margin-block:2.2rem .8rem">{}</h2>'.format(esc(payload)))
+            out.append("<h2>{}</h2>".format(esc(payload)))
         elif kind == "p":
-            out.append('<p style="color:var(--muted);margin-block-end:1.1rem">{}</p>'.format(esc(payload)))
+            out.append("<p>{}</p>".format(esc(payload)))
         elif kind == "ul":
-            out.append('<ul class="checks" style="margin-block-end:1.4rem">{}</ul>'.format(
+            out.append('<ul class="checks">{}</ul>'.format(
                 "".join("<li>{}<span>{}</span></li>".format(ICONS["tick"], esc(x)) for x in payload)))
     return "".join(out)
 
@@ -265,13 +265,14 @@ def _render(post, lang):
 def post(lang, slug):
     p = next(x for x in POSTS if x["slug"] == slug)
     data = p[lang]
-    body = ('<section class="band"><div class="wrap"><div class="narrow">'
-            '<p style="color:var(--muted-2);font-size:.9rem;margin-block-end:1.6rem">{date}</p>'
+    body = ('<section class="band"><div class="wrap"><div class="narrow prose">'
+            '<p class="meta">{date}</p>'
+            '<p class="lede">{lede}</p>'
             '{blocks}'
-            '<p style="margin-block-start:2.4rem"><a class="more" href="{index}">{back} {arrow}</a></p>'
+            '<p class="back"><a class="more" href="{index}">{back} {arrow}</a></p>'
             '</div></div></section>').format(
         date=esc(p["date_ar"] if lang == "ar" else p["date_en"]),
-        blocks=_render(p, lang),
+        lede=esc(data["lede"]), blocks=_render(p, lang),
         index=u("insights", lang), back=esc(d(lang, "All insights", "كل المقالات")), arrow=ICONS["arrow"])
     return page(lang, p["slug"], data["title"], data["desc"],
                 page_hero(lang, [(u("insights", lang), esc(d(lang, "Insights", "مقالات")))],
@@ -279,16 +280,16 @@ def post(lang, slug):
 
 
 def index(lang):
-    cards = "".join("""<a class="card" href="{href}" style="padding:clamp(1.4rem,2.6vw,2rem)">
-  <h3 style="font-size:1.2rem;margin-block-end:.6rem">{title}</h3>
-  <p style="color:var(--muted);font-size:.98rem">{desc}</p>
-  <span class="more" style="margin-block-start:1rem">{more} {arrow}</span>
+    cards = "".join("""<a class="card" href="{href}">
+  <h3>{title}</h3>
+  <p>{desc}</p>
+  <span class="more">{more} {arrow}</span>
 </a>""".format(href=u(p["slug"], lang), title=esc(p[lang]["title"]), desc=esc(p[lang]["desc"]),
                 more=esc(d(lang, "Read", "اقرا")), arrow=ICONS["arrow"]) for p in POSTS)
     body = (page_hero(lang, [], esc(d(lang, "Insights", "مقالات")),
                       esc(d(lang, "Notes on the work behind small business software, written for owners rather than buyers.",
                               "ملاحظات عن الشغل اللي ورا برمجيات الأعمال الصغيرة، مكتوبة لأصحاب الشغل مش للمشتري.")))
-            + section("", "", "", '<div class="grid" style="gap:1rem">{}</div>'.format(cards))
+            + section("", "", "", '<div class="grid g3">{}</div>'.format(cards))
             + cta_band(lang))
     return page(lang, "insights", d(lang, "Insights", "مقالات"),
                 d(lang, "Practical notes on WhatsApp replies, clinic records and spreadsheets for small businesses.",
@@ -299,15 +300,12 @@ def index(lang):
 def teaser(lang):
     """Home-page strip: the three articles, so they are reachable without the nav."""
     cards = "".join(
-        '<a class="card" href="{h}" style="padding:1.35rem">'
-        '<h3 style="font-size:1.02rem;margin-block-end:.45rem">{t}</h3>'
-        '<p style="font-size:.93rem;line-height:1.65">{x}</p>'
-        '<span class="more" style="font-size:.86rem;margin-block-start:auto;padding-block-start:1rem">{more} {arrow}</span>'
-        '</a>'.format(h=u(p["slug"], lang), t=esc(p[lang]["title"]), x=esc(p[lang]["desc"]),
+        '<a class="card" href="{h}"><h3>{t}</h3><p>{x}</p>'
+        '<span class="more">{more} {arrow}</span></a>'.format(h=u(p["slug"], lang), t=esc(p[lang]["title"]), x=esc(p[lang]["desc"]),
                       more=esc(d(lang, "Read", "اقرا")), arrow=ICONS["arrow"])
         for p in POSTS)
     inner = ('<div class="grid g3">{cards}</div>'
-             '<p style="margin-block-start:1.7rem"><a class="more" href="{index}">{all} {arrow}</a></p>'
+             '<p class="more-row"><a class="more" href="{index}">{all} {arrow}</a></p>'
              ).format(cards=cards, index=u("insights", lang),
                       all=esc(d(lang, "All articles", "كل المقالات")), arrow=ICONS["arrow"])
     return section(d(lang, "Insights", "مقالات"),
