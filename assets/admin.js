@@ -23,7 +23,6 @@
       saved: 'Password saved. You are signed in.',
       linkbad: 'That did not save. The link may have expired, or the password is the same as the old one. Ask for a new link and try a different password.',
       empty: 'No messages yet.',
-      count: function (n, unread) { return n + ' messages, ' + unread + ' unread.'; },
       load: 'Could not load the messages.',
       more: 'Details',
       emailLabel: 'Email',
@@ -48,7 +47,6 @@
       saved: 'تم. الباسورد اتغير وانت داخل.',
       linkbad: 'محصلش. ممكن اللينك انتهت صلاحيته، أو الباسورد هو نفسه القديم. اطلب لينك جديد وجرب باسورد مختلف.',
       empty: 'مفيش رسايل لسه.',
-      count: function (n, unread) { return n + (n === 1 ? ' رسالة، ' : ' رسايل، ') + unread + ' مش مقروءة.'; },
       load: 'الرسايل مجابتش.',
       more: 'تفاصيل',
       emailLabel: 'الإيميل',
@@ -75,7 +73,8 @@
   var signinForm = root.querySelector('.admin-signin');
   var inbox = root.querySelector('.admin-inbox');
   var listEl = root.querySelector('[data-list]');
-  var countEl = root.querySelector('[data-count]');
+  var totalEl = root.querySelector('[data-stat="total"]');
+  var unreadEl = root.querySelector('[data-stat="unread"]');
   var signoutBtn = root.querySelector('[data-signout]');
   var recoverForm = root.querySelector('.admin-recover');
   var forgotLink = root.querySelector('[data-forgot]');
@@ -97,6 +96,12 @@
     statusEl.className = 'form-status ' + (ok ? 'is-ok' : 'is-bad');
   }
 
+  // The two count tiles above the list.
+  function setStats(total, unread) {
+    if (totalEl) totalEl.textContent = String(total);
+    if (unreadEl) unreadEl.textContent = String(unread);
+  }
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -115,7 +120,7 @@
     listEl.textContent = '';
     if (!rows || !rows.length) {
       listEl.appendChild(el('p', 'admin-empty', COPY.empty));
-      if (countEl) countEl.textContent = '';
+      setStats(0, 0);
       return;
     }
     var unread = 0;
@@ -178,7 +183,7 @@
       card.appendChild(actions);
       listEl.appendChild(card);
     });
-    if (countEl) countEl.textContent = COPY.count(rows.length, unread);
+    setStats(rows.length, unread);
   }
 
   function load() {
@@ -206,7 +211,7 @@
       if (inbox) inbox.hidden = true;
       if (heroLede) heroLede.hidden = false;
       if (listEl) listEl.textContent = '';
-      if (countEl) countEl.textContent = '';
+      setStats(0, 0);
     }
   }
 

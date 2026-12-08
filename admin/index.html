@@ -32,7 +32,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization", "name": "Mubarmeg", "alternateName": "مبرمج", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "logo": {"@type": "ImageObject", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/icon-512.png", "width": 512, "height": 512}, "image": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/og.png", "email": "ahmed.ai.dev12@gmail.com", "description": "A software studio building websites, management systems and automations for small businesses, delivered fully online."}, {"@type": "WebSite", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#website", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "name": "Mubarmeg", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/admin/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/"}, {"@type": "ListItem", "position": 2, "name": "Inbox", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/admin/"}]}]}</script>
 
 <link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208s">
-<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261209d">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261209e">
 </head>
 <body class="admin-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -81,21 +81,28 @@
       <button class="btn btn-primary" type="submit">Save the password</button>
     </form>
     <div class="admin-inbox" hidden>
-      <div class="admin-bar">
-        <h2>Messages</h2>
-        <div class="admin-user">
-          <span class="admin-avatar" data-avatar aria-hidden="true">A<img src="/mubarmeg/assets/ahmed-avatar.jpg" alt="" width="32" height="32" decoding="async"></span>
-          <button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>
+      <header class="admin-profile">
+        <span class="admin-avatar" data-avatar aria-hidden="true">A<img src="/mubarmeg/assets/ahmed-avatar.jpg" alt="" width="88" height="88" decoding="async"></span>
+        <div class="admin-id">
+          <span class="admin-name">Ahmed Adly</span>
+          <span class="admin-handle" dir="ltr">Ahmed-adly</span>
         </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>
+      </header>
+      <div class="admin-stats" aria-live="polite">
+        <div class="admin-stat"><span class="admin-stat-num" data-stat="total">0</span><span class="admin-stat-label">Total</span></div>
+        <div class="admin-stat"><span class="admin-stat-num" data-stat="unread">0</span><span class="admin-stat-label">Unread</span></div>
       </div>
-      <p class="admin-count" data-count></p>
-      <div class="admin-list" data-list></div>
+      <section class="admin-panel">
+        <div class="admin-panel-head"><h2>Messages</h2></div>
+        <div class="admin-list" data-list></div>
+      </section>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
   </div>
 </div></section>
 <script src="/mubarmeg/assets/supabase-config.js?v=20261208s"></script>
-<script src="/mubarmeg/assets/admin.js?v=20261209d" defer></script>
+<script src="/mubarmeg/assets/admin.js?v=20261209e" defer></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

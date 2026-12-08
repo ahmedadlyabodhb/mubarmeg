@@ -329,41 +329,50 @@ form.contact{display:grid;gap:1rem}
 
 /* ---------- admin inbox ---------- */
 .admin-signin{max-width:420px;display:grid;gap:1rem;margin-block-start:2rem}
-.admin-inbox{margin-block-start:2rem}
 .admin-aside{margin:0;font-size:.9rem}
 .admin-aside a{color:var(--cyan);text-decoration:none}
 .admin-aside a:hover{text-decoration:underline}
 .admin-recover{max-width:420px;display:grid;gap:1rem;margin-block-start:2rem}
 .admin-recover h2{margin:0;font-size:1.25rem}
 
-.admin-bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
-.admin-bar h2{margin:0}
-.admin-count{color:var(--muted-2);font-size:.9rem;margin-block:.6rem 0}
-.admin-list{display:grid;gap:1rem;margin-block-start:1.2rem}
-.admin-empty{color:var(--muted-2)}
-/* Signed-in avatar beside the sign-out button: small and round, with a letter behind
-   the photo so the bar still looks right if the image fails to load. */
-.admin-user{display:flex;align-items:center;gap:.7rem}
-.admin-avatar{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:.85rem;font-weight:600;line-height:1;box-shadow:0 0 0 1px var(--line-strong)}
+/* Signed in: a small dashboard. Profile first, then the counts, then the messages,
+   each in its own panel so nothing floats loose on the page. */
+.admin-inbox{display:grid;gap:1rem;margin-block-start:2rem}
+.admin-profile{display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem;padding:1.15rem 1.35rem;border:1px solid var(--line-strong);border-radius:var(--radius);background:linear-gradient(135deg,rgba(124,92,245,.18),rgba(124,92,245,0) 62%),var(--surface)}
+.admin-id{display:grid;gap:.15rem;min-width:0}
+.admin-name{font-family:var(--font-head);font-size:1.28rem;font-weight:600;line-height:1.25;color:var(--white);letter-spacing:-.01em}
+.admin-handle{font-size:.85rem;color:var(--muted-2)}
+.admin-profile [data-signout]{margin-inline-start:auto;flex:0 0 auto}
+/* Round avatar, noticeably larger than the old chip, with a letter behind the photo
+   so the header still reads right if the image fails to load. */
+.admin-avatar{position:relative;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:4.25rem;height:4.25rem;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-family:var(--font-head);font-size:1.5rem;font-weight:600;line-height:1;box-shadow:0 0 0 1px var(--line-strong)}
 .admin-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.9rem}
+.admin-stat{padding:.85rem 1.15rem;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}
+.admin-stat-num{display:block;font-family:var(--font-head);font-size:1.5rem;font-weight:600;line-height:1.15;color:var(--white)}
+.admin-stat-label{display:block;margin-block-start:.1rem;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2)}
+html[lang="ar"] .admin-stat-label{text-transform:none;letter-spacing:0;font-size:.85rem}
+.admin-panel{padding:1.1rem 1.3rem 1.3rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block-end:.85rem;border-block-end:1px solid var(--line)}
+.admin-panel-head h2{margin:0;font-size:1.1rem}
+.admin-list{display:grid;gap:.85rem;margin-block-start:1.1rem}
+.admin-empty{margin:0;padding:2rem 1rem;text-align:center;color:var(--muted-2);font-size:.95rem;border:1px dashed var(--line-strong);border-radius:var(--radius-sm)}
 
-.msg-card{
-  border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
-  padding:1.1rem 1.2rem;
-}
-.msg-card[data-read="true"]{opacity:.6}
+.msg-card{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);padding:1.05rem 1.15rem}
+.msg-card[data-read="true"]{opacity:.62}
 .msg-head{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline;justify-content:space-between}
 .msg-who{font-weight:600;color:var(--white)}
-.msg-when{color:var(--muted-2);font-size:.85rem}
-.msg-contact{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-block-start:.6rem;font-size:.9rem}
+.msg-when{color:var(--muted-2);font-size:.82rem}
+.msg-contact{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-block-start:.5rem;font-size:.9rem}
 .msg-contact a{color:var(--blue)}
-.msg-service{color:var(--muted-2);font-size:.85rem}
-.msg-body{white-space:pre-wrap;color:var(--muted);margin-block-start:.8rem;font-size:.95rem;line-height:1.75}
-.msg-actions{margin-block-start:.9rem}
-.msg-more{margin-block-start:.7rem}
-.msg-more summary{cursor:pointer;color:var(--muted-2);font-size:.85rem}
-.msg-more p{margin-block:.45rem 0 0;font-size:.85rem}
+.msg-service{color:var(--muted-2);font-size:.82rem}
+.msg-body{white-space:pre-wrap;color:var(--muted);margin-block-start:.7rem;font-size:.95rem;line-height:1.7}
+.msg-more{margin-block-start:.6rem}
+.msg-more summary{cursor:pointer;width:fit-content;color:var(--muted-2);font-size:.82rem}
+.msg-more summary:hover{color:var(--white)}
+.msg-more p{margin-block:.45rem 0 0;font-size:.82rem}
 .msg-more a{color:var(--blue)}
+.msg-actions{display:flex;align-items:center;justify-content:flex-end;margin-block-start:.85rem;padding-block-start:.7rem;border-block-start:1px solid var(--line)}
 .muted{color:var(--muted-2)}
 
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -561,5 +570,6 @@ html[dir="rtl"] .marquee-track{animation-name:marquee-rtl}
   padding:1.5rem;border:1px solid var(--line);border-radius:var(--radius);
   background:linear-gradient(180deg,rgba(124,92,245,.08),rgba(124,92,245,0) 70%)}
 .admin-page .field input:focus{background:rgba(124,92,245,.09)}
-.admin-page .admin-avatar{background:linear-gradient(145deg,#9D82FA,#6B45E6);box-shadow:0 0 0 1px rgba(124,92,245,.55)}
+.admin-page .admin-avatar{background:linear-gradient(145deg,#9D82FA,#6B45E6);box-shadow:0 0 0 1px rgba(124,92,245,.55),0 0 0 6px rgba(124,92,245,.12)}
+.admin-page .admin-stat{border-color:rgba(124,92,245,.26);background:linear-gradient(180deg,rgba(124,92,245,.10),rgba(124,92,245,0) 85%),var(--surface-2)}
 .admin-page .btn-primary{background:linear-gradient(180deg,#A98BFF 0%,#7C5CF5 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 10px 24px -18px rgba(124,92,245,.9)}
