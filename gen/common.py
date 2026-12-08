@@ -6,7 +6,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208d"            # cache-busting stamp for site.css and site.js
+V = "20261208e"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',

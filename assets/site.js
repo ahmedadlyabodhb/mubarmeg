@@ -35,6 +35,25 @@
     });
   });
 
+  // The panel must never leave the page locked: Escape, a tap outside, or a resize closes it.
+  function closeNav() {
+    if (!nav) return;
+    nav.setAttribute('data-open', 'false');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && nav && nav.getAttribute('data-open') === 'true') closeNav();
+  });
+  document.addEventListener('click', function (event) {
+    if (!nav || nav.getAttribute('data-open') !== 'true') return;
+    if (nav.contains(event.target) || (toggle && toggle.contains(event.target))) return;
+    closeNav();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > 760 && nav && nav.getAttribute('data-open') === 'true') closeNav();
+  });
+
   // Contact form: compose a mailto from the fields, no backend involved
   var form = document.querySelector('form.contact');
   if (form) {
@@ -49,6 +68,15 @@
       var phone = get('phone');
       var service = get('service');
       var message = get('message');
+      if (!name || !message) {
+        var warn = form.querySelector('.form-note');
+        if (warn) warn.textContent = lang === 'ar'
+          ? 'اكتب اسمك ورسالتك الأول، وبعدها ابعت.'
+          : 'Add your name and a short message first, then send.';
+        var missing = form.querySelector(!name ? '[name="name"]' : '[name="message"]');
+        if (missing) missing.focus();
+        return;
+      }
       var subject = lang === 'ar'
         ? 'طلب جديد من الموقع — ' + (service || 'خدمة')
         : 'New enquiry from the site — ' + (service || 'service');
@@ -69,41 +97,75 @@
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var wide = window.matchMedia('(min-width: 900px)').matches;
+  var fancy = fine && wide && !reduce;          // pointer effects: desktop only
   var frame = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
 
-  // Reveal on scroll, once, with a short stagger across the cards in a row.
+  function show(el) {
+    el.classList.remove('reveal', 'is-in');
+    el.style.removeProperty('--reveal-delay');
+  }
+
+  // Reveal on scroll. The page is visible by default and only elements below the fold are
+  // hidden. If the observer never reports within a second, or the browser never calls it
+  // again, everything is shown: an old WebView can never leave a blank section behind.
   if ('IntersectionObserver' in window && !reduce) {
     var perParent = new Map();
+    var pending = [];
+    var reported = false;
     var targets = document.querySelectorAll(
       'section.band .section-head, section.band .card, section.band .step, ' +
       'section.band .member, section.band .panel, section.band table.spec'
     );
     var observer = new IntersectionObserver(function (entries) {
+      reported = true;
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         var el = entry.target;
         observer.unobserve(el);
+        pending = pending.filter(function (item) { return item !== el; });
         el.classList.add('is-in');
         var delay = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0;
-        setTimeout(function () {
-          el.classList.remove('reveal', 'is-in');
-          el.style.removeProperty('--reveal-delay');
-        }, 460 + delay);
+        setTimeout(function () { show(el); }, 460 + delay);
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
 
+    function revealAll() {
+      observer.disconnect();
+      pending.forEach(show);
+      pending = [];
+    }
+
     Array.prototype.forEach.call(targets, function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) return; // already on screen
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) return;
       var parent = el.parentElement;
       var index = perParent.get(parent) || 0;
       perParent.set(parent, index + 1);
       el.style.setProperty('--reveal-delay', Math.min(index, 4) * 70 + 'ms');
       el.classList.add('reveal');
+      pending.push(el);
       observer.observe(el);
     });
+
+    // Watchdog: no report from the observer inside a second means it is not going to run.
+    setTimeout(function () { if (!reported) revealAll(); }, 1000);
+
+    // Second net: anything still hidden once scrolling stops is shown, animation or not.
+    var sweep;
+    window.addEventListener('scroll', function () {
+      if (!pending.length) return;
+      clearTimeout(sweep);
+      sweep = setTimeout(function () {
+        var h = window.innerHeight;
+        pending.slice().forEach(function (el) {
+          if (el.getBoundingClientRect().top < h * 0.98) show(el);
+        });
+        pending = pending.filter(function (el) { return el.classList.contains('reveal'); });
+      }, 260);
+    }, { passive: true });
   }
 
-  if (!fine || reduce) return;
+  if (!fancy) return;
 
   // Hero: a soft glow that follows the pointer, blended into the grid.
   var hero = document.querySelector('.hero');
