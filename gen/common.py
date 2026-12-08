@@ -7,7 +7,7 @@ OUT = ROOT                      # the site is served from the repository root
 BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
 SITE = "https://ahmedadlyabodhb.github.io"
-V = "20261208j"            # cache-busting stamp for site.css and site.js
+V = "20261208l"            # cache-busting stamp for site.css and site.js
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -86,6 +86,7 @@ T = {
         "lang_other_full": "العربية",
         "footer_tag": "Custom software for small businesses, delivered online.",
         "footer_services": "Services",
+        "footer_by_business": "By business",
         "footer_company": "Company",
         "footer_legal": "Legal",
         "footer_all_services": "All services",
@@ -107,6 +108,7 @@ T = {
         "lang_other_full": "English",
         "footer_tag": "برمجيات مخصصة للأعمال الصغيرة، تُسلَّم أونلاين.",
         "footer_services": "الخدمات",
+        "footer_by_business": "حسب نشاطك",
         "footer_company": "الشركة",
         "footer_legal": "قانوني",
         "footer_all_services": "كل الخدمات",
@@ -145,7 +147,23 @@ CRUMBS = {
                                         "العيادة الصغيرة محتاجة إيه فعلًا من ملف المريض"),
     "insights/spreadsheet-or-system": ("When a spreadsheet is fine, and when it has become the problem",
                                        "الشيت كفاية امتى، وبيبقى هو المشكلة امتى"),
+    "website-for-shops": ("A website for your shop", "موقع لمحلك"),
+    "website-for-clinics": ("A website for your clinic", "موقع لعيادتك"),
+    "website-for-restaurants": ("A website for your café or restaurant", "موقع للكافيه أو المطعم"),
+    "whatsapp-auto-reply": ("A WhatsApp auto-reply that answers on time", "واتساب أوتوماتيك بيرد في وقته"),
+    "inventory-and-invoices": ("Inventory and invoices in one place", "مخزون وفواتير في مكان واحد"),
+    "monthly-website-support": ("Someone to keep the site running", "حد يخلي الموقع شغال"),
 }
+
+# Landing pages by type of business, for the footer column.
+LANDING_NAV = [
+    ("website-for-shops", ("Your shop", "محلك")),
+    ("website-for-clinics", ("Your clinic", "عيادتك")),
+    ("website-for-restaurants", ("Café or restaurant", "كافيه أو مطعم")),
+    ("whatsapp-auto-reply", ("WhatsApp auto-reply", "واتساب أوتوماتيك")),
+    ("inventory-and-invoices", ("Inventory and invoices", "مخزون وفواتير")),
+    ("monthly-website-support", ("Monthly support", "دعم شهري")),
+]
 
 
 def structured_data(lang, slug, title, description, extra=None):
@@ -251,6 +269,8 @@ def header(lang, slug, t):
 def footer(lang, t):
     svc = "".join('<li><a href="{h}">{l}</a></li>'.format(h=u(s["slug"], lang), l=esc(s[lang][0]))
                   for s in SERVICES)
+    landing = "".join('<li><a href="{h}">{l}</a></li>'.format(h=u(s, lang), l=esc(v[0 if lang == "en" else 1]))
+                      for s, v in LANDING_NAV)
     company = "".join('<li><a href="{h}">{l}</a></li>'.format(h=u(k, lang), l=esc(v)) for k, v in [
         ("about", d(lang, "About us", "عننا")),
         ("work", d(lang, "Our work", "شغلنا")),
@@ -274,6 +294,10 @@ def footer(lang, t):
       <div class="footer-col">
         <h4>{services}</h4>
         <ul><li><a href="{all_href}">{all}</a></li>{svc}</ul>
+      </div>
+      <div class="footer-col">
+        <h4>{by_business}</h4>
+        <ul>{landing}</ul>
       </div>
       <div class="footer-col">
         <h4>{company}</h4>
@@ -301,7 +325,8 @@ def footer(lang, t):
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>""".format(
         home_href=u("", lang), tag=esc(t["footer_tag"]), email=EMAIL,
         services=t["footer_services"], all=t["footer_all_services"], all_href=u("services", lang),
-        svc=svc, company=t["footer_company"], company_links=company,
+        svc=svc, landing=landing, company=t["footer_company"], company_links=company,
+        by_business=t["footer_by_business"],
         legal=t["footer_legal"], privacy_href=u("privacy", lang), privacy=t["privacy"],
         terms_href=u("terms", lang), terms=t["terms"], rights=t["rights"],
         contact_href=u("contact", lang), contact=t["contact"])

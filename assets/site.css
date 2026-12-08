@@ -253,7 +253,7 @@ html[dir="rtl"] .more svg,html[dir="rtl"] .arrow{transform:scaleX(-1)}
 .panel h3{font-size:1.1rem;margin-block-end:1rem}
 
 .note{
-  border-inline-start:2px solid var(--blue);padding:.2rem 0 .2rem 1rem;
+  border-inline-start:2px solid var(--blue);padding-block:.2rem;padding-inline-start:1rem;
   color:var(--muted);font-size:.95rem;
 }
 html[dir="rtl"] .note{border-inline-start:2px solid var(--blue)}
@@ -322,7 +322,7 @@ form.contact{display:grid;gap:1rem}
 
 /* footer */
 .site-footer{background:linear-gradient(180deg,#081120 0%,#0A0E1C 100%);border-block-start:1px solid var(--line);padding-block:clamp(2.6rem,5vw,4rem) 0}
-.footer-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.footer-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:2rem}
 .footer-brand .brand{margin-block-end:1rem}
 .footer-brand p{color:var(--muted);font-size:.92rem;max-width:34ch}
 .footer-col h4{

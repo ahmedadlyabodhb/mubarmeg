@@ -10,6 +10,8 @@ ar/insights/clinic-patient-records/index.html
 ar/insights/index.html
 ar/insights/spreadsheet-or-system/index.html
 ar/insights/whatsapp-late-replies/index.html
+ar/inventory-and-invoices/index.html
+ar/monthly-website-support/index.html
 ar/privacy/index.html
 ar/process/index.html
 ar/services/automation/index.html
@@ -19,6 +21,10 @@ ar/services/systems/index.html
 ar/services/websites/index.html
 ar/technologies/index.html
 ar/terms/index.html
+ar/website-for-clinics/index.html
+ar/website-for-restaurants/index.html
+ar/website-for-shops/index.html
+ar/whatsapp-auto-reply/index.html
 ar/work/index.html
 contact/index.html
 faq/index.html
@@ -27,6 +33,8 @@ insights/clinic-patient-records/index.html
 insights/index.html
 insights/spreadsheet-or-system/index.html
 insights/whatsapp-late-replies/index.html
+inventory-and-invoices/index.html
+monthly-website-support/index.html
 privacy/index.html
 process/index.html
 robots.txt
@@ -39,4 +47,8 @@ site.webmanifest
 sitemap.xml
 technologies/index.html
 terms/index.html
+website-for-clinics/index.html
+website-for-restaurants/index.html
+website-for-shops/index.html
+whatsapp-auto-reply/index.html
 work/index.html

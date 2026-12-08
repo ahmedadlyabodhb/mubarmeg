@@ -2,6 +2,7 @@
 from common import (SERVICES, ICONS, T, EMAIL, d, u, page, page_hero, section, card, checks,
                     step, cta_band, esc, marquee, TECH)
 from pages_insights import teaser
+from pages_landing import landing_links
 
 
 def home(lang):
@@ -428,7 +429,13 @@ def service_page(lang, slug):
                            '<li>{}<span><a href="{}">{}</a></li>'.format(ICONS["tick"], u(o["slug"], lang), esc(o[lang][0]))
                            for o in SERVICES if o["slug"] != slug) + '</ul>'))
 
-    body = hero.replace('</div>\n</section>', price_badge + '</div>\n</section>') + includes + steps + cost + cta_band(lang)
+    related = landing_links(lang, slug)
+    for_you = ""
+    if related:
+        for_you = section("", esc(d(lang, "For your type of business", "لنشاطك إنت")), "",
+                          '<ul class="checks">' + related + '</ul>', alt=True)
+
+    body = hero.replace('</div>\n</section>', price_badge + '</div>\n</section>') + includes + steps + cost + for_you + cta_band(lang)
     return page(lang, slug, svc[lang][0],
                 "{}. {}".format(svc[lang][1], svc[lang][2]),
                 body)
