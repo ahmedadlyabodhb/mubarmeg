@@ -32,7 +32,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization", "name": "Mubarmeg", "alternateName": "مبرمج", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "logo": {"@type": "ImageObject", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/icon-512.png", "width": 512, "height": 512}, "image": "https://ahmedadlyabodhb.github.io/mubarmeg/assets/og.png", "email": "ahmed.ai.dev12@gmail.com", "description": "A software studio building websites, management systems and automations for small businesses, delivered fully online."}, {"@type": "WebSite", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#website", "url": "https://ahmedadlyabodhb.github.io/mubarmeg/", "name": "Mubarmeg", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://ahmedadlyabodhb.github.io/mubarmeg/#organization"}}, {"@type": "BreadcrumbList", "@id": "https://ahmedadlyabodhb.github.io/mubarmeg/admin/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/"}, {"@type": "ListItem", "position": 2, "name": "Inbox", "item": "https://ahmedadlyabodhb.github.io/mubarmeg/admin/"}]}]}</script>
 
 <link rel="stylesheet" href="/mubarmeg/assets/fonts.css?v=20261208s">
-<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261209a">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css?v=20261209b">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,11 +65,20 @@
 </section><section class="band"><div class="wrap">
   <div class="admin" data-admin data-lang="en">
     <form class="admin-signin" novalidate>
-      <div class="field"><label for="admin-email">Email</label>
-        <input id="admin-email" name="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="admin-username">Username</label>
+        <input id="admin-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
       <div class="field"><label for="admin-pass">Password</label>
         <input id="admin-pass" name="password" type="password" autocomplete="current-password" required></div>
       <button class="btn btn-primary" type="submit">Sign in</button>
+      <p class="admin-aside"><a href="#" data-forgot>Forgot password?</a></p>
+    </form>
+    <form class="admin-recover" hidden novalidate>
+      <h2>Set a new password</h2>
+      <div class="field"><label for="admin-newpass">New password</label>
+        <input id="admin-newpass" name="password" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="admin-newpass2">Repeat the new password</label>
+        <input id="admin-newpass2" name="password2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn btn-primary" type="submit">Save the password</button>
     </form>
     <div class="admin-inbox" hidden>
       <div class="admin-bar">
@@ -86,7 +95,7 @@
   </div>
 </div></section>
 <script src="/mubarmeg/assets/supabase-config.js?v=20261208s"></script>
-<script src="/mubarmeg/assets/admin.js?v=20261209a" defer></script>
+<script src="/mubarmeg/assets/admin.js?v=20261209b" defer></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

@@ -1,4 +1,7 @@
 /* Admin inbox: sign in with Supabase auth, then read the messages table.
+   The owner signs in with a username; it maps to the account's email here, so the
+   address never has to be typed on the page. A password reset link from Supabase
+   lands back here and turns into the set-a-new-password form.
    Nothing is rendered until a session exists, and the page source holds no data. */
 (function () {
   var root = document.querySelector('[data-admin]');
@@ -11,7 +14,14 @@
       off: 'This page is not set up yet. Add the Supabase URL and anon key to assets/supabase-config.js.',
       signin: 'Signing in...',
       signedin: 'Signed in.',
-      badsignin: 'That email and password did not match.',
+      badsignin: 'That username and password did not match.',
+      forgot: 'Sending the reset link...',
+      forgotSent: 'If that account exists, a reset link is on its way. Check the inbox for ahmed.ai.dev12@gmail.com.',
+      forgotFail: 'The reset email did not send. Try again in a minute.',
+      mismatch: 'The two passwords do not match.',
+      shortpass: 'Use at least 8 characters.',
+      saved: 'Password saved. You are signed in.',
+      linkbad: 'That reset link has expired. Ask for a new one.',
       empty: 'No messages yet.',
       count: function (n, unread) { return n + ' messages, ' + unread + ' unread.'; },
       load: 'Could not load the messages.',
@@ -29,7 +39,14 @@
       off: 'الصفحة دي لسه مش متظبطة. ضيف رابط Supabase والمفتاح العام في assets/supabase-config.js.',
       signin: 'بنسجّل الدخول...',
       signedin: 'تم تسجيل الدخول.',
-      badsignin: 'الإيميل أو الباسورد مش مظبوطين.',
+      badsignin: 'اسم المستخدم أو الباسورد مش مظبوطين.',
+      forgot: 'بنبعت لينك تغيير الباسورد...',
+      forgotSent: 'لو الحساب ده موجود، لينك تغيير الباسورد في طريقه. بص على إيميل ahmed.ai.dev12@gmail.com.',
+      forgotFail: 'الإيميل مجاش. جرب تاني بعد دقيقة.',
+      mismatch: 'الباسوردين مش زي بعض.',
+      shortpass: 'خلي الباسورد 8 حروف على الأقل.',
+      saved: 'تم. الباسورد اتغير وانت داخل.',
+      linkbad: 'اللينك ده انتهت صلاحيته. اطلب واحد جديد.',
       empty: 'مفيش رسايل لسه.',
       count: function (n, unread) { return n + (n === 1 ? ' رسالة، ' : ' رسايل، ') + unread + ' مش مقروءة.'; },
       load: 'الرسايل مجابتش.',
@@ -45,13 +62,27 @@
     }
   }[lang];
 
+  /* One owner account. The username is what he types; Supabase only ever sees the email. */
+  var OWNER_EMAIL = 'ahmed.ai.dev12@gmail.com';
+  var USERNAMES = { 'ahmed-adly': OWNER_EMAIL };
+
+  function emailFor(name) {
+    var key = String(name || '').trim().toLowerCase();
+    return USERNAMES[key] || null;
+  }
+
   var statusEl = root.querySelector('.form-status');
   var signinForm = root.querySelector('.admin-signin');
   var inbox = root.querySelector('.admin-inbox');
   var listEl = root.querySelector('[data-list]');
   var countEl = root.querySelector('[data-count]');
   var signoutBtn = root.querySelector('[data-signout]');
+  var recoverForm = root.querySelector('.admin-recover');
+  var forgotLink = root.querySelector('[data-forgot]');
   var sb = null;
+  // A reset link comes back with the recovery tokens in the hash; the form must show
+  // before the session is read, or the inbox would open instead.
+  var recovering = /(^|[#&?])type=recovery/.test(window.location.hash || '');
   // Decorative avatar: if the photo fails to load, the letter behind it stays visible.
   var avatarImg = root.querySelector("[data-avatar] img");
   if (avatarImg) {
@@ -164,6 +195,7 @@
   var heroLede = document.querySelector('.page-hero .lede');
 
   function showSession(session) {
+    if (recovering) return;
     if (session) {
       if (signinForm) signinForm.hidden = true;
       if (inbox) inbox.hidden = false;
@@ -178,26 +210,87 @@
     }
   }
 
+  function showRecover() {
+    recovering = true;
+    if (signinForm) signinForm.hidden = true;
+    if (inbox) inbox.hidden = true;
+    if (recoverForm) recoverForm.hidden = false;
+    if (heroLede) heroLede.hidden = true;
+    if (statusEl) { statusEl.textContent = ''; statusEl.className = 'form-status'; }
+  }
+
+  function backToSignin() {
+    recovering = false;
+    if (recoverForm) recoverForm.hidden = true;
+    if (signinForm) signinForm.hidden = false;
+    if (inbox) inbox.hidden = true;
+    if (heroLede) heroLede.hidden = false;
+  }
+
   function start() {
     sb.auth.getSession().then(function (res) {
       showSession(res && res.data ? res.data.session : null);
     });
-    sb.auth.onAuthStateChange(function (event, session) { showSession(session); });
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (event === 'PASSWORD_RECOVERY') { showRecover(); return; }
+      showSession(session);
+    });
+    if (recovering) showRecover();
 
     if (signinForm) {
       signinForm.addEventListener('submit', function (event) {
         event.preventDefault();
-        var emailEl = signinForm.querySelector('[name="email"]');
+        var userEl = signinForm.querySelector('[name="username"]');
         var passEl = signinForm.querySelector('[name="password"]');
-        var email = emailEl ? emailEl.value.trim() : '';
+        var email = emailFor(userEl ? userEl.value : '');
         var pass = passEl ? passEl.value : '';
-        if (!email || !pass) return;
+        if (!pass) return;
+        // An unknown username fails the same way a wrong password does.
+        if (!email) { say(COPY.badsignin, false); return; }
         say(COPY.signin, true);
         sb.auth.signInWithPassword({ email: email, password: pass }).then(function (res) {
           if (res && res.error) { say(COPY.badsignin, false); return; }
           say(COPY.signedin, true);
           if (passEl) passEl.value = '';
         }, function () { say(COPY.badsignin, false); });
+      });
+    }
+
+    if (forgotLink) {
+      forgotLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        say(COPY.forgot, true);
+        var back = window.location.origin + window.location.pathname;
+        sb.auth.resetPasswordForEmail(OWNER_EMAIL, { redirectTo: back }).then(function (res) {
+          if (res && res.error) { say(COPY.forgotFail, false); return; }
+          say(COPY.forgotSent, true);
+        }, function () { say(COPY.forgotFail, false); });
+      });
+    }
+
+    if (recoverForm) {
+      recoverForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var p1 = recoverForm.querySelector('[name="password"]');
+        var p2 = recoverForm.querySelector('[name="password2"]');
+        var a = p1 ? p1.value : '';
+        var b = p2 ? p2.value : '';
+        if (a.length < 8) { say(COPY.shortpass, false); return; }
+        if (a !== b) { say(COPY.mismatch, false); return; }
+        sb.auth.updateUser({ password: a }).then(function (res) {
+          if (res && res.error) { backToSignin(); say(COPY.linkbad, false); return; }
+          if (p1) p1.value = '';
+          if (p2) p2.value = '';
+          recovering = false;
+          if (recoverForm) recoverForm.hidden = true;
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+          say(COPY.saved, true);
+          sb.auth.getSession().then(function (r) {
+            showSession(r && r.data ? r.data.session : null);
+          });
+        }, function () { backToSignin(); say(COPY.linkbad, false); });
       });
     }
 

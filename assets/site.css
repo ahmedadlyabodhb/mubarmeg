@@ -330,6 +330,12 @@ form.contact{display:grid;gap:1rem}
 /* ---------- admin inbox ---------- */
 .admin-signin{max-width:420px;display:grid;gap:1rem;margin-block-start:2rem}
 .admin-inbox{margin-block-start:2rem}
+.admin-aside{margin:0;font-size:.9rem}
+.admin-aside a{color:var(--cyan);text-decoration:none}
+.admin-aside a:hover{text-decoration:underline}
+.admin-recover{max-width:420px;display:grid;gap:1rem;margin-block-start:2rem}
+.admin-recover h2{margin:0;font-size:1.25rem}
+
 .admin-bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .admin-bar h2{margin:0}
 .admin-count{color:var(--muted-2);font-size:.9rem;margin-block:.6rem 0}
