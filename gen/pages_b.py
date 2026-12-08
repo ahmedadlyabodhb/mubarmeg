@@ -110,7 +110,7 @@ def about(lang):
     <p style="color:var(--muted);margin-block-start:1rem">{p3}</p>
   </div>
   <div style="text-align:center">
-    <img src="/assets/logo-full.png" alt="Mubarmeg mark" width="200" height="200" style="margin-inline:auto;max-width:200px">
+    <img src="/mubarmeg/assets/logo-full.png" alt="Mubarmeg mark" width="200" height="200" style="margin-inline:auto;max-width:200px">
   </div>
 </div>""".format(
         h=esc(d(lang, "Five engineers, one company", "خمس مهندسين، شركة واحدة")),

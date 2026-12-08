@@ -2,9 +2,10 @@
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "dist")
+OUT = ROOT                      # the site is served from the repository root
+BASE = "/mubarmeg"              # project path on GitHub Pages
 EMAIL = "ahmed.ai.dev12@gmail.com"
-SITE = "https://mubarmeg.netlify.app"
+SITE = "https://ahmedadlyabodhb.github.io"
 
 ICONS = {
     "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 2.6 15.4 0 18M12 3c-2.6 2.6-2.6 15.4 0 18"/></svg>',
@@ -116,7 +117,7 @@ T = {
 
 def u(slug, lang):
     """Site-absolute URL for a page slug in one language."""
-    prefix = "" if lang == "en" else "/ar"
+    prefix = BASE if lang == "en" else BASE + "/ar"
     if slug in ("", "/"):
         return prefix + "/"
     return prefix + "/" + slug.strip("/") + "/"
@@ -159,7 +160,7 @@ def header(lang, slug, t):
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{home_href}" aria-label="Mubarmeg">
-      <img src="/assets/logo-mark.png" alt="" width="34" height="34">
+      <img src="/mubarmeg/assets/logo-mark.png" alt="" width="34" height="34">
       <span>Mubarmeg</span>
     </a>
     <nav class="nav" data-open="false" aria-label="{nav_label}">
@@ -202,7 +203,7 @@ def footer(lang, t):
     <div class="footer-top">
       <div class="footer-brand">
         <a class="brand" href="{home_href}">
-          <img src="/assets/logo-mark.png" alt="" width="34" height="34">
+          <img src="/mubarmeg/assets/logo-mark.png" alt="" width="34" height="34">
           <span>Mubarmeg</span>
         </a>
         <p>{tag}</p>
@@ -234,7 +235,7 @@ def footer(lang, t):
     </div>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/mubarmeg/assets/site.js" defer></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>""".format(
         home_href=u("", lang), tag=esc(t["footer_tag"]), email=EMAIL,
         services=t["footer_services"], all=t["footer_all_services"], all_href=u("services", lang),
@@ -269,16 +270,16 @@ def page(lang, slug, title, description, body, nav_slug=None):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{site}/assets/og.png">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/mubarmeg/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/mubarmeg/assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/mubarmeg/assets/apple-touch-icon.png">
+<link rel="manifest" href="/mubarmeg/site.webmanifest">
 <link rel="alternate" hreflang="en" href="{site}{alt_en}">
 <link rel="alternate" hreflang="ar" href="{site}{alt_ar}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/mubarmeg/assets/site.css">
 </head>
 <body>
 {header}

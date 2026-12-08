@@ -1,13 +1,47 @@
 import os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import OUT, SITE, SERVICES, u
+from common import OUT, SITE, BASE, SERVICES, u
 import pages_a, pages_b
 
-def main():
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
+ROOT = OUT                      # GitHub Pages serves the repository root
+MANIFEST = os.path.join(ROOT, ".build-manifest")
+KEEP = ("gen", "assets", ".git")
 
+
+def clean():
+    """Remove the files the previous build wrote, so nothing stale survives."""
+    if not os.path.exists(MANIFEST):
+        return
+    with open(MANIFEST, encoding="utf-8") as f:
+        previous = f.read().split()
+    for rel in previous:
+        path = os.path.join(ROOT, rel)
+        if os.path.isfile(path):
+            os.remove(path)
+    for dirpath, dirnames, filenames in os.walk(ROOT, topdown=False):
+        rel = os.path.relpath(dirpath, ROOT)
+        if rel == "." or rel.split(os.sep)[0] in KEEP or rel.startswith("."):
+            continue
+        if not os.listdir(dirpath):
+            os.rmdir(dirpath)
+
+
+def collect():
+    """Every generated file, relative to the root, leaving source dirs alone."""
+    files = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        rel = os.path.relpath(dirpath, ROOT)
+        if rel == ".":
+            dirnames[:] = [d for d in dirnames if d not in KEEP and not d.startswith(".")]
+        for name in filenames:
+            if name.startswith("."):
+                continue
+            files.append(name if rel == "." else os.path.join(rel, name))
+    return sorted(files)
+
+
+def main():
+    clean()
     made = []
     pages_a.build(made)
     pages_b.build(made)
@@ -18,13 +52,6 @@ def main():
     src = os.path.join(OUT, "404", "index.html")
     if os.path.exists(src):
         shutil.copy(src, os.path.join(OUT, "404.html"))
-
-    # assets
-    src_assets = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
-    for name in ("site.css", "site.js", "logo-mark.png", "logo-full.png",
-                 "favicon-32.png", "apple-touch-icon.png", "icon-192.png",
-                 "icon-512.png", "og.png"):
-        shutil.copy(os.path.join(src_assets, name), os.path.join(OUT, "assets", name))
 
     # sitemap
     slugs = ["", "services", "services/websites", "services/systems", "services/automation",
@@ -40,39 +67,32 @@ def main():
                 + "\n".join(rows) + "\n</urlset>\n")
 
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\nSitemap: {}/sitemap.xml\n".format(SITE))
+        f.write("User-agent: *\nAllow: /\nSitemap: {}{}/sitemap.xml\n".format(SITE, BASE))
 
     with open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8") as f:
         f.write("""{
   "name": "Mubarmeg",
   "short_name": "Mubarmeg",
   "description": "Custom software for small businesses, delivered online.",
-  "start_url": "/",
+  "start_url": "/mubarmeg/",
+  "scope": "/mubarmeg/",
   "display": "standalone",
   "background_color": "#0A1628",
   "theme_color": "#0A1628",
   "icons": [
-    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "/mubarmeg/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/mubarmeg/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }
 """)
 
-    # netlify redirect for /ar without trailing slash handled by pretty urls
-    # one address everywhere: swap any leftover placeholder in the built files
-    OLD, NEW = "hello@mubarmeg.com", "ahmed.ai.dev12@gmail.com"
-    for root, _dirs, files in os.walk(OUT):
-        for name in files:
-            if name.endswith((".html", ".xml", ".txt", ".webmanifest", ".js", ".css")):
-                fp = os.path.join(root, name)
-                with open(fp, encoding="utf-8") as fh:
-                    body = fh.read()
-                if OLD in body:
-                    with open(fp, "w", encoding="utf-8") as fh:
-                        fh.write(body.replace(OLD, NEW))
+    files = collect()
+    with open(MANIFEST, "w", encoding="utf-8") as f:
+        f.write("\n".join(files) + "\n")
 
     print("pages:", len(made))
     for p in made:
-        print(p.replace(OUT, ""))
+        print(" ", os.path.relpath(p, ROOT))
+
 
 main()
