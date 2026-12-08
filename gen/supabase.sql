@@ -1,5 +1,7 @@
 -- Mubarmeg: the messages table, and row level security that keeps it private.
--- Run this once in the Supabase dashboard: SQL Editor, New query, paste, Run.
+-- Safe to run more than once: every policy and every grant is dropped or revoked first,
+-- so this replaces any earlier version of itself.
+-- Supabase dashboard, SQL Editor, New query, paste, Run.
 
 create table if not exists public.messages (
   id          uuid primary key default gen_random_uuid(),
@@ -19,22 +21,37 @@ create index if not exists messages_created_at_idx on public.messages (created_a
 
 alter table public.messages enable row level security;
 
--- The public form may only add a row. It may not read, change or delete anything.
+-- Remove any policy an earlier version of this script created.
 drop policy if exists "public can send a message" on public.messages;
-create policy "public can send a message"
-  on public.messages for insert to anon with check (true);
-
--- Only a signed-in user (the owner account) may read or mark messages.
-drop policy if exists "owner can read messages" on public.messages;
-create policy "owner can read messages"
-  on public.messages for select to authenticated using (true);
-
+drop policy if exists "owner can read messages"   on public.messages;
 drop policy if exists "owner can update messages" on public.messages;
+drop policy if exists "admin can read messages"   on public.messages;
+drop policy if exists "admin can update messages" on public.messages;
+
+-- The public form may add a row, and nothing else.
+create policy "public can send a message"
+  on public.messages for insert to anon
+  with check (true);
+
+-- Only the owner's account may read or change a row. Keyed on the email inside the
+-- JWT, so it holds before the user id is known, and for anyone else it returns nothing.
+create policy "owner can read messages"
+  on public.messages for select to authenticated
+  using (((select auth.jwt()) ->> 'email') = 'ahmed.ai.dev12@gmail.com');
+
 create policy "owner can update messages"
-  on public.messages for update to authenticated using (true) with check (true);
+  on public.messages for update to authenticated
+  using (((select auth.jwt()) ->> 'email') = 'ahmed.ai.dev12@gmail.com')
+  with check (((select auth.jwt()) ->> 'email') = 'ahmed.ai.dev12@gmail.com');
 
--- No delete policy on purpose: nothing in the site deletes a message.
-
+-- Column level privileges: the form cannot set id, created_at or is_read,
+-- and the owner can change nothing except is_read.
 revoke all on public.messages from anon;
-grant insert on public.messages to anon;
-grant select, update on public.messages to authenticated;
+revoke all on public.messages from authenticated;
+
+grant insert (name, phone, email, service, message, lang, path, client_ts)
+  on public.messages to anon;
+grant select on public.messages to authenticated;
+grant update (is_read) on public.messages to authenticated;
+
+-- No delete privilege and no delete policy: nothing in the site can delete a message.

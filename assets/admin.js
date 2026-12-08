@@ -15,6 +15,10 @@
       empty: 'No messages yet.',
       count: function (n, unread) { return n + ' messages, ' + unread + ' unread.'; },
       load: 'Could not load the messages.',
+      more: 'Details',
+      emailLabel: 'Email',
+      serviceLabel: 'Service',
+      pageLabel: 'Came from',
       mark: 'Mark as read',
       marked: 'Read',
       signout: 'Sign out',
@@ -29,6 +33,10 @@
       empty: 'مفيش رسايل لسه.',
       count: function (n, unread) { return n + ' رسالة، ' + unread + ' مش مقروءة.'; },
       load: 'الرسايل مجابتش.',
+      more: 'تفاصيل',
+      emailLabel: 'الإيميل',
+      serviceLabel: 'الخدمة',
+      pageLabel: 'جت من',
       mark: 'علّمها مقروءة',
       marked: 'مقروءة',
       signout: 'خروج',
@@ -89,18 +97,25 @@
         tel.href = 'tel:' + String(m.phone).replace(/[^0-9+]/g, '');
         contact.appendChild(tel);
       } else {
-        contact.appendChild(el('span', 'muted', COPY.nophone));
+        contact.appendChild(el('span', 'msg-service', COPY.nophone));
       }
-      if (m.email) {
-        var mail = el('a', null, m.email);
-        mail.href = 'mailto:' + m.email;
-        contact.appendChild(mail);
-      }
-      if (m.service) contact.appendChild(el('span', 'msg-service', m.service));
-      if (m.path) contact.appendChild(el('span', 'msg-service', m.path));
       card.appendChild(contact);
 
       card.appendChild(el('p', 'msg-body', m.message || ''));
+
+      // Email, service and the page it came from stay available but out of the way.
+      var extra = el('details', 'msg-more');
+      extra.appendChild(el('summary', null, COPY.more));
+      if (m.email) {
+        var line = el('p', 'msg-service', COPY.emailLabel + ': ');
+        var mail = el('a', null, m.email);
+        mail.href = 'mailto:' + m.email;
+        line.appendChild(mail);
+        extra.appendChild(line);
+      }
+      if (m.service) extra.appendChild(el('p', 'msg-service', COPY.serviceLabel + ': ' + m.service));
+      if (m.path) extra.appendChild(el('p', 'msg-service', COPY.pageLabel + ': ' + m.path));
+      card.appendChild(extra);
 
       var actions = el('div', 'msg-actions');
       if (m.is_read) {
