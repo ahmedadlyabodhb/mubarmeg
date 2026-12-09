@@ -89,7 +89,7 @@
     var list = document.querySelector('[data-cms-list="services"]');
     if (!list || !rows || rows.length === undefined || !rows.length) return;
     var shown = rows.filter(function (row) { return row.visible !== false; });
-    if (!shown.length) { list.innerHTML = ''; return; }
+    if (!shown.length) return;
     shown.sort(function (a, b) { return (a.sort || 0) - (b.sort || 0); });
     var html = '';
     for (var i = 0; i < shown.length; i++) {
@@ -112,7 +112,7 @@
     var list = document.querySelector('[data-cms-list="articles"]');
     if (!list || !rows || rows.length === undefined || !rows.length) return;
     var shown = rows.filter(function (row) { return row.published === true; });
-    if (!shown.length) { list.innerHTML = ''; return; }
+    if (!shown.length) return;
     shown.sort(function (a, b) { return String(b.published_on || '').localeCompare(String(a.published_on || '')) || (a.sort || 0) - (b.sort || 0); });
     var html = '';
     for (var i = 0; i < shown.length; i++) {
