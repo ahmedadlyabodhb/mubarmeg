@@ -24,7 +24,7 @@
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleSettings: 'Settings',
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
-      total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests',
+      total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests', customersMetric: 'Customers', customersMetricNote: 'Unique contacts', progressMetric: 'In progress', progressMetricNote: 'Active requests',
       totalNote: 'Everything received', unreadNote: 'Waiting for you', handledNote: 'Completed or rejected', requestsNote: 'With a service chosen',
       chartTitle: 'Messages over the last 14 days', chartSub: 'Bars are messages, the line is service requests', chartEmpty: 'No messages in the last 14 days.',
       chartMsg: 'Messages', chartReq: 'Requests',
@@ -82,7 +82,7 @@
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleSettings: 'الإعدادات',
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
-      total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات',
+      total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات', customersMetric: 'العملاء', customersMetricNote: 'عملاء مختلفين', progressMetric: 'قيد التنفيذ', progressMetricNote: 'طلبات شغالة',
       totalNote: 'كل اللي وصل', unreadNote: 'مستنية ردك', handledNote: 'خلصت أو اترفضت', requestsNote: 'فيها خدمة متحددة',
       chartTitle: 'الرسايل في آخر ١٤ يوم', chartSub: 'الأعمدة الرسايل، والخط طلبات الخدمات', chartEmpty: 'مفيش رسايل في آخر ١٤ يوم.',
       chartMsg: 'الرسايل', chartReq: 'الطلبات',
@@ -516,11 +516,15 @@
     var unread = unreadCount();
     var handled = state.rows.filter(function (r) { return r.status === 'done' || r.status === 'rejected'; }).length;
     var requests = state.rows.filter(function (r) { return r.service && String(r.service).trim(); }).length;
+    var customerCount = customers().length;
+    var inProgress = state.rows.filter(function (r) { return r.status === 'progress' || r.status === 'review'; }).length;
     var cards = [
       { label: COPY.total, value: total, note: COPY.totalNote, ic: 'inbox' },
       { label: COPY.unread, value: unread, note: COPY.unreadNote, ic: 'bell', accent: unread > 0 },
       { label: COPY.handled, value: handled, note: COPY.handledNote, ic: 'check' },
-      { label: COPY.requests, value: requests, note: COPY.requestsNote, ic: 'spark' }
+      { label: COPY.requests, value: requests, note: COPY.requestsNote, ic: 'spark' },
+      { label: COPY.customersMetric, value: customerCount, note: COPY.customersMetricNote, ic: 'user' },
+      { label: COPY.progressMetric, value: inProgress, note: COPY.progressMetricNote, ic: 'sliders' }
     ];
     return '<div class="cards">' + cards.map(function (c) {
       return '<article class="card' + (c.accent ? ' is-accent' : '') + '"><div class="card-top">' +
