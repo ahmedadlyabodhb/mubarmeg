@@ -23,7 +23,7 @@
       deleted: 'Message deleted.', deleteFail: 'That did not delete. Try again.',
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleReports: 'Reports', titleSettings: 'Settings',
-      reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.');
+      reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.'
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
       total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests', customersMetric: 'Customers', customersMetricNote: 'Unique contacts', progressMetric: 'In progress', progressMetricNote: 'Active requests',
       totalNote: 'Everything received', unreadNote: 'Waiting for you', handledNote: 'Completed or rejected', requestsNote: 'With a service chosen',
@@ -82,7 +82,7 @@
       deleted: 'الرسالة اتمسحت.', deleteFail: 'مش اتمسحت. جرب تاني.',
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleReports: 'التقارير', titleSettings: 'الإعدادات',
-      reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.');
+      reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.'
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
       total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات', customersMetric: 'العملاء', customersMetricNote: 'عملاء مختلفين', progressMetric: 'قيد التنفيذ', progressMetricNote: 'طلبات شغالة',
       totalNote: 'كل اللي وصل', unreadNote: 'مستنية ردك', handledNote: 'خلصت أو اترفضت', requestsNote: 'فيها خدمة متحددة',
@@ -750,7 +750,7 @@
         return cell(value);
       }).join(','));
     });
-    var blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], { type: 'text/csv;charset=utf-8;' });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
     var url = URL.createObjectURL(blob);
     var link = document.createElement('a');
     link.href = url;
