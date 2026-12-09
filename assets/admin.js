@@ -738,7 +738,8 @@
     ];
     function cell(value) {
       var s = value == null ? '' : String(value);
-      if (/^[=+@\\-\\t\\r]/.test(s)) s = "'" + s;
+      var first = s.charAt(0);
+      if ('=+-@'.indexOf(first) !== -1 || first === '\\t' || first === '\\r') s = "'" + s;
       return '"' + s.replace(/"/g, '""') + '"';
     }
     var lines = [columns.map(function (c) { return cell(c[1]); }).join(',')];
