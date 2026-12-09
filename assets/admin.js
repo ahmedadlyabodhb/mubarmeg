@@ -24,6 +24,8 @@
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleReports: 'Reports', titleSettings: 'Settings',
       reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.',
+      crmSetup: 'Run gen/migrations/2026-12-09_crm.sql in the Supabase SQL Editor to enable CRM records.', crmLoadFail: 'CRM data could not be loaded. Check that the CRM migration has been applied.',
+      addCustomer: 'Add customer', addRequest: 'New request', addProject: 'New project', addRecord: 'Save record', crmName: 'Name', crmCompany: 'Company', crmEmail: 'Email', crmPhone: 'Phone', crmService: 'Service', crmStatus: 'Status', crmNotes: 'Notes', crmCustomer: 'Customer', crmTitle: 'Title', crmBudget: 'Budget', crmCurrency: 'Currency', crmDelivery: 'Delivery date', crmStart: 'Start date', crmType: 'Service type', crmEmpty: 'No records yet.', crmNew: 'New', crmReview: 'Under review', crmProgress: 'In progress', crmCompleted: 'Completed', crmCancelled: 'Cancelled', crmLead: 'Lead', crmActive: 'Active', crmPast: 'Past', crmActivity: 'Recent activity', crmNoActivity: 'No activity yet.', crmRequests: 'Requests', crmProjects: 'Projects', crmTimeline: 'Activity log', crmRequestTitle: 'Service requests', crmProjectTitle: 'Projects', crmCustomerTitle: 'Customer management', crmSaveFail: 'Could not save. Check the fields and try again.', crmSaved: 'Saved successfully.', crmOther: 'Other', crmWebsite: 'Websites', crmSystems: 'Systems', crmAutomation: 'Automation', crmSupport: 'Support', crmClinic: 'Clinic', crmRestaurant: 'Restaurant', crmShop: 'Shop', crmOffice: 'Office', crmEducation: 'Education', crmNoCustomer: 'No customer selected',
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
       total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests', customersMetric: 'Customers', customersMetricNote: 'Unique contacts', progressMetric: 'In progress', progressMetricNote: 'Active requests',
       totalNote: 'Everything received', unreadNote: 'Waiting for you', handledNote: 'Completed or rejected', requestsNote: 'With a service chosen',
@@ -83,6 +85,8 @@
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleReports: 'التقارير', titleSettings: 'الإعدادات',
       reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.',
+      crmSetup: 'شغّل ملف gen/migrations/2026-12-09_crm.sql من SQL Editor في Supabase لتفعيل إدارة العملاء والمشاريع.', crmLoadFail: 'مش قادرين نحمّل بيانات إدارة العملاء. اتأكد إنك شغّلت ملف إعداد قاعدة البيانات.',
+      addCustomer: 'إضافة عميل', addRequest: 'طلب جديد', addProject: 'مشروع جديد', addRecord: 'حفظ البيانات', crmName: 'الاسم', crmCompany: 'الشركة', crmEmail: 'الإيميل', crmPhone: 'الموبايل', crmService: 'الخدمة', crmStatus: 'الحالة', crmNotes: 'ملاحظات', crmCustomer: 'العميل', crmTitle: 'العنوان', crmBudget: 'الميزانية', crmCurrency: 'العملة', crmDelivery: 'موعد التسليم', crmStart: 'تاريخ البداية', crmType: 'نوع الخدمة', crmEmpty: 'مفيش سجلات لسه.', crmNew: 'جديد', crmReview: 'قيد المراجعة', crmProgress: 'قيد التنفيذ', crmCompleted: 'مكتمل', crmCancelled: 'ملغي', crmLead: 'عميل محتمل', crmActive: 'نشط', crmPast: 'سابق', crmActivity: 'آخر النشاطات', crmNoActivity: 'مفيش نشاطات لسه.', crmRequests: 'الطلبات', crmProjects: 'المشاريع', crmTimeline: 'سجل النشاط', crmRequestTitle: 'طلبات الخدمات', crmProjectTitle: 'المشاريع', crmCustomerTitle: 'إدارة العملاء', crmSaveFail: 'محصلش حفظ. راجع البيانات وجرب تاني.', crmSaved: 'اتحفظت بنجاح.', crmOther: 'أخرى', crmWebsite: 'مواقع إلكترونية', crmSystems: 'أنظمة', crmAutomation: 'أتمتة', crmSupport: 'دعم فني', crmClinic: 'عيادة', crmRestaurant: 'مطعم', crmShop: 'متجر', crmOffice: 'مكتب', crmEducation: 'تعليم', crmNoCustomer: 'من غير عميل محدد',
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
       total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات', customersMetric: 'العملاء', customersMetricNote: 'عملاء مختلفين', progressMetric: 'قيد التنفيذ', progressMetricNote: 'طلبات شغالة',
       totalNote: 'كل اللي وصل', unreadNote: 'مستنية ردك', handledNote: 'خلصت أو اترفضت', requestsNote: 'فيها خدمة متحددة',
@@ -195,7 +199,8 @@
     search: '', status: 'all', date: 'all', tab: 'all',
     openId: null, detail: null, detailLoading: false,
     picked: {}, pendingDelete: null, pendingKind: null,
-    user: null, newest: null, pollTimer: null, profileName: ''
+    user: null, newest: null, pollTimer: null, profileName: '',
+    crmCustomers: [], crmRequests: [], crmProjects: [], crmActivity: [], crmReady: false, crmLoading: false, crmError: false
   };
 
   function say(text, ok) {
@@ -265,12 +270,34 @@
     if (navBadge) { navBadge.textContent = String(n); navBadge.hidden = n === 0; }
     if (bellDot) bellDot.hidden = n === 0;
     var route = currentRoute();
-    var label = route === 'inbox' ? COPY.titleInbox : route === 'customers' ? COPY.titleCustomers : route === 'reports' ? COPY.titleReports : route === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
+    var label = route === 'inbox' ? COPY.titleInbox : route === 'customers' ? COPY.titleCustomers : route === 'requests' ? COPY.crmRequestTitle : route === 'projects' ? COPY.crmProjectTitle : route === 'reports' ? COPY.titleReports : route === 'activity' ? COPY.crmTimeline : route === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
     document.title = (n ? '(' + n + ') ' : '') + label + ' | Mubarmeg';
+  }
+
+  function loadCrm() {
+    state.crmLoading = true;
+    Promise.all([
+      sb.from('customers').select('*').order('updated_at', { ascending: false }).limit(500),
+      sb.from('service_requests').select('*').order('created_at', { ascending: false }).limit(500),
+      sb.from('projects').select('*').order('updated_at', { ascending: false }).limit(500),
+      sb.from('activity_log').select('*').order('created_at', { ascending: false }).limit(30)
+    ]).then(function (out) {
+      state.crmLoading = false;
+      state.crmError = out.some(function (r) { return !r || r.error; });
+      state.crmReady = !state.crmError;
+      if (state.crmReady) {
+        state.crmCustomers = out[0].data || [];
+        state.crmRequests = out[1].data || [];
+        state.crmProjects = out[2].data || [];
+        state.crmActivity = out[3].data || [];
+      }
+      if (['customers','requests','projects','activity'].indexOf(currentRoute()) !== -1) render();
+    }, function () { state.crmLoading = false; state.crmError = true; state.crmReady = false; render(); });
   }
 
   function load() {
     state.loading = true;
+    loadCrm();
     state.failed = false;
     render();
     sb.from('messages').select(COLS).order('created_at', { ascending: false }).limit(1000).then(function (res) {
@@ -400,7 +427,7 @@
     var hash = String(location.hash || '').replace(/^#\/?/, '');
     var parts = hash.split('/').filter(Boolean);
     var name = parts[0] || 'dashboard';
-    if (['dashboard', 'inbox', 'customers', 'reports', 'settings'].indexOf(name) === -1) name = 'dashboard';
+    if (['dashboard', 'inbox', 'customers', 'requests', 'projects', 'reports', 'activity', 'settings'].indexOf(name) === -1) name = 'dashboard';
     state.openId = name === 'inbox' ? (parts[1] || null) : null;
     return name;
   }
@@ -414,7 +441,8 @@
     }
     if (pageTitle) {
       pageTitle.textContent = name === 'inbox' ? COPY.titleInbox : name === 'customers' ? COPY.titleCustomers
-        : name === 'reports' ? COPY.titleReports : name === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
+        : name === 'requests' ? COPY.crmRequestTitle : name === 'projects' ? COPY.crmProjectTitle
+        : name === 'reports' ? COPY.titleReports : name === 'activity' ? COPY.crmTimeline : name === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
     }
   }
 
@@ -763,6 +791,133 @@
     toast(COPY.reportExported, true);
   }
 
+
+  /* ---------- CRM pages: customers, requests, projects and activity ---------- */
+  function crmGate() {
+    if (state.crmLoading) return '<section class="panel"><div class="skel"><span></span><span></span><span></span></div></section>';
+    if (state.crmError || !state.crmReady) return '<section class="panel"><div class="state">' + icon('alert') +
+      '<strong>' + esc(COPY.crmLoadFail) + '</strong><p>' + esc(COPY.crmSetup) + '</p></div></section>';
+    return '';
+  }
+  function crmStatusOptions(current, kind) {
+    var list = kind === 'customer' ? ['lead','active','past'] : ['new','review','progress','completed','cancelled'];
+    return list.map(function (v) {
+      var label = v === 'lead' ? COPY.crmLead : v === 'active' ? COPY.crmActive : v === 'past' ? COPY.crmPast :
+        v === 'new' ? COPY.crmNew : v === 'review' ? COPY.crmReview : v === 'progress' ? COPY.crmProgress :
+        v === 'completed' ? COPY.crmCompleted : COPY.crmCancelled;
+      return '<option value="' + v + '"' + (v === current ? ' selected' : '') + '>' + esc(label) + '</option>';
+    }).join('');
+  }
+  function customerOptions(selected) {
+    return '<option value="">' + esc(COPY.crmNoCustomer) + '</option>' + state.crmCustomers.map(function (c) {
+      return '<option value="' + esc(c.id) + '"' + (String(c.id) === String(selected || '') ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+    }).join('');
+  }
+  function crmFormField(label, name, type, required, max) {
+    return '<label class="fieldset"><span>' + esc(label) + '</span><input class="input" name="' + name + '" type="' + (type || 'text') + '"' +
+      (required ? ' required' : '') + (max ? ' maxlength="' + max + '"' : '') + '></label>';
+  }
+  function crmSetupPage(title, intro, form, table) {
+    var gate = crmGate();
+    if (gate) return gate;
+    return '<section class="panel"><div class="panel-head"><div><h3>' + esc(title) + '</h3><p>' + esc(intro) +
+      '</p></div></div>' + form + table + '</section>';
+  }
+  function customersHtml() {
+    var form = '<form class="crm-form" data-crm-form="customer"><div class="crm-form-grid">' +
+      crmFormField(COPY.crmName,'name','text',true,120) + crmFormField(COPY.crmEmail,'email','email',false,200) +
+      crmFormField(COPY.crmPhone,'phone','tel',false,40) + crmFormField(COPY.crmCompany,'company','text',false,160) +
+      '<label class="fieldset"><span>' + esc(COPY.crmType) + '</span><select class="select" name="business_type"><option value="other">' + esc(COPY.crmOther) +
+      '</option><option value="clinic">' + esc(COPY.crmClinic) + '</option><option value="restaurant">' + esc(COPY.crmRestaurant) +
+      '</option><option value="shop">' + esc(COPY.crmShop) + '</option><option value="office">' + esc(COPY.crmOffice) +
+      '</option><option value="education">' + esc(COPY.crmEducation) + '</option></select></label>' +
+      crmFormField(COPY.crmService,'service','text',false,60) +
+      '<label class="fieldset"><span>' + esc(COPY.crmStatus) + '</span><select class="select" name="status">' + crmStatusOptions('lead','customer') + '</select></label>' +
+      '<label class="fieldset"><span>' + esc(COPY.crmNotes) + '</span><textarea class="input" name="notes" maxlength="4000"></textarea></label></div>' +
+      '<button class="btn btn-primary btn-sm" type="submit">' + esc(COPY.addCustomer) + '</button></form>';
+    var rows = state.crmCustomers.length ? '<div class="table-wrap"><table class="mail"><thead><tr><th>' + esc(COPY.crmName) +
+      '</th><th>' + esc(COPY.crmCompany) + '</th><th>' + esc(COPY.crmEmail) + '</th><th>' + esc(COPY.crmPhone) +
+      '</th><th>' + esc(COPY.crmStatus) + '</th><th>' + esc(COPY.crmService) + '</th></tr></thead><tbody>' +
+      state.crmCustomers.map(function(c){return '<tr><td class="name-cell">' + esc(c.name) + '</td><td>' + esc(c.company || '—') +
+      '</td><td dir="ltr">' + esc(c.email || '—') + '</td><td dir="ltr">' + esc(c.phone || '—') + '</td><td><select class="select" data-crm-status="customer" data-id="' +
+      esc(c.id) + '">' + crmStatusOptions(c.status,'customer') + '</select></td><td>' + esc(c.service || '—') + '</td></tr>';}).join('') +
+      '</tbody></table></div>' : '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
+    return crmSetupPage(COPY.crmCustomerTitle, COPY.crmSetup, form, rows);
+  }
+  function requestsHtml() {
+    var form = '<form class="crm-form" data-crm-form="request"><div class="crm-form-grid">' +
+      crmFormField(COPY.crmTitle,'title','text',true,160) +
+      '<label class="fieldset"><span>' + esc(COPY.crmCustomer) + '</span><select class="select" name="customer_id">' + customerOptions('') + '</select></label>' +
+      '<label class="fieldset"><span>' + esc(COPY.crmType) + '</span><select class="select" name="service_type"><option value="other">' + esc(COPY.crmOther) +
+      '</option><option value="websites">' + esc(COPY.crmWebsite) + '</option><option value="systems">' + esc(COPY.crmSystems) +
+      '</option><option value="automation">' + esc(COPY.crmAutomation) + '</option><option value="support">' + esc(COPY.crmSupport) + '</option></select></label>' +
+      crmFormField(COPY.crmBudget,'budget','number',false) + '<label class="fieldset"><span>' + esc(COPY.crmCurrency) +
+      '</span><select class="select" name="currency"><option>EGP</option><option>USD</option><option>EUR</option><option>SAR</option><option>AED</option></select></label>' +
+      crmFormField(COPY.crmDelivery,'delivery_date','date',false) + crmFormField(COPY.crmNotes,'details','text',false,4000) + '</div>' +
+      '<button class="btn btn-primary btn-sm" type="submit">' + esc(COPY.addRequest) + '</button></form>';
+    var rows = state.crmRequests.length ? '<div class="table-wrap"><table class="mail"><thead><tr><th>' + esc(COPY.crmTitle) +
+      '</th><th>' + esc(COPY.crmCustomer) + '</th><th>' + esc(COPY.crmType) + '</th><th>' + esc(COPY.crmBudget) +
+      '</th><th>' + esc(COPY.crmStatus) + '</th><th>' + esc(COPY.crmDelivery) + '</th></tr></thead><tbody>' +
+      state.crmRequests.map(function(r){var c=state.crmCustomers.find(function(x){return String(x.id)===String(r.customer_id);});return '<tr><td class="name-cell">' +
+      esc(r.title) + '</td><td>' + esc(c ? c.name : '—') + '</td><td>' + esc(r.service_type) + '</td><td>' + esc(r.budget == null ? '—' : r.budget + ' ' + (r.currency || 'EGP')) +
+      '</td><td><select class="select" data-crm-status="request" data-id="' + esc(r.id) + '">' + crmStatusOptions(r.status,'request') +
+      '</select></td><td>' + esc(r.delivery_date || '—') + '</td></tr>';}).join('') + '</tbody></table></div>' :
+      '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
+    return crmSetupPage(COPY.crmRequestTitle, COPY.crmSetup, form, rows);
+  }
+  function projectsHtml() {
+    var form = '<form class="crm-form" data-crm-form="project"><div class="crm-form-grid">' +
+      crmFormField(COPY.crmName,'name','text',true,160) +
+      '<label class="fieldset"><span>' + esc(COPY.crmCustomer) + '</span><select class="select" name="customer_id">' + customerOptions('') + '</select></label>' +
+      '<label class="fieldset"><span>' + esc(COPY.crmType) + '</span><select class="select" name="service_type"><option value="other">' + esc(COPY.crmOther) +
+      '</option><option value="websites">' + esc(COPY.crmWebsite) + '</option><option value="systems">' + esc(COPY.crmSystems) +
+      '</option><option value="automation">' + esc(COPY.crmAutomation) + '</option><option value="support">' + esc(COPY.crmSupport) + '</option></select></label>' +
+      crmFormField(COPY.crmBudget,'budget','number',false) +
+      '<label class="fieldset"><span>' + esc(COPY.crmCurrency) + '</span><select class="select" name="currency"><option>EGP</option><option>USD</option><option>EUR</option><option>SAR</option><option>AED</option></select></label>' +
+      crmFormField(COPY.crmStart,'start_date','date',false) + crmFormField(COPY.crmDelivery,'delivery_date','date',false) +
+      crmFormField(COPY.crmNotes,'notes','text',false,4000) + '</div><button class="btn btn-primary btn-sm" type="submit">' + esc(COPY.addProject) + '</button></form>';
+    var rows = state.crmProjects.length ? '<div class="table-wrap"><table class="mail"><thead><tr><th>' + esc(COPY.crmName) +
+      '</th><th>' + esc(COPY.crmCustomer) + '</th><th>' + esc(COPY.crmBudget) + '</th><th>' + esc(COPY.crmStatus) +
+      '</th><th>' + esc(COPY.crmDelivery) + '</th></tr></thead><tbody>' +
+      state.crmProjects.map(function(p){var c=state.crmCustomers.find(function(x){return String(x.id)===String(p.customer_id);});return '<tr><td class="name-cell">' +
+      esc(p.name) + '</td><td>' + esc(c ? c.name : '—') + '</td><td>' + esc(p.budget == null ? '—' : p.budget + ' ' + (p.currency || 'EGP')) +
+      '</td><td><select class="select" data-crm-status="project" data-id="' + esc(p.id) + '">' + crmStatusOptions(p.status,'project') +
+      '</select></td><td>' + esc(p.delivery_date || '—') + '</td></tr>';}).join('') + '</tbody></table></div>' :
+      '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
+    return crmSetupPage(COPY.crmProjectTitle, COPY.crmSetup, form, rows);
+  }
+  function activityHtml() {
+    var gate = crmGate(); if (gate) return gate;
+    var rows = state.crmActivity.length ? '<ul class="timeline">' + state.crmActivity.map(function(a){
+      return '<li><span class="dot"></span><span><strong>' + esc(a.entity_type) + ' · ' + esc(a.action) +
+      '</strong><time>' + esc(when(a.created_at)) + '</time><small>' + esc(a.detail || '') + '</small></span></li>';
+    }).join('') + '</ul>' : '<div class="state"><p>' + esc(COPY.crmNoActivity) + '</p></div>';
+    return '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.crmTimeline) + '</h3></div>' + rows + '</section>';
+  }
+  function saveCrmForm(form) {
+    var kind = form.getAttribute('data-crm-form');
+    var data = {};
+    new FormData(form).forEach(function(value,key){ if (String(value).trim() !== '') data[key] = String(value).trim(); });
+    if (kind === 'customer') {
+      if (!data.email && !data.phone) { toast(COPY.crmSaveFail, false); return; }
+      sb.from('customers').insert([data]).then(function(res){ if(res.error){toast(COPY.crmSaveFail,false);return;} toast(COPY.crmSaved,true); form.reset(); loadCrm(); },function(){toast(COPY.crmSaveFail,false);});
+    } else if (kind === 'request' || kind === 'project') {
+      if (data.budget) data.budget = Number(data.budget);
+      var table = kind === 'request' ? 'service_requests' : 'projects';
+      sb.from(table).insert([data]).then(function(res){ if(res.error){toast(COPY.crmSaveFail,false);return;} toast(COPY.crmSaved,true); form.reset(); loadCrm(); },function(){toast(COPY.crmSaveFail,false);});
+    }
+  }
+  function updateCrmStatus(select) {
+    var kind = select.getAttribute('data-crm-status'), id = select.getAttribute('data-id'), table =
+      kind === 'customer' ? 'customers' : kind === 'request' ? 'service_requests' : 'projects';
+    var patch = { status: select.value };
+    sb.from(table).update(patch).eq('id', id).then(function(res){
+      if(res.error){toast(COPY.crmSaveFail,false);loadCrm();return;}
+      if(kind === 'project') sb.from('project_stages').insert([{project_id:id,status:select.value}]).then(function(){});
+      toast(COPY.crmSaved,true); loadCrm();
+    },function(){toast(COPY.crmSaveFail,false);loadCrm();});
+  }
+
   /* ---------- settings ---------- */
   function settingsHtml() {
     var user = state.user || {};
@@ -809,6 +964,9 @@
     if (!app || app.hidden) return;
     if (route === 'inbox') view.innerHTML = inboxHtml();
     else if (route === 'customers') view.innerHTML = customersHtml();
+    else if (route === 'requests') view.innerHTML = requestsHtml();
+    else if (route === 'projects') view.innerHTML = projectsHtml();
+    else if (route === 'activity') view.innerHTML = activityHtml();
     else if (route === 'reports') view.innerHTML = reportsHtml();
     else if (route === 'settings') view.innerHTML = settingsHtml();
     else view.innerHTML = dashboardHtml();
@@ -934,6 +1092,12 @@
 
   /* ---------- view events ---------- */
   if (view) {
+    view.addEventListener('submit', function (event) {
+      var form = event.target.closest('[data-crm-form]');
+      if (!form) return;
+      event.preventDefault();
+      saveCrmForm(form);
+    });
     view.addEventListener('click', function (event) {
       var t = event.target;
       if (t.closest('[data-reload]')) { load(); return; }
@@ -986,6 +1150,7 @@
 
     view.addEventListener('change', function (event) {
       var t = event.target;
+      if (t.matches('[data-crm-status]')) { updateCrmStatus(t); return; }
       if (t.matches('[data-date]')) { state.date = t.value; render(); return; }
       if (t.matches('[data-status-filter]')) { state.status = t.value; render(); return; }
       if (t.matches('[data-bulk-status]')) {
