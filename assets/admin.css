@@ -550,3 +550,12 @@ html[dir="rtl"] .side-link:hover{transform:translateX(-2px)}
   .report-head .panel-head { align-items: flex-start; flex-direction: column; }
   .report-head .panel-head .btn { width: 100%; }
 }
+
+
+/* CRM entry forms */
+.crm-form { padding: 1rem 0 1.25rem; margin-block-end: 1rem; border-bottom: 1px solid var(--line); }
+.crm-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; margin-block-end: .9rem; }
+.crm-form .fieldset { display: grid; gap: .4rem; min-width: 0; }
+.crm-form .fieldset > span { color: var(--muted); font-size: .82rem; }
+.crm-form textarea.input { min-height: 76px; resize: vertical; }
+@media (max-width: 620px) { .crm-form-grid { grid-template-columns: 1fr; } }
