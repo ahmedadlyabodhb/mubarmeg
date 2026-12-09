@@ -1275,6 +1275,14 @@
       }).join('') + '</tbody></table></div></section>';
   }
 
+  function bindAvatarFallback() {
+    var img = view.querySelector('[data-avatar] img');
+    if (!img) return;
+    var drop = function () { img.style.display = 'none'; };
+    img.addEventListener('error', drop);
+    if (img.complete && img.naturalWidth === 0) drop();
+  }
+
   /* ---------- render ---------- */
   function render() {
     var route = currentRoute();
