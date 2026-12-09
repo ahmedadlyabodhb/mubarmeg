@@ -112,7 +112,14 @@
       searchAll: 'Search messages, customers, requests, projects', searchNone: 'Nothing matches', searchHint: 'Type at least two letters',
       ent_message: 'Message', ent_customer: 'Customer', ent_request: 'Request', ent_project: 'Project',
       act_created: 'created', act_updated: 'updated', act_status: 'status', act_deleted: 'deleted',
-      openIt: 'Open', yesterday: 'Yesterday', allServices: 'Any service'
+      openIt: 'Open', yesterday: 'Yesterday', allServices: 'Any service',
+
+      /* --- site content --- */
+      cmsIntroTitle: 'The words on the public site',
+      cmsIntro: 'Every text on the public pages, in both languages. Leave a field empty and the page keeps the text it shipped with. Saving writes to Supabase, and the public page picks it up the next time it loads.',
+      cmsSave: 'Save this section', cmsSaved: 'Saved. Open the page to see it.', cmsFail: 'That did not save. Try again.',
+      cmsOpenPage: 'Open the page', cmsEnglish: 'English', cmsArabic: 'Arabic',
+      cmsEdited: 'Edited', cmsNoMap: 'The content list did not load. Reload the page.'
     },
     ar: {
       off: 'الصفحة دي لسه مش متظبطة. ضيف رابط Supabase والمفتاح العام في assets/supabase-config.js.',
@@ -214,7 +221,14 @@
       searchAll: 'دوّر في الرسايل والعملاء والطلبات والمشاريع', searchNone: 'مفيش نتايج', searchHint: 'اكتب حرفين على الأقل',
       ent_message: 'رسالة', ent_customer: 'عميل', ent_request: 'طلب', ent_project: 'مشروع',
       act_created: 'اتضاف', act_updated: 'اتعدّل', act_status: 'الحالة', act_deleted: 'اتمسح',
-      openIt: 'افتح', yesterday: 'امبارح', allServices: 'أي خدمة'
+      openIt: 'افتح', yesterday: 'امبارح', allServices: 'أي خدمة',
+
+      /* --- site content --- */
+      cmsIntroTitle: 'كلام الموقع',
+      cmsIntro: 'كل نص في صفحات الموقع، بالعربي والإنجليزي. سيب الخانة فاضية والنص الأصلي يفضل زي ما هو. الحفظ بيروح على Supabase، والصفحة بتاخده أول ما تتفتح.',
+      cmsSave: 'احفظ القسم ده', cmsSaved: 'اتحفظ. افتح الصفحة تشوفه.', cmsFail: 'متحفظش. جرّب تاني.',
+      cmsOpenPage: 'افتح الصفحة', cmsEnglish: 'إنجليزي', cmsArabic: 'عربي',
+      cmsEdited: 'متعدّل', cmsNoMap: 'قائمة المحتوى ماجاتش. اعمل ريفريش للصفحة.'
     }
   }[isAr ? 'ar' : 'en'];
 
@@ -343,6 +357,7 @@
     user: null, newest: null, pollTimer: null, profileName: '',
     range: { from: '', to: '', preset: 'all' },
     seenAt: 0, notifOpen: false, query: '', results: null,
+    cms: {},
     busy: false
   };
 
@@ -433,7 +448,8 @@
       sb.from('customers').select(CCOLS).order('created_at', { ascending: false }).limit(2000),
       sb.from('service_requests').select(RCOLS).order('created_at', { ascending: false }).limit(2000),
       sb.from('projects').select(PCOLS).order('created_at', { ascending: false }).limit(2000),
-      sb.from('activity_log').select(ACOLS).order('created_at', { ascending: false }).limit(300)
+      sb.from('activity_log').select(ACOLS).order('created_at', { ascending: false }).limit(300),
+      sb.from('site_content').select('key,value')
     ];
     return Promise.all(jobs).then(function (out) {
       state.loading = false;
@@ -446,6 +462,7 @@
       state.requests = pick(out[2]);
       state.projects = pick(out[3]);
       state.activity = pick(out[4]);
+      state.cms = cmsBag(pick(out[5]));
       paintBadges();
       render();
     }, function () {
@@ -576,13 +593,14 @@
   }
 
   /* ---------- routing ---------- */
-  var ROUTES = ['dashboard', 'inbox', 'customers', 'requests', 'projects', 'reports', 'settings'];
+  var ROUTES = ['dashboard', 'inbox', 'customers', 'requests', 'projects', 'content', 'reports', 'settings'];
 
   function pageLabel(route) {
     if (route === 'inbox') return COPY.titleInbox;
     if (route === 'customers') return COPY.titleCustomers;
     if (route === 'requests') return COPY.titleRequests;
     if (route === 'projects') return COPY.titleProjects;
+    if (route === 'content') return COPY.titleContent;
     if (route === 'reports') return COPY.titleReports;
     if (route === 'settings') return COPY.titleSettings;
     return COPY.titleDashboard;
@@ -1292,6 +1310,7 @@
     else if (route === 'customers') view.innerHTML = customersHtml();
     else if (route === 'requests') view.innerHTML = requestsHtml();
     else if (route === 'projects') view.innerHTML = projectsHtml();
+    else if (route === 'content') view.innerHTML = contentHtml();
     else if (route === 'reports') view.innerHTML = reportsHtml();
     else if (route === 'settings') view.innerHTML = settingsHtml();
     else view.innerHTML = dashboardHtml();
@@ -1344,6 +1363,117 @@
       '<p class="hint">' + esc(COPY.langHint) + '</p>' +
       '<a class="btn btn-ghost btn-sm" href="' + otherLang + '" hreflang="' + (isAr ? 'en' : 'ar') + '">' + (isAr ? 'English' : 'العربية') + '</a>' +
       '</fieldset></section></div>';
+  }
+
+  /* ---------- site content (CMS) ---------- */
+  var CMS = window.MUBARMEG_CONTENT_MAP || { groups: [] };
+
+  function cmsGroups() { return (CMS && CMS.groups) || []; }
+
+  function cmsGroup(id) {
+    var groups = cmsGroups();
+    for (var i = 0; i < groups.length; i++) if (groups[i].id === id) return groups[i];
+    return null;
+  }
+
+  /* site_content is one row per key and language: <key>.en and <key>.ar. */
+  function cmsBag(rows) {
+    var bag = {};
+    for (var i = 0; i < rows.length; i++) {
+      var key = String((rows[i] && rows[i].key) || '');
+      var dot = key.lastIndexOf('.');
+      if (dot < 1) continue;
+      var base = key.slice(0, dot);
+      var lang = key.slice(dot + 1);
+      if (lang !== 'en' && lang !== 'ar') continue;
+      if (!bag[base]) bag[base] = {};
+      bag[base][lang] = String(rows[i].value == null ? '' : rows[i].value);
+    }
+    return bag;
+  }
+
+  function cmsValue(key, lang) {
+    var bag = state.cms[key];
+    return bag && typeof bag[lang] === 'string' ? bag[lang] : null;
+  }
+
+  function cmsField(entry, lang) {
+    var fallback = lang === 'ar' ? entry.ar : entry.en;
+    var value = cmsValue(entry.k, lang);
+    var edited = value !== null && value.trim() !== '' && value !== fallback;
+    return '<label class="cms-field">' +
+      '<span class="cms-lang">' + esc(lang === 'ar' ? COPY.cmsArabic : COPY.cmsEnglish) + '</span>' +
+      '<textarea class="input" rows="2" dir="' + (lang === 'ar' ? 'rtl' : 'ltr') + '"' +
+      ' data-cms-key="' + esc(entry.k) + '" data-cms-lang="' + lang + '"' +
+      ' placeholder="' + esc(fallback) + '">' + esc(value === null ? '' : value) + '</textarea>' +
+      '<span class="cms-note">' + (edited ? esc(COPY.cmsEdited) : '') + '</span>' +
+      '</label>';
+  }
+
+  function contentHtml() {
+    var groups = cmsGroups();
+    if (!groups.length) {
+      return '<div class="cms"><section class="panel"><div class="panel-head"><h3>' + esc(COPY.titleContent) +
+        '</h3></div><p class="hint">' + esc(COPY.cmsNoMap) + '</p></section></div>';
+    }
+    var out = '<div class="cms"><section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsIntroTitle) +
+      '</h3></div><p class="hint">' + esc(COPY.cmsIntro) + '</p></section>';
+    for (var g = 0; g < groups.length; g++) {
+      var group = groups[g];
+      var page = group.keys.length ? group.keys[0].page : 'index.html';
+      out += '<section class="panel" data-cms-group="' + esc(group.id) + '">' +
+        '<div class="panel-head"><h3>' + esc(isAr ? group.labelAr : group.label) + '</h3>' +
+        '<a class="btn btn-ghost btn-sm" href="' + (isAr ? '/mubarmeg/ar/' : '/mubarmeg/') + esc(page) +
+        '" target="_blank" rel="noopener">' + esc(COPY.cmsOpenPage) + '</a></div>';
+      for (var i = 0; i < group.keys.length; i++) {
+        var entry = group.keys[i];
+        out += '<div class="cms-row">' +
+          '<div class="cms-head"><b>' + esc(isAr ? entry.labelAr : entry.label) + '</b><code dir="ltr">' + esc(entry.k) + '</code></div>' +
+          '<div class="cms-fields">' + cmsField(entry, 'en') + cmsField(entry, 'ar') + '</div>' +
+          '</div>';
+      }
+      out += '<div class="cms-actions"><button class="btn btn-primary btn-sm" type="button" data-cms-save="' +
+        esc(group.id) + '">' + esc(COPY.cmsSave) + '</button></div></section>';
+    }
+    return out + '</div>';
+  }
+
+  /* Empty or back-to-the-original fields delete their row, so the page falls
+     back to the text in the HTML. Everything else is written as it is typed. */
+  function saveCms(id) {
+    var group = cmsGroup(id);
+    if (!group || !sb) return;
+    var upserts = [];
+    var deletes = [];
+    for (var i = 0; i < group.keys.length; i++) {
+      var entry = group.keys[i];
+      var bag = state.cms[entry.k];
+      if (!bag) continue;
+      for (var j = 0; j < 2; j++) {
+        var lang = j === 0 ? 'en' : 'ar';
+        if (typeof bag[lang] !== 'string') continue;
+        var value = bag[lang];
+        var fallback = lang === 'ar' ? entry.ar : entry.en;
+        if (value.trim() === '' || value === fallback) deletes.push(entry.k + '.' + lang);
+        else upserts.push({ key: entry.k + '.' + lang, value: value });
+      }
+    }
+    if (!upserts.length && !deletes.length) { toast(COPY.cmsSaved, true); return; }
+    var chain = Promise.resolve();
+    if (deletes.length) {
+      chain = chain.then(function () { return sb.from('site_content').delete().in('key', deletes); });
+    }
+    if (upserts.length) {
+      chain = chain.then(function () { return sb.from('site_content').upsert(upserts, { onConflict: 'key' }); });
+    }
+    chain.then(function (res) {
+      if (res && res.error) { toast(COPY.cmsFail, false); return; }
+      toast(COPY.cmsSaved, true);
+      return sb.from('site_content').select('key,value').then(function (read) {
+        state.cms = cmsBag(pick(read));
+        render();
+      });
+    }, function () { toast(COPY.cmsFail, false); });
   }
 
   /* ---------- message drawer ---------- */
@@ -1778,12 +1908,23 @@
       if (t.closest('[data-save-name]')) { saveName(); return; }
       if (t.closest('[data-save-email]')) { saveEmail(); return; }
       if (t.closest('[data-save-pass]')) { savePassword(); return; }
+      var cmsSave = t.closest('[data-cms-save]');
+      if (cmsSave) { saveCms(cmsSave.getAttribute('data-cms-save')); return; }
       var open = t.closest('[data-open]');
       if (open) go('inbox/' + open.getAttribute('data-open'));
     });
 
     view.addEventListener('input', function (event) {
       var t = event.target;
+      if (t.matches('[data-cms-key]')) {
+        var ckey = t.getAttribute('data-cms-key');
+        var clang = t.getAttribute('data-cms-lang');
+        state.cms[ckey] = state.cms[ckey] || {};
+        state.cms[ckey][clang] = t.value;
+        var note = t.parentNode ? t.parentNode.querySelector('.cms-note') : null;
+        if (note) note.textContent = t.value.trim() === '' ? '' : COPY.cmsEdited;
+        return;
+      }
       var map = { '[data-search]': 'search', '[data-csearch]': 'cSearch', '[data-rsearch]': 'rSearch', '[data-psearch]': 'pSearch' };
       for (var sel in map) {
         if (!t.matches(sel)) continue;

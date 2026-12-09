@@ -585,3 +585,19 @@ a.card:hover{background:var(--panel-3);border-color:var(--line-2)}
   .split-inner{grid-template-columns:1fr}
   .field-grid{grid-template-columns:1fr}
 }
+
+/* ---------- site content ---------- */
+.cms{display:grid;gap:1.1rem}
+.cms .panel{padding:1.15rem 1.2rem}
+.cms-row{padding-block:1rem;border-block-start:1px solid var(--line)}
+.cms-row:first-of-type{border-block-start:0;padding-block-start:.1rem}
+.cms-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .7rem;margin-block-end:.5rem}
+.cms-head b{font-family:var(--f-head);font-size:.92rem;font-weight:600}
+.cms-head code{font-size:.72rem;color:var(--muted-2);background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:.08rem .4rem}
+.cms-fields{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.cms-field{display:grid;gap:.3rem}
+.cms-field .cms-lang{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2)}
+html[lang="ar"] .cms-field .cms-lang{letter-spacing:0;text-transform:none;font-size:.8rem}
+.cms-field textarea.input{min-height:66px;resize:vertical;line-height:1.65;font-family:var(--f-body)}
+.cms-field .cms-note{min-height:1em;font-size:.72rem;color:var(--accent-2)}
+.cms-actions{display:flex;justify-content:flex-end;margin-block-start:1rem;padding-block-start:1rem;border-block-start:1px solid var(--line)}
