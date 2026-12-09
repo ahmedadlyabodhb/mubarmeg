@@ -1,9 +1,9 @@
 /* Mubarmeg admin dashboard.
    Signs in with the username (it maps to the owner's email here, so the address is
-   never typed on the page), then reads and writes the inbox straight from Supabase.
+   never typed on the page), then reads and writes everything straight from Supabase.
    Nothing renders before a session exists, the page source holds no data, and every
-   read, update and delete runs as the signed-in owner and is checked again by row
-   level security. The public contact form can only insert. */
+   read, update and insert runs as the signed-in owner and is checked again by row
+   level security. The public contact form can only insert into messages. */
 (function () {
   'use strict';
 
@@ -23,11 +23,12 @@
       deleted: 'Message deleted.', deleteFail: 'That did not delete. Try again.',
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleSettings: 'Settings',
-      hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
+      titleRequests: 'Service requests', titleProjects: 'Projects', titleReports: 'Reports', titleContent: 'Site content',
+      hello: 'Welcome back, Ahmed Adly', helloSub: 'Enquiries, customers and work in one place.', openInbox: 'Open the inbox',
       total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests',
       totalNote: 'Everything received', unreadNote: 'Waiting for you', handledNote: 'Completed or rejected', requestsNote: 'With a service chosen',
-      chartTitle: 'Messages over the last 14 days', chartSub: 'Bars are messages, the line is service requests', chartEmpty: 'No messages in the last 14 days.',
-      chartMsg: 'Messages', chartReq: 'Requests',
+      chartTitle: 'Enquiries and customers, last 30 days', chartSub: 'Bars are enquiries, the line is new customers', chartEmpty: 'Nothing in the last 30 days.',
+      chartMsg: 'Enquiries', chartReq: 'Customers',
       recentTitle: 'Newest messages', recentSub: 'The five that came in last', viewAll: 'View all',
       none: 'Nothing here yet', noneSub: 'When someone sends the form, the message lands here.',
       noMatch: 'No messages match', noMatchSub: 'Try a different search or filter.',
@@ -68,11 +69,54 @@
       ev_unread: 'Marked as unread', ev_important: 'Marked important', ev_unimportant: 'Important removed',
       ev_archive: 'Archived', ev_unarchive: 'Restored', ev_bulk: 'Bulk action',
       newMessage: 'A new message arrived.', pollFail: 'Could not check for new messages.',
-      currentEmail: 'Signed in as', signedOut: 'You are signed out.', themeSaved: 'Appearance saved.'
+      currentEmail: 'Signed in as', signedOut: 'You are signed out.', themeSaved: 'Appearance saved.',
+
+      /* --- CRM --- */
+      rstatus_new: 'New', rstatus_review: 'Under review', rstatus_progress: 'In progress', rstatus_completed: 'Completed', rstatus_cancelled: 'Cancelled',
+      cstatus_lead: 'Lead', cstatus_active: 'Active', cstatus_past: 'Past',
+      svc_websites: 'Websites & stores', svc_systems: 'Management systems', svc_automation: 'Automation', svc_support: 'Monthly support', svc_other: 'Other',
+      biz_clinic: 'Clinic', biz_restaurant: 'Restaurant', biz_shop: 'Shop', biz_office: 'Office', biz_education: 'Education', biz_other: 'Other',
+      cur_EGP: 'EGP', cur_USD: 'USD', cur_EUR: 'EUR', cur_SAR: 'SAR', cur_AED: 'AED',
+      statCustomers: 'Customers', statOpenRequests: 'Open requests', statProjects: 'Projects running', statRevenue: 'Collected',
+      statCustomersNote: 'Everyone who wrote in', statOpenRequestsNote: 'New, under review or in progress',
+      statProjectsNote: 'Under review or in progress', statRevenueNote: 'Completed projects',
+      growthTitle: 'Growth, last 30 days', growthSub: 'Enquiries and new customers side by side',
+      byService: 'Requests by service', byStatus: 'Requests by status', noRequests: 'No requests yet',
+      activityTitle: 'Recent activity', activitySub: 'Everything that changed, newest first', noActivity: 'Nothing logged yet.',
+      newCustomer: 'New customer', newRequest: 'New request', newProject: 'New project',
+      fName: 'Name', fCompany: 'Business name', fBusinessType: 'Business type', fService: 'Service of interest',
+      fContactDate: 'First contact', fStatus: 'Status', fNotes: 'Internal notes', fEmail: 'Email', fPhone: 'Phone',
+      fTitle: 'Title', fServiceType: 'Service type', fDetails: 'What they asked for', fBudget: 'Budget', fCurrency: 'Currency',
+      fDeliveryDate: 'Delivery date', fStartDate: 'Start date', fProjectName: 'Project name', fCustomer: 'Customer',
+      fMessage: 'From enquiry', noCustomer: 'No customer linked', pickCustomer: 'Pick a customer',
+      edit: 'Edit', saveChanges: 'Save changes', create: 'Create', required: 'Name is required.',
+      saveFail: 'That did not save. Try again.', created: 'Created.', updated: 'Saved.',
+      noRequestsYet: 'No requests yet', noRequestsYetSub: 'Turn an enquiry into a request, or add one yourself.',
+      noProjectsYet: 'No projects yet', noProjectsYetSub: 'A request becomes a project once it is agreed.',
+      searchCustomers: 'Search customers', searchRequests: 'Search requests', searchProjects: 'Search projects',
+      reqEmpty: 'Nothing here yet', reqEmptySub: 'Requests you open from an enquiry show up here.',
+      projEmpty: 'Nothing here yet', projEmptySub: 'Projects you start from a request show up here.',
+      linkedCustomer: 'Customer', openRequests: 'Requests', openProjects: 'Projects', openMessages: 'Messages',
+      fromMessage: 'From the enquiry', makeProject: 'Turn into a project', projectFrom: 'From request',
+      stages: 'Stage history', stageNote: 'Add a note with this stage', noStages: 'No stages yet.', addStage: 'Save the stage',
+      stageSaved: 'Stage saved.', deleteCustomerNote: 'Customers are never deleted. Set the status to Past instead.',
+      reports: 'Reports', range: 'Date range', from: 'From', to: 'To', apply: 'Apply',
+      preset7: 'Last 7 days', preset30: 'Last 30 days', preset90: 'Last 90 days', presetMonth: 'This month', presetAll: 'All time',
+      sumEnquiries: 'Enquiries', sumCustomers: 'New customers', sumRequests: 'Requests opened', sumProjects: 'Projects started',
+      sumCompleted: 'Completed', sumRevenue: 'Value of completed work', sumConversion: 'Won rate',
+      exportCsv: 'Export CSV', exportRequests: 'Export requests', exportCustomers: 'Export customers', exportProjects: 'Export projects',
+      nothingInRange: 'Nothing in this range.', csvDone: 'The CSV file is downloading.',
+      notifTitle: 'Notifications', notifAllRead: 'Mark all as read', notifNone: 'Nothing new.', notifNewEnquiry: 'New enquiry',
+      notifNewCustomer: 'New customer', notifNewRequest: 'New request', notifNewProject: 'New project', notifStatus: 'Status changed',
+      notifUpdated: 'Updated', notifOlder: 'Older', notifUnreadMessages: 'Unread messages',
+      searchAll: 'Search messages, customers, requests, projects', searchNone: 'Nothing matches', searchHint: 'Type at least two letters',
+      ent_message: 'Message', ent_customer: 'Customer', ent_request: 'Request', ent_project: 'Project',
+      act_created: 'created', act_updated: 'updated', act_status: 'status', act_deleted: 'deleted',
+      openIt: 'Open', yesterday: 'Yesterday'
     },
     ar: {
       off: 'الصفحة دي لسه مش متظبطة. ضيف رابط Supabase والمفتاح العام في assets/supabase-config.js.',
-      signin: 'بنسجّل الدخول...', signedin: 'تم تسجيل الدخول.', badsignin: 'اسم المستخدم أو الباسورد مش متظبوطين.',
+      signin: 'بنسجّل الدخول...', signedin: 'تم تسجيل الدخول.', badsignin: 'اسم المستخدم أو الباسورد مش متظبطين.',
       forgot: 'بنبعت لينك تغيير الباسورد...', forgotSent: 'لو الحساب ده موجود، لينك تغيير الباسورد في طريقه. بص على إيميل ahmed.ai.dev12@gmail.com.',
       forgotFail: 'الإيميل مجاش. جرب تاني بعد دقيقة.', mismatch: 'الباسوردين مش زي بعض.',
       shortpass: 'خلي الباسورد 8 حروف على الأقل.', saved: 'تم. الباسورد اتغير وانت داخل.',
@@ -81,11 +125,12 @@
       deleted: 'الرسالة اتمسحت.', deleteFail: 'مش اتمسحت. جرب تاني.',
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleSettings: 'الإعدادات',
-      hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
+      titleRequests: 'طلبات الخدمات', titleProjects: 'المشاريع', titleReports: 'التقارير', titleContent: 'محتوى الموقع',
+      hello: 'أهلاً بيك، احمد عدلي', helloSub: 'الطلبات والعملاء والشغل كله في مكان واحد.', openInbox: 'افتح الرسايل',
       total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات',
       totalNote: 'كل اللي وصل', unreadNote: 'مستنية ردك', handledNote: 'خلصت أو اترفضت', requestsNote: 'فيها خدمة متحددة',
-      chartTitle: 'الرسايل في آخر ١٤ يوم', chartSub: 'الأعمدة الرسايل، والخط طلبات الخدمات', chartEmpty: 'مفيش رسايل في آخر ١٤ يوم.',
-      chartMsg: 'الرسايل', chartReq: 'الطلبات',
+      chartTitle: 'الرسايل والعملاء في آخر ٣٠ يوم', chartSub: 'الأعمدة الرسايل، والخط العملاء الجدد', chartEmpty: 'مفيش حاجة في آخر ٣٠ يوم.',
+      chartMsg: 'الرسايل', chartReq: 'العملاء',
       recentTitle: 'أحدث الرسايل', recentSub: 'آخر خمس رسايل وصلت', viewAll: 'شوف الكل',
       none: 'مفيش حاجة لسه', noneSub: 'أول ما حد يبعت الفورم، الرسالة هتظهر هنا.',
       noMatch: 'مفيش رسايل مطابقة', noMatchSub: 'جرب بحث أو فلتر تاني.',
@@ -126,10 +171,54 @@
       ev_unread: 'اتعلمت غير مقروءة', ev_important: 'اتعلمت مهمة', ev_unimportant: 'شيلنا علامة الأهمية',
       ev_archive: 'اتأرشفت', ev_unarchive: 'اترجعت', ev_bulk: 'إجراء جماعي',
       newMessage: 'وصلت رسالة جديدة.', pollFail: 'مش عارفين نتأكد من الرسايل الجديدة.',
-      currentEmail: 'مسجل ب', signedOut: 'انت خرجت.', themeSaved: 'الشكل اتحفظ.'
+      currentEmail: 'مسجل ب', signedOut: 'انت خرجت.', themeSaved: 'الشكل اتحفظ.',
+
+      /* --- CRM --- */
+      rstatus_new: 'جديد', rstatus_review: 'قيد المراجعة', rstatus_progress: 'قيد التنفيذ', rstatus_completed: 'مكتمل', rstatus_cancelled: 'ملغي',
+      cstatus_lead: 'عميل محتمل', cstatus_active: 'عميل شغال', cstatus_past: 'عميل قديم',
+      svc_websites: 'مواقع ومتاجر', svc_systems: 'أنظمة إدارة', svc_automation: 'أتمتة وربط', svc_support: 'دعم شهري', svc_other: 'حاجة تانية',
+      biz_clinic: 'عيادة', biz_restaurant: 'مطعم', biz_shop: 'متجر', biz_office: 'مكتب', biz_education: 'تعليم', biz_other: 'تاني',
+      cur_EGP: 'ج.م', cur_USD: 'دولار', cur_EUR: 'يورو', cur_SAR: 'ريال', cur_AED: 'درهم',
+      statCustomers: 'العملاء', statOpenRequests: 'طلبات مفتوحة', statProjects: 'مشاريع شغالة', statRevenue: 'اللي اتحصّل',
+      statCustomersNote: 'كل اللي كتبوا', statOpenRequestsNote: 'جديد أو قيد المراجعة أو التنفيذ',
+      statProjectsNote: 'قيد المراجعة أو التنفيذ', statRevenueNote: 'مشاريع خلصت',
+      growthTitle: 'النمو في آخر ٣٠ يوم', growthSub: 'الرسايل والعملاء الجدد جنب بعض',
+      byService: 'الطلبات حسب الخدمة', byStatus: 'الطلبات حسب الحالة', noRequests: 'مفيش طلبات لسه',
+      activityTitle: 'آخر النشاط', activitySub: 'كل حاجة اتغيرت، الأحدث الأول', noActivity: 'مفيش حاجة مسجلة لسه.',
+      newCustomer: 'عميل جديد', newRequest: 'طلب جديد', newProject: 'مشروع جديد',
+      fName: 'الاسم', fCompany: 'اسم النشاط', fBusinessType: 'نوع النشاط', fService: 'الخدمة اللي مهتم بيها',
+      fContactDate: 'أول تواصل', fStatus: 'الحالة', fNotes: 'ملاحظات داخلية', fEmail: 'الإيميل', fPhone: 'الموبايل',
+      fTitle: 'عنوان الطلب', fServiceType: 'نوع الخدمة', fDetails: 'طلب إيه بالظبط', fBudget: 'الميزانية', fCurrency: 'العملة',
+      fDeliveryDate: 'تاريخ التسليم', fStartDate: 'تاريخ البداية', fProjectName: 'اسم المشروع', fCustomer: 'العميل',
+      fMessage: 'من رسالة', noCustomer: 'مفيش عميل مربوط', pickCustomer: 'اختار عميل',
+      edit: 'تعديل', saveChanges: 'احفظ التعديلات', create: 'أضف', required: 'الاسم مطلوب.',
+      saveFail: 'محصلش. جرب تاني.', created: 'اتضاف.', updated: 'اتحفظ.',
+      noRequestsYet: 'مفيش طلبات لسه', noRequestsYetSub: 'حوّل رسالة لطلب، أو ضيف طلب بنفسك.',
+      noProjectsYet: 'مفيش مشاريع لسه', noProjectsYetSub: 'الطلب يبقى مشروع أول ما يتفق عليه.',
+      searchCustomers: 'دوّر في العملاء', searchRequests: 'دوّر في الطلبات', searchProjects: 'دوّر في المشاريع',
+      reqEmpty: 'مفيش حاجة لسه', reqEmptySub: 'أي طلب تفتحه من رسالة هيظهر هنا.',
+      projEmpty: 'مفيش حاجة لسه', projEmptySub: 'أي مشروع تبدأه من طلب هيظهر هنا.',
+      linkedCustomer: 'العميل', openRequests: 'الطلبات', openProjects: 'المشاريع', openMessages: 'الرسايل',
+      fromMessage: 'من الرسالة', makeProject: 'حوّله لمشروع', projectFrom: 'من الطلب',
+      stages: 'مراحل المشروع', stageNote: 'ملاحظة مع المرحلة', noStages: 'مفيش مراحل لسه.', addStage: 'احفظ المرحلة',
+      stageSaved: 'المرحلة اتحفظت.', deleteCustomerNote: 'العملاء مش بيتمسحوا. غيّر الحالة لعميل قديم بدل كده.',
+      reports: 'التقارير', range: 'الفترة', from: 'من', to: 'لحد', apply: 'طبّق',
+      preset7: 'آخر ٧ أيام', preset30: 'آخر ٣٠ يوم', preset90: 'آخر ٩٠ يوم', presetMonth: 'الشهر ده', presetAll: 'كل الفترة',
+      sumEnquiries: 'الرسايل', sumCustomers: 'عملاء جدد', sumRequests: 'طلبات اتفتحت', sumProjects: 'مشاريع بدأت',
+      sumCompleted: 'خلصت', sumRevenue: 'قيمة الشغل اللي خلص', sumConversion: 'نسبة الفوز',
+      exportCsv: 'نزّل CSV', exportRequests: 'نزّل الطلبات', exportCustomers: 'نزّل العملاء', exportProjects: 'نزّل المشاريع',
+      nothingInRange: 'مفيش حاجة في الفترة دي.', csvDone: 'ملف الـCSV بينزل.',
+      notifTitle: 'الإشعارات', notifAllRead: 'علّم الكل مقروء', notifNone: 'مفيش جديد.', notifNewEnquiry: 'رسالة جديدة',
+      notifNewCustomer: 'عميل جديد', notifNewRequest: 'طلب جديد', notifNewProject: 'مشروع جديد', notifStatus: 'الحالة اتغيرت',
+      notifUpdated: 'اتعدّل', notifOlder: 'أقدم', notifUnreadMessages: 'رسايل غير مقروءة',
+      searchAll: 'دوّر في الرسايل والعملاء والطلبات والمشاريع', searchNone: 'مفيش نتايج', searchHint: 'اكتب حرفين على الأقل',
+      ent_message: 'رسالة', ent_customer: 'عميل', ent_request: 'طلب', ent_project: 'مشروع',
+      act_created: 'اتضاف', act_updated: 'اتعدّل', act_status: 'الحالة', act_deleted: 'اتمسح',
+      openIt: 'افتح', yesterday: 'امبارح'
     }
   }[isAr ? 'ar' : 'en'];
 
+  /* Message statuses (the inbox) and request/project statuses (the work). */
   var STATUS = {
     new: { label: COPY.status_new, cls: 'st-new' },
     review: { label: COPY.status_review, cls: 'st-review' },
@@ -138,6 +227,26 @@
     rejected: { label: COPY.status_rejected, cls: 'st-rejected' }
   };
   var STATUS_ORDER = ['new', 'review', 'progress', 'done', 'rejected'];
+
+  var RSTATUS = {
+    new: { label: COPY.rstatus_new, cls: 'st-new' },
+    review: { label: COPY.rstatus_review, cls: 'st-review' },
+    progress: { label: COPY.rstatus_progress, cls: 'st-progress' },
+    completed: { label: COPY.rstatus_completed, cls: 'st-done' },
+    cancelled: { label: COPY.rstatus_cancelled, cls: 'st-rejected' }
+  };
+  var RSTATUS_ORDER = ['new', 'review', 'progress', 'completed', 'cancelled'];
+
+  var CSTATUS = {
+    lead: { label: COPY.cstatus_lead, cls: 'st-new' },
+    active: { label: COPY.cstatus_active, cls: 'st-done' },
+    past: { label: COPY.cstatus_past, cls: '' }
+  };
+  var CSTATUS_ORDER = ['lead', 'active', 'past'];
+
+  var SERVICES = ['websites', 'systems', 'automation', 'support', 'other'];
+  var BIZTYPES = ['clinic', 'restaurant', 'shop', 'office', 'education', 'other'];
+  var CURRENCIES = ['EGP', 'USD', 'EUR', 'SAR', 'AED'];
 
   /* One owner account. The username is what he types; Supabase only ever sees the email. */
   var OWNER_EMAIL = 'ahmed.ai.dev12@gmail.com';
@@ -155,9 +264,39 @@
       return d.toLocaleString(isAr ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     } catch (e) { return String(iso).slice(0, 16).replace('T', ' '); }
   }
+  function day(iso) {
+    if (!iso) return '—';
+    var d = new Date(String(iso).length <= 10 ? iso + 'T00:00:00' : iso);
+    if (isNaN(d.getTime())) return '—';
+    try { return d.toLocaleDateString(isAr ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+    catch (e) { return String(iso).slice(0, 10); }
+  }
+  function ago(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var mins = Math.round((Date.now() - d.getTime()) / 60000);
+    if (mins < 1) return isAr ? 'دلوقتي' : 'just now';
+    if (mins < 60) return isAr ? 'من ' + mins + ' دقيقة' : mins + ' min ago';
+    var hrs = Math.round(mins / 60);
+    if (hrs < 24) return isAr ? 'من ' + hrs + ' ساعة' : hrs + ' h ago';
+    var days = Math.round(hrs / 24);
+    if (days < 30) return isAr ? 'من ' + days + ' يوم' : days + ' d ago';
+    return day(iso);
+  }
+  function nf(n) {
+    var v = Number(n || 0);
+    try { return v.toLocaleString('en-GB', { maximumFractionDigits: 2 }); } catch (e) { return String(v); }
+  }
+  function money(value, currency) {
+    if (value == null || value === '') return '—';
+    return nf(value) + ' ' + (COPY['cur_' + (currency || 'EGP')] || currency || 'EGP');
+  }
   function icon(name) {
     return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"></use></svg>';
   }
+  function labelOf(map, key) { return (map[key] && map[key].label) || key || ''; }
+  function svcLabel(v) { return v ? (COPY['svc_' + v] || v) : COPY.noService; }
+  function bizLabel(v) { return v ? (COPY['biz_' + v] || v) : '—'; }
 
   /* ---------- elements ---------- */
   var gate = document.querySelector('[data-gate]');
@@ -181,6 +320,9 @@
   var burger = document.querySelector('[data-burger]');
   var avatarImg = document.querySelector('[data-avatar] img');
   var whoName = document.querySelector('[data-who-name]');
+  var notifPanel = document.querySelector('[data-notif-panel]');
+  var searchBox = document.querySelector('[data-global-search]');
+  var searchOut = document.querySelector('[data-search-out]');
 
   if (avatarImg) {
     var dropAvatar = function () { avatarImg.style.display = 'none'; };
@@ -189,11 +331,19 @@
   }
 
   var state = {
-    rows: [], loading: true, failed: false,
+    rows: [], customers: [], requests: [], projects: [], activity: [],
+    loading: true, failed: false,
     search: '', status: 'all', date: 'all', tab: 'all',
+    cSearch: '', cStatus: 'all',
+    rSearch: '', rStatus: 'all', rService: 'all',
+    pSearch: '', pStatus: 'all',
     openId: null, detail: null, detailLoading: false,
+    record: null, stages: null,
     picked: {}, pendingDelete: null, pendingKind: null,
-    user: null, newest: null, pollTimer: null, profileName: ''
+    user: null, newest: null, pollTimer: null, profileName: '',
+    range: { from: '', to: '', preset: 'all' },
+    seenAt: 0, notifOpen: false, query: '', results: null,
+    busy: false
   };
 
   function say(text, ok) {
@@ -239,6 +389,7 @@
       applyTheme(next);
       toast(COPY.themeSaved, true);
       if (state.detail) renderDrawer();
+      if (state.record) renderRecord();
     });
   }
   if (collapseBtn) {
@@ -255,29 +406,46 @@
   /* ---------- data ---------- */
   var sb = null;
   var COLS = 'id,created_at,name,phone,email,service,message,lang,path,is_read,status,is_important,is_archived';
+  var CCOLS = 'id,created_at,updated_at,name,email,phone,company,business_type,service,contact_date,status,notes';
+  var RCOLS = 'id,created_at,updated_at,customer_id,message_id,title,service_type,details,budget,currency,delivery_date,status,notes';
+  var PCOLS = 'id,created_at,updated_at,customer_id,request_id,name,service_type,budget,currency,start_date,delivery_date,status,notes';
+  var ACOLS = 'id,created_at,entity_type,entity_id,action,detail,actor_email';
 
   function unreadCount() { return state.rows.filter(function (r) { return !r.is_read; }).length; }
 
   function paintBadges() {
     var n = unreadCount();
     if (navBadge) { navBadge.textContent = String(n); navBadge.hidden = n === 0; }
-    if (bellDot) bellDot.hidden = n === 0;
+    if (bellDot) bellDot.hidden = notifCount() === 0;
     var route = currentRoute();
-    var label = route === 'inbox' ? COPY.titleInbox : route === 'customers' ? COPY.titleCustomers : route === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
-    document.title = (n ? '(' + n + ') ' : '') + label + ' | Mubarmeg';
+    var label = pageLabel(route);
+    document.title = (n ? '(' + n + ')' : '') + label + ' | Mubarmeg';
   }
+
+  function pick(res) { return (res && res.data) || []; }
 
   function load() {
     state.loading = true;
     state.failed = false;
     render();
-    sb.from('messages').select(COLS).order('created_at', { ascending: false }).limit(1000).then(function (res) {
+    var jobs = [
+      sb.from('messages').select(COLS).order('created_at', { ascending: false }).limit(1000),
+      sb.from('customers').select(CCOLS).order('created_at', { ascending: false }).limit(2000),
+      sb.from('service_requests').select(RCOLS).order('created_at', { ascending: false }).limit(2000),
+      sb.from('projects').select(PCOLS).order('created_at', { ascending: false }).limit(2000),
+      sb.from('activity_log').select(ACOLS).order('created_at', { ascending: false }).limit(300)
+    ];
+    return Promise.all(jobs).then(function (out) {
       state.loading = false;
-      if (res && res.error) { state.failed = true; toast(COPY.load, false); }
+      if (out[0] && out[0].error) { state.failed = true; toast(COPY.load, false); }
       else {
-        state.rows = (res && res.data) || [];
+        state.rows = pick(out[0]);
         if (state.rows.length) state.newest = state.rows[0].id;
       }
+      state.customers = pick(out[1]);
+      state.requests = pick(out[2]);
+      state.projects = pick(out[3]);
+      state.activity = pick(out[4]);
       paintBadges();
       render();
     }, function () {
@@ -288,6 +456,22 @@
   function findRow(id) {
     for (var i = 0; i < state.rows.length; i++) if (String(state.rows[i].id) === String(id)) return state.rows[i];
     return null;
+  }
+  function findCustomer(id) {
+    for (var i = 0; i < state.customers.length; i++) if (String(state.customers[i].id) === String(id)) return state.customers[i];
+    return null;
+  }
+  function findRequest(id) {
+    for (var i = 0; i < state.requests.length; i++) if (String(state.requests[i].id) === String(id)) return state.requests[i];
+    return null;
+  }
+  function findProject(id) {
+    for (var i = 0; i < state.projects.length; i++) if (String(state.projects[i].id) === String(id)) return state.projects[i];
+    return null;
+  }
+  function customerName(id) {
+    var c = findCustomer(id);
+    return c ? (c.name || c.email || c.phone || '—') : '—';
   }
 
   function logEvent(kind, detail) {
@@ -337,10 +521,8 @@
       sb.from('message_notes').select('id,body,created_at').eq('message_id', id).order('created_at', { ascending: true }),
       sb.from('message_events').select('id,kind,detail,created_at').eq('message_id', id).order('created_at', { ascending: true })
     ]).then(function (out) {
-      var notes = out[0] && out[0].data ? out[0].data : [];
-      var events = out[1] && out[1].data ? out[1].data : [];
       state.detailLoading = false;
-      state.detail = { row: findRow(id) || row, notes: notes, events: events, loaded: true };
+      state.detail = { row: findRow(id) || row, notes: pick(out[0]), events: pick(out[1]), loaded: true };
       renderDrawer();
     }, function () {
       state.detailLoading = false;
@@ -394,12 +576,25 @@
   }
 
   /* ---------- routing ---------- */
+  var ROUTES = ['dashboard', 'inbox', 'customers', 'requests', 'projects', 'reports', 'settings'];
+
+  function pageLabel(route) {
+    if (route === 'inbox') return COPY.titleInbox;
+    if (route === 'customers') return COPY.titleCustomers;
+    if (route === 'requests') return COPY.titleRequests;
+    if (route === 'projects') return COPY.titleProjects;
+    if (route === 'reports') return COPY.titleReports;
+    if (route === 'settings') return COPY.titleSettings;
+    return COPY.titleDashboard;
+  }
+
   function currentRoute() {
     var hash = String(location.hash || '').replace(/^#\/?/, '');
     var parts = hash.split('/').filter(Boolean);
     var name = parts[0] || 'dashboard';
-    if (['dashboard', 'inbox', 'customers', 'settings'].indexOf(name) === -1) name = 'dashboard';
+    if (ROUTES.indexOf(name) === -1) name = 'dashboard';
     state.openId = name === 'inbox' ? (parts[1] || null) : null;
+    state.recordId = (name === 'customers' || name === 'requests' || name === 'projects') ? (parts[1] || null) : null;
     return name;
   }
 
@@ -410,15 +605,12 @@
     for (var i = 0; i < links.length; i++) {
       links[i].classList.toggle('is-active', links[i].getAttribute('data-route') === name);
     }
-    if (pageTitle) {
-      pageTitle.textContent = name === 'inbox' ? COPY.titleInbox : name === 'customers' ? COPY.titleCustomers
-        : name === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
-    }
+    if (pageTitle) pageTitle.textContent = pageLabel(name);
   }
 
-  window.addEventListener('hashchange', function () { app.classList.remove('is-open'); render(); });
+  window.addEventListener('hashchange', function () { app.classList.remove('is-open'); closeNotif(); render(); });
 
-  /* ---------- filters ---------- */
+  /* ---------- filters (inbox) ---------- */
   function dateFloor() {
     var now = new Date();
     if (state.date === 'today') return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -451,82 +643,136 @@
     });
   }
 
-  /* ---------- chart ---------- */
-  var chartHost = null;
-
-  function chartSeries() {
-    var days = [], now = new Date();
-    for (var i = 13; i >= 0; i--) {
-      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      days.push({ key: dayKey(d), date: d, n: 0, req: 0 });
+  /* ---------- charts ---------- */
+  function seriesFor(days, aKey, bKey) {
+    var out = [], now = new Date(), i, d;
+    for (i = days - 1; i >= 0; i--) {
+      d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      out.push({ key: dayKey(d), date: d, n: 0, c: 0 });
     }
     var index = {};
-    days.forEach(function (day) { index[day.key] = day; });
-    state.rows.forEach(function (r) {
-      var d = new Date(r.created_at);
-      if (isNaN(d.getTime())) return;
-      var hit = index[dayKey(d)];
-      if (!hit) return;
-      hit.n += 1;
-      if (r.service && String(r.service).trim()) hit.req += 1;
-    });
-    return days;
+    out.forEach(function (x) { index[x.key] = x; });
+    function bump(rows, field) {
+      (rows || []).forEach(function (r) {
+        var raw = r[field];
+        if (!raw) return;
+        var dt = new Date(String(raw).length <= 10 ? String(raw) + 'T00:00:00' : raw);
+        if (isNaN(dt.getTime())) return;
+        var hit = index[dayKey(dt)];
+        if (!hit) return;
+        if (field === aKey) hit.n += 1; else hit.c += 1;
+      });
+    }
+    bump(state.rows, aKey);
+    if (bKey) bump(state.customers, bKey);
+    return out;
   }
 
   function chartSvg(days) {
-    var max = 0;
-    days.forEach(function (d) { if (d.n > max) max = d.n; });
-    if (!max) return '<p class="chart-empty">' + esc(COPY.chartEmpty) + '</p>';
-    var top = Math.ceil(max), W = 560, H = 210, left = 34, right = 10, bottom = 30, topPad = 12;
+    var max = 0, maxC = 0;
+    days.forEach(function (d) { if (d.n > max) max = d.n; if (d.c > maxC) maxC = d.c; });
+    if (!max && !maxC) return '<p class="chart-empty">' + esc(COPY.chartEmpty) + '</p>';
+    var top = Math.max(1, Math.ceil(Math.max(max, maxC)));
+    var W = 720, H = 240, left = 34, right = 12, bottom = 30, topPad = 14;
     var plotW = W - left - right, plotH = H - bottom - topPad, step = plotW / days.length;
-    var barW = Math.min(26, step * 0.56), grid = '', pts = [];
+    var barW = Math.min(22, Math.max(3, step * 0.56)), grid = '', pts = [], bars = '';
     var ticks = [];
     if (top <= 4) { for (var t0 = 0; t0 <= top; t0++) ticks.push(t0); }
-    else { for (var t1 = 0; t1 <= 3; t1++) ticks.push(Math.round(top * t1 / 3)); }
+    else { for (var t1 = 0; t1 <= 4; t1++) ticks.push(Math.round(top * t1 / 4)); }
     ticks = ticks.filter(function (v, i) { return ticks.indexOf(v) === i; });
     ticks.forEach(function (value) {
       var y = topPad + plotH - (plotH * value / top);
       grid += '<line x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (W - right) + '" y2="' + y.toFixed(1) + '"></line>' +
         '<text class="chart-axis" x="' + (left - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + value + '</text>';
     });
-    var bars = '';
-    days.forEach(function (day, i) {
-      var h = (day.n / top) * plotH;
+    var every = days.length > 20 ? 5 : days.length > 10 ? 2 : 1;
+    days.forEach(function (d, i) {
+      var h = (d.n / top) * plotH;
       var x = left + step * i + (step - barW) / 2;
       var y = topPad + plotH - h;
       var cx = x + barW / 2;
-      var cy = topPad + plotH - (day.req / top) * plotH;
+      var cy = topPad + plotH - (d.c / top) * plotH;
       pts.push(cx.toFixed(1) + ',' + cy.toFixed(1));
       bars += '<g class="chart-col">' +
-        '<rect class="chart-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, day.n ? 2 : 0).toFixed(1) + '" rx="4"><title>' +
-        esc(day.date.getDate() + '/' + (day.date.getMonth() + 1) + ' — ' + COPY.chartMsg + ': ' + day.n + ', ' + COPY.chartReq + ': ' + day.req) + '</title></rect>' +
-        '<text class="chart-axis" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + day.date.getDate() + '</text></g>';
+        '<rect class="chart-bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(h, d.n ? 2 : 0).toFixed(1) + '" rx="4"><title>' +
+        esc(dayKey(d.date) + ' — ' + COPY.chartMsg + ': ' + d.n + ', ' + COPY.chartReq + ': ' + d.c) + '</title></rect>';
+      if (i % every === 0 || i === days.length - 1) {
+        bars += '<text class="chart-axis" x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + d.date.getDate() + '</text>';
+      }
+      bars += '</g>';
     });
     return '<div class="chart"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(COPY.chartTitle) + '">' +
       '<defs><linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A98BFF"></stop>' +
       '<stop offset="100%" stop-color="#7C5CF5"></stop></linearGradient></defs>' +
       '<g class="chart-grid">' + grid + '</g>' + bars +
       '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#5FE3C0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"></polyline>' +
-      '</svg></div>';
+      '</svg><div class="chart-legend"><span><i class="key-bar"></i>' + esc(COPY.chartMsg) + '</span>' +
+      '<span><i class="key-line"></i>' + esc(COPY.chartReq) + '</span></div></div>';
+  }
+
+  function miniBars(rows) {
+    var max = 0;
+    rows.forEach(function (r) { if (r.n > max) max = r.n; });
+    if (!rows.length) return '<p class="card-note">' + esc(COPY.noRequests) + '</p>';
+    return '<ul class="bars">' + rows.map(function (r) {
+      var w = max ? Math.round((r.n / max) * 100) : 0;
+      return '<li><span class="bars-label">' + esc(r.label) + '</span>' +
+        '<span class="bars-track"><span class="bars-fill" style="width:' + w + '%"></span></span>' +
+        '<span class="bars-num">' + r.n + '</span></li>';
+    }).join('') + '</ul>';
   }
 
   /* ---------- dashboard ---------- */
   function statsHtml() {
     var total = state.rows.length;
     var unread = unreadCount();
-    var handled = state.rows.filter(function (r) { return r.status === 'done' || r.status === 'rejected'; }).length;
-    var requests = state.rows.filter(function (r) { return r.service && String(r.service).trim(); }).length;
+    var openReq = state.requests.filter(function (r) { return r.status === 'new' || r.status === 'review' || r.status === 'progress'; }).length;
+    var running = state.projects.filter(function (p) { return p.status === 'review' || p.status === 'progress'; }).length;
+    var collected = state.projects.filter(function (p) { return p.status === 'completed'; })
+      .reduce(function (sum, p) { return sum + Number(p.budget || 0); }, 0);
     var cards = [
-      { label: COPY.total, value: total, note: COPY.totalNote, ic: 'inbox' },
-      { label: COPY.unread, value: unread, note: COPY.unreadNote, ic: 'bell', accent: unread > 0 },
-      { label: COPY.handled, value: handled, note: COPY.handledNote, ic: 'check' },
-      { label: COPY.requests, value: requests, note: COPY.requestsNote, ic: 'spark' }
+      { label: COPY.total, value: nf(total), note: COPY.totalNote, ic: 'inbox', href: '#/inbox' },
+      { label: COPY.unread, value: nf(unread), note: COPY.unreadNote, ic: 'bell', href: '#/inbox', accent: unread > 0 },
+      { label: COPY.statCustomers, value: nf(state.customers.length), note: COPY.statCustomersNote, ic: 'user', href: '#/customers' },
+      { label: COPY.statOpenRequests, value: nf(openReq), note: COPY.statOpenRequestsNote, ic: 'file', href: '#/requests' },
+      { label: COPY.statProjects, value: nf(running), note: COPY.statProjectsNote, ic: 'briefcase', href: '#/projects' },
+      { label: COPY.statRevenue, value: money(collected, 'EGP'), note: COPY.statRevenueNote, ic: 'spark', href: '#/reports' }
     ];
     return '<div class="cards">' + cards.map(function (c) {
-      return '<article class="card' + (c.accent ? ' is-accent' : '') + '"><div class="card-top">' +
+      return '<a class="card' + (c.accent ? ' is-accent' : '') + '" href="' + c.href + '"><div class="card-top">' +
         '<span class="card-label">' + esc(c.label) + '</span>' + icon(c.ic) + '</div>' +
-        '<span class="card-num">' + c.value + '</span><span class="card-note">' + esc(c.note) + '</span></article>';
+        '<span class="card-num">' + esc(c.value) + '</span><span class="card-note">' + esc(c.note) + '</span></a>';
     }).join('') + '</div>';
+  }
+
+  function activityLine(ev) {
+    var who = ev.actor_email && ev.actor_email !== 'system' ? '' : '';
+    var ent = COPY['ent_' + ev.entity_type] || ev.entity_type;
+    var act = COPY['act_' + ev.action] || ev.action;
+    var detail = ev.detail || '';
+    if (ev.action === 'status' && detail.indexOf('>') !== -1) {
+      var parts = detail.split('>');
+      detail = labelOf(RSTATUS, parts[0]) + ' → ' + labelOf(RSTATUS, parts[1]);
+      if (ev.entity_type === 'customer') detail = labelOf(CSTATUS, parts[0]) + ' → ' + labelOf(CSTATUS, parts[1]);
+    }
+    return '<span class="act-ent">' + esc(ent) + '</span> ' + esc(act) + (detail ? ' · ' + esc(detail) : '') + who;
+  }
+
+  function activityHref(ev) {
+    if (ev.entity_type === 'message') return '#/inbox' + (ev.entity_id ? '/' + ev.entity_id : '');
+    if (ev.entity_type === 'customer') return '#/customers' + (ev.entity_id ? '/' + ev.entity_id : '');
+    if (ev.entity_type === 'request') return '#/requests' + (ev.entity_id ? '/' + ev.entity_id : '');
+    if (ev.entity_type === 'project') return '#/projects' + (ev.entity_id ? '/' + ev.entity_id : '');
+    return '#/dashboard';
+  }
+
+  function activityHtml(limit) {
+    var rows = state.activity.slice(0, limit || 8);
+    if (!rows.length) return '<p class="card-note">' + esc(COPY.noActivity) + '</p>';
+    return '<ul class="activity">' + rows.map(function (ev) {
+      return '<li><a href="' + activityHref(ev) + '"><span class="act-dot"></span><span class="act-text">' +
+        activityLine(ev) + '<time>' + esc(ago(ev.created_at)) + '</time></span></a></li>';
+    }).join('') + '</ul>';
   }
 
   function recentHtml() {
@@ -536,7 +782,7 @@
     }
     return '<ul class="recent">' + rows.map(function (r) {
       return '<li><a href="#/inbox/' + esc(r.id) + '"><span class="recent-top">' +
-        '<span class="recent-name">' + esc(r.name || COPY.noName || '—') + '</span>' +
+        '<span class="recent-name">' + esc(r.name || '—') + '</span>' +
         '<span class="recent-when">' + esc(when(r.created_at)) + '</span></span>' +
         '<span class="recent-body">' + esc(r.message || '') + '</span></a></li>';
     }).join('') + '</ul>';
@@ -544,15 +790,247 @@
 
   function dashboardHtml() {
     if (state.loading) return '<div class="skel"><span style="height:96px"></span><span style="height:104px"></span><span style="height:260px"></span></div>';
+    var byStatus = RSTATUS_ORDER.map(function (k) {
+      return { label: RSTATUS[k].label, n: state.requests.filter(function (r) { return (r.status || 'new') === k; }).length };
+    }).filter(function (r) { return r.n > 0; });
+    var byService = SERVICES.map(function (s) {
+      return { label: svcLabel(s), n: state.requests.filter(function (r) { return (r.service_type || 'other') === s; }).length };
+    }).filter(function (r) { return r.n > 0; });
     return '<section class="hello">' +
       '<span class="admin-avatar admin-avatar-lg" data-avatar aria-hidden="true">A<img src="/mubarmeg/assets/ahmed-avatar.jpg" alt="" width="92" height="92" decoding="async"></span>' +
       '<div class="hello-text"><h2>' + esc(COPY.hello) + '</h2><p>' + esc(COPY.helloSub) + '</p></div>' +
       '<a class="btn btn-primary" href="#/inbox">' + esc(COPY.openInbox) + '</a></section>' +
       statsHtml() +
       '<div class="split"><section class="panel"><div class="panel-head"><h3>' + esc(COPY.chartTitle) + '</h3><p>' + esc(COPY.chartSub) + '</p></div>' +
-      '<div data-chart>' + chartSvg(chartSeries()) + '</div></section>' +
+      '<div data-chart>' + chartSvg(seriesFor(30, 'created_at', 'contact_date')) + '</div></section>' +
       '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.recentTitle) + '</h3>' +
-      '<a class="btn btn-ghost btn-sm" href="#/inbox">' + esc(COPY.viewAll) + '</a></div>' + recentHtml() + '</section></div>';
+      '<a class="btn btn-ghost btn-sm" href="#/inbox">' + esc(COPY.viewAll) + '</a></div>' + recentHtml() + '</section></div>' +
+      '<div class="split">' +
+      '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.byService) + '</h3><p>' + esc(COPY.byStatus) + '</p></div>' +
+      '<div class="split-inner"><div>' + miniBars(byService) + '</div><div>' + miniBars(byStatus) + '</div></div></section>' +
+      '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.activityTitle) + '</h3>' +
+      '<a class="btn btn-ghost btn-sm" href="#/reports">' + esc(COPY.titleReports) + '</a></div>' + activityHtml(8) + '</section></div>';
+  }
+
+  /* ---------- reports ---------- */
+  function rangeBounds() {
+    var now = new Date();
+    var from = state.range.from ? new Date(state.range.from + 'T00:00:00') : null;
+    var to = state.range.to ? new Date(state.range.to + 'T23:59:59') : null;
+    if (state.range.preset === '7') from = new Date(now.getTime() - 7 * 864e5);
+    else if (state.range.preset === '30') from = new Date(now.getTime() - 30 * 864e5);
+    else if (state.range.preset === '90') from = new Date(now.getTime() - 90 * 864e5);
+    else if (state.range.preset === 'month') from = new Date(now.getFullYear(), now.getMonth(), 1);
+    else if (state.range.preset === 'all') { from = null; to = null; }
+    return { from: from, to: to };
+  }
+
+  function inRange(iso, b) {
+    if (!iso) return !b.from && !b.to;
+    var d = new Date(String(iso).length <= 10 ? String(iso) + 'T00:00:00' : iso);
+    if (isNaN(d.getTime())) return false;
+    if (b.from && d < b.from) return false;
+    if (b.to && d > b.to) return false;
+    return true;
+  }
+
+  function reportData() {
+    var b = rangeBounds();
+    var messages = state.rows.filter(function (r) { return inRange(r.created_at, b); });
+    var customers = state.customers.filter(function (c) { return inRange(c.contact_date || c.created_at, b); });
+    var requests = state.requests.filter(function (r) { return inRange(r.created_at, b); });
+    var projects = state.projects.filter(function (p) { return inRange(p.created_at, b); });
+    var completed = projects.filter(function (p) { return p.status === 'completed'; });
+    var revenue = completed.reduce(function (s, p) { return s + Number(p.budget || 0); }, 0);
+    var won = requests.filter(function (r) { return r.status === 'completed'; }).length;
+    return { b: b, messages: messages, customers: customers, requests: requests, projects: projects, completed: completed, revenue: revenue, won: won };
+  }
+
+  function reportsHtml() {
+    if (state.loading) return '<div class="skel"><span style="height:96px"></span><span style="height:260px"></span></div>';
+    var d = reportData();
+    var pct = d.requests.length ? Math.round((d.won / d.requests.length) * 100) : 0;
+    var presets = [
+      { k: '7', label: COPY.preset7 }, { k: '30', label: COPY.preset30 }, { k: '90', label: COPY.preset90 },
+      { k: 'month', label: COPY.presetMonth }, { k: 'all', label: COPY.presetAll }
+    ];
+    var byService = SERVICES.map(function (s) {
+      var rows = d.requests.filter(function (r) { return (r.service_type || 'other') === s; });
+      var value = rows.reduce(function (sum, r) { return sum + Number(r.budget || 0); }, 0);
+      return { label: svcLabel(s), n: rows.length, value: value };
+    });
+    var cards = [
+      { label: COPY.sumEnquiries, value: nf(d.messages.length) },
+      { label: COPY.sumCustomers, value: nf(d.customers.length) },
+      { label: COPY.sumRequests, value: nf(d.requests.length) },
+      { label: COPY.sumProjects, value: nf(d.projects.length) },
+      { label: COPY.sumCompleted, value: nf(d.completed.length) },
+      { label: COPY.sumRevenue, value: money(d.revenue, 'EGP') },
+      { label: COPY.sumConversion, value: pct + '%' }
+    ];
+    return '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.range) + '</h3>' +
+      '<p>' + (d.b.from ? day(d.b.from.toISOString()) : '—') + ' — ' + (d.b.to ? day(d.b.to.toISOString()) : day(new Date().toISOString())) + '</p></div>' +
+      '<div class="toolbar"><div class="seg">' + presets.map(function (p) {
+        return '<button class="tab' + (state.range.preset === p.k ? ' is-active' : '') + '" type="button" data-preset="' + p.k + '">' + esc(p.label) + '</button>';
+      }).join('') + '</div>' +
+      '<label class="field-inline"><span>' + esc(COPY.from) + '</span><input class="input" type="date" data-range-from value="' + esc(state.range.from) + '"></label>' +
+      '<label class="field-inline"><span>' + esc(COPY.to) + '</span><input class="input" type="date" data-range-to value="' + esc(state.range.to) + '"></label>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-apply-range>' + esc(COPY.apply) + '</button></div></section>' +
+      '<div class="cards cards-sm">' + cards.map(function (c) {
+        return '<article class="card"><span class="card-label">' + esc(c.label) + '</span><span class="card-num">' + esc(c.value) + '</span></article>';
+      }).join('') + '</div>' +
+      '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.byService) + '</h3>' +
+      '<div class="status-row"><button class="btn btn-ghost btn-sm" type="button" data-csv="requests">' + icon('download') + esc(COPY.exportRequests) + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-csv="customers">' + icon('download') + esc(COPY.exportCustomers) + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-csv="projects">' + icon('download') + esc(COPY.exportProjects) + '</button></div></div>' +
+      '<div class="table-wrap"><table class="mail"><thead><tr><th>' + esc(COPY.fServiceType) + '</th><th>' + esc(COPY.sumRequests) + '</th><th>' + esc(COPY.fBudget) + '</th></tr></thead><tbody>' +
+      byService.map(function (r) {
+        return '<tr><td class="name-cell" data-label="' + esc(COPY.fServiceType) + '">' + esc(r.label) + '</td>' +
+          '<td class="num" data-label="' + esc(COPY.sumRequests) + '">' + r.n + '</td>' +
+          '<td class="num" data-label="' + esc(COPY.fBudget) + '">' + (r.value ? money(r.value, 'EGP') : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      (!d.requests.length && !d.messages.length ? '<p class="card-note" style="margin-block-start:.8rem">' + esc(COPY.nothingInRange) + '</p>' : '') +
+      '</section>';
+  }
+
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function downloadCsv(name, header, rows) {
+    var lines = [header.map(csvCell).join(',')];
+    rows.forEach(function (r) { lines.push(r.map(csvCell).join(',')); });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name + '-' + dayKey(new Date()) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast(COPY.csvDone, true);
+  }
+
+  function exportCsv(kind) {
+    var d = reportData();
+    if (kind === 'requests') {
+      downloadCsv('mubarmeg-requests',
+        ['Title', 'Customer', 'Service', 'Status', 'Budget', 'Currency', 'Delivery date', 'Created'],
+        d.requests.map(function (r) {
+          return [r.title, customerName(r.customer_id), r.service_type, r.status, r.budget, r.currency, r.delivery_date, r.created_at];
+        }));
+      return;
+    }
+    if (kind === 'customers') {
+      downloadCsv('mubarmeg-customers',
+        ['Name', 'Email', 'Phone', 'Company', 'Business type', 'Service', 'Status', 'First contact'],
+        d.customers.map(function (c) {
+          return [c.name, c.email, c.phone, c.company, c.business_type, c.service, c.status, c.contact_date];
+        }));
+      return;
+    }
+    downloadCsv('mubarmeg-projects',
+      ['Project', 'Customer', 'Service', 'Status', 'Budget', 'Currency', 'Start', 'Delivery'],
+      d.projects.map(function (p) {
+        return [p.name, customerName(p.customer_id), p.service_type, p.status, p.budget, p.currency, p.start_date, p.delivery_date];
+      }));
+  }
+
+  /* ---------- notifications ---------- */
+  function seenAt() {
+    var v = 0;
+    try { v = Number(localStorage.getItem('mubarmeg-seen') || 0); } catch (e) {}
+    return v || 0;
+  }
+
+  function notifItems() {
+    var since = seenAt();
+    var out = [];
+    state.rows.forEach(function (r) {
+      if (!r.is_read) out.push({ kind: 'message', id: r.id, title: r.name || '—', body: r.message || '', at: r.created_at, href: '#/inbox/' + r.id });
+    });
+    state.activity.forEach(function (ev) {
+      if (new Date(ev.created_at).getTime() <= since) return;
+      out.push({ kind: ev.entity_type, id: ev.entity_id, title: activityLine(ev), body: '', at: ev.created_at, href: activityHref(ev) });
+    });
+    out.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+    return out;
+  }
+
+  function notifCount() {
+    var n = unreadCount();
+    var since = seenAt();
+    var extra = state.activity.filter(function (ev) { return new Date(ev.created_at).getTime() > since; }).length;
+    return n + extra;
+  }
+
+  function renderNotif() {
+    if (!notifPanel) return;
+    if (!state.notifOpen) { notifPanel.hidden = true; notifPanel.innerHTML = ''; return; }
+    var items = notifItems().slice(0, 12);
+    notifPanel.innerHTML = '<div class="notif-head"><strong>' + esc(COPY.notifTitle) + '</strong>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-notif-clear>' + esc(COPY.notifAllRead) + '</button></div>' +
+      (items.length ? '<ul class="notif-list">' + items.map(function (n) {
+        return '<li><a href="' + n.href + '" data-notif-go><span class="notif-kind">' + esc(COPY['ent_' + n.kind] || n.kind) + '</span>' +
+          '<span class="notif-body">' + esc(n.title) + '</span><time>' + esc(ago(n.at)) + '</time></a></li>';
+      }).join('') + '</ul>' : '<p class="notif-empty">' + esc(COPY.notifNone) + '</p>');
+    notifPanel.hidden = false;
+  }
+
+  function closeNotif() { state.notifOpen = false; renderNotif(); }
+
+  function markAllRead() {
+    var ids = state.rows.filter(function (r) { return !r.is_read; }).map(function (r) { return r.id; });
+    try { localStorage.setItem('mubarmeg-seen', String(Date.now())); } catch (e) {}
+    if (!ids.length) { renderNotif(); paintBadges(); render(); return; }
+    sb.from('messages').update({ is_read: true }).in('id', ids).then(function (res) {
+      if (!res || res.error) { toast(COPY.markFail, false); return; }
+      ids.forEach(function (id) { var row = findRow(id); if (row) row.is_read = true; });
+      state.pendingLogIds = ids;
+      logEvent('read', null);
+      paintBadges(); renderNotif(); render();
+      toast(COPY.marked, true);
+    }, function () { toast(COPY.markFail, false); });
+  }
+
+  /* ---------- global search ---------- */
+  function runSearch(q) {
+    var s = String(q || '').trim().toLowerCase();
+    state.query = q;
+    if (s.length < 2) { state.results = null; renderSearch(); return; }
+    var hits = [];
+    state.rows.forEach(function (r) {
+      var hay = ((r.name || '') + ' ' + (r.email || '') + ' ' + (r.phone || '') + ' ' + (r.message || '') + ' ' + (r.service || '')).toLowerCase();
+      if (hay.indexOf(s) !== -1) hits.push({ kind: 'message', title: r.name || '—', body: r.message || '', href: '#/inbox/' + r.id });
+    });
+    state.customers.forEach(function (c) {
+      var hay = ((c.name || '') + ' ' + (c.email || '') + ' ' + (c.phone || '') + ' ' + (c.company || '')).toLowerCase();
+      if (hay.indexOf(s) !== -1) hits.push({ kind: 'customer', title: c.name || '—', body: c.company || c.email || c.phone || '', href: '#/customers/' + c.id });
+    });
+    state.requests.forEach(function (r) {
+      var hay = ((r.title || '') + ' ' + (r.details || '') + ' ' + customerName(r.customer_id)).toLowerCase();
+      if (hay.indexOf(s) !== -1) hits.push({ kind: 'request', title: r.title || '—', body: svcLabel(r.service_type), href: '#/requests/' + r.id });
+    });
+    state.projects.forEach(function (p) {
+      var hay = ((p.name || '') + ' ' + customerName(p.customer_id)).toLowerCase();
+      if (hay.indexOf(s) !== -1) hits.push({ kind: 'project', title: p.name || '—', body: svcLabel(p.service_type), href: '#/projects/' + p.id });
+    });
+    state.results = hits.slice(0, 20);
+    renderSearch();
+  }
+
+  function renderSearch() {
+    if (!searchOut) return;
+    if (!state.results) { searchOut.hidden = true; searchOut.innerHTML = ''; return; }
+    searchOut.innerHTML = state.results.length
+      ? '<ul class="search-list">' + state.results.map(function (r) {
+          return '<li><a href="' + r.href + '" data-search-go><span class="search-kind">' + esc(COPY['ent_' + r.kind]) + '</span>' +
+            '<span class="search-title">' + esc(r.title) + '</span><span class="search-body">' + esc(r.body).slice(0, 90) + '</span></a></li>';
+        }).join('') + '</ul>'
+      : '<p class="notif-empty">' + esc(COPY.searchNone) + '</p>';
+    searchOut.hidden = false;
   }
 
   /* ---------- inbox ---------- */
@@ -563,6 +1041,18 @@
   function statusPill(row) {
     var key = row.status || 'new';
     var meta = STATUS[key] || STATUS.new;
+    return '<span class="pill ' + meta.cls + '">' + esc(meta.label) + '</span>';
+  }
+
+  function rStatusPill(row) {
+    var key = row.status || 'new';
+    var meta = RSTATUS[key] || RSTATUS.new;
+    return '<span class="pill ' + meta.cls + '">' + esc(meta.label) + '</span>';
+  }
+
+  function cStatusPill(row) {
+    var key = row.status || 'lead';
+    var meta = CSTATUS[key] || CSTATUS.lead;
     return '<span class="pill ' + meta.cls + '">' + esc(meta.label) + '</span>';
   }
 
@@ -648,46 +1138,164 @@
   }
 
   /* ---------- customers ---------- */
-  function customers() {
-    var map = {};
-    state.rows.forEach(function (r) {
-      var key = (r.email || '').trim().toLowerCase() || (r.phone || '').trim() || ('name:' + (r.name || '').trim().toLowerCase());
-      if (!key) key = 'unknown';
-      if (!map[key]) map[key] = { key: key, name: r.name || '', email: r.email || '', phone: r.phone || '', count: 0, open: 0, last: r.created_at, statuses: {} };
-      var c = map[key];
-      c.count += 1;
-      if (r.status !== 'done' && r.status !== 'rejected') c.open += 1;
-      if (!c.name && r.name) c.name = r.name;
-      if (!c.phone && r.phone) c.phone = r.phone;
-      if (!c.email && r.email) c.email = r.email;
-      if (new Date(r.created_at) > new Date(c.last)) c.last = r.created_at;
-      var st = r.status || 'new';
-      c.statuses[st] = (c.statuses[st] || 0) + 1;
+  function requestsOf(customerId) {
+    return state.requests.filter(function (r) { return String(r.customer_id) === String(customerId); });
+  }
+  function projectsOf(customerId) {
+    return state.projects.filter(function (p) { return String(p.customer_id) === String(customerId); });
+  }
+
+  function filteredCustomers() {
+    var q = state.cSearch.trim().toLowerCase();
+    return state.customers.filter(function (c) {
+      if (state.cStatus !== 'all' && (c.status || 'lead') !== state.cStatus) return false;
+      if (!q) return true;
+      var hay = ((c.name || '') + ' ' + (c.email || '') + ' ' + (c.phone || '') + ' ' + (c.company || '')).toLowerCase();
+      return hay.indexOf(q) !== -1;
     });
-    return Object.keys(map).map(function (k) { return map[k]; })
-      .sort(function (a, b) { return new Date(b.last) - new Date(a.last); });
   }
 
   function customersHtml() {
-    var list = customers();
+    var list = filteredCustomers();
     var head = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.customers) + '</h3>' +
-      '<p>' + list.length + '</p></div>';
+      '<div class="status-row"><p>' + state.customers.length + '</p>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-new="customers">' + icon('plus') + esc(COPY.newCustomer) + '</button></div></div>' +
+      '<div class="toolbar"><label class="search">' + icon('search') +
+      '<input type="search" data-csearch value="' + esc(state.cSearch) + '" placeholder="' + esc(COPY.searchCustomers) + '" aria-label="' + esc(COPY.searchCustomers) + '"></label>' +
+      '<select class="select" data-cstatus aria-label="' + esc(COPY.fStatus) + '">' + option('all', COPY.allStatus, state.cStatus) +
+      CSTATUS_ORDER.map(function (k) { return option(k, CSTATUS[k].label, state.cStatus); }).join('') + '</select></div>';
     if (state.loading) return head + '<div class="skel"><span></span><span></span><span></span></div></section>';
-    if (!list.length) {
+    if (!state.customers.length) {
       return head + '<div class="state">' + icon('user') + '<strong>' + esc(COPY.custEmpty) + '</strong><p>' + esc(COPY.custEmptySub) + '</p></div></section>';
     }
+    if (!list.length) {
+      return head + '<div class="state">' + icon('search') + '<strong>' + esc(COPY.noMatch) + '</strong><p>' + esc(COPY.noMatchSub) + '</p></div></section>';
+    }
     return head + '<div class="table-wrap"><table class="mail cust-table"><thead><tr>' +
-      '<th>' + esc(COPY.custName) + '</th><th>' + esc(COPY.custEmail) + '</th><th>' + esc(COPY.custPhone) + '</th>' +
-      '<th>' + esc(COPY.custRequests) + '</th><th>' + esc(COPY.custOpen) + '</th><th>' + esc(COPY.custLast) + '</th></tr></thead><tbody>' +
+      '<th>' + esc(COPY.custName) + '</th><th>' + esc(COPY.fCompany) + '</th><th>' + esc(COPY.fBusinessType) + '</th>' +
+      '<th>' + esc(COPY.custEmail) + '</th><th>' + esc(COPY.custPhone) + '</th><th>' + esc(COPY.fStatus) + '</th>' +
+      '<th>' + esc(COPY.custRequests) + '</th><th>' + esc(COPY.fContactDate) + '</th></tr></thead><tbody>' +
       list.map(function (c) {
-        return '<tr data-cust="' + esc(c.email || c.phone || c.name) + '">' +
+        var reqs = requestsOf(c.id).length;
+        return '<tr data-rec="customers:' + esc(c.id) + '">' +
           '<td class="name-cell" data-label="' + esc(COPY.custName) + '">' + esc(c.name || '—') + '</td>' +
+          '<td data-label="' + esc(COPY.fCompany) + '">' + esc(c.company || '—') + '</td>' +
+          '<td data-label="' + esc(COPY.fBusinessType) + '">' + esc(bizLabel(c.business_type)) + '</td>' +
           '<td data-label="' + esc(COPY.custEmail) + '" dir="ltr">' + esc(c.email || '—') + '</td>' +
           '<td data-label="' + esc(COPY.custPhone) + '" dir="ltr">' + esc(c.phone || '—') + '</td>' +
-          '<td class="num" data-label="' + esc(COPY.custRequests) + '">' + c.count + '</td>' +
-          '<td class="num cust-open" data-label="' + esc(COPY.custOpen) + '">' + c.open + '</td>' +
-          '<td data-label="' + esc(COPY.custLast) + '">' + esc(when(c.last)) + '</td></tr>';
+          '<td data-label="' + esc(COPY.fStatus) + '">' + cStatusPill(c) + '</td>' +
+          '<td class="num cust-open" data-label="' + esc(COPY.custRequests) + '">' + reqs + '</td>' +
+          '<td data-label="' + esc(COPY.fContactDate) + '">' + esc(day(c.contact_date)) + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
+  }
+
+  /* ---------- service requests ---------- */
+  function filteredRequests() {
+    var q = state.rSearch.trim().toLowerCase();
+    return state.requests.filter(function (r) {
+      if (state.rStatus !== 'all' && (r.status || 'new') !== state.rStatus) return false;
+      if (state.rService !== 'all' && (r.service_type || 'other') !== state.rService) return false;
+      if (!q) return true;
+      var hay = ((r.title || '') + ' ' + (r.details || '') + ' ' + customerName(r.customer_id)).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function requestsHtml() {
+    var list = filteredRequests();
+    var head = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.titleRequests) + '</h3>' +
+      '<div class="status-row"><p>' + state.requests.length + '</p>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-new="requests">' + icon('plus') + esc(COPY.newRequest) + '</button></div></div>' +
+      '<div class="toolbar"><label class="search">' + icon('search') +
+      '<input type="search" data-rsearch value="' + esc(state.rSearch) + '" placeholder="' + esc(COPY.searchRequests) + '" aria-label="' + esc(COPY.searchRequests) + '"></label>' +
+      '<select class="select" data-rstatus aria-label="' + esc(COPY.fStatus) + '">' + option('all', COPY.allStatus, state.rStatus) +
+      RSTATUS_ORDER.map(function (k) { return option(k, RSTATUS[k].label, state.rStatus); }).join('') + '</select>' +
+      '<select class="select" data-rservice aria-label="' + esc(COPY.fServiceType) + '">' + option('all', COPY.fServiceType, state.rService) +
+      SERVICES.map(function (s) { return option(s, svcLabel(s), state.rService); }).join('') + '</select></div>';
+    if (state.loading) return head + '<div class="skel"><span></span><span></span><span></span></div></section>';
+    if (!state.requests.length) {
+      return head + '<div class="state">' + icon('file') + '<strong>' + esc(COPY.noRequestsYet) + '</strong><p>' + esc(COPY.noRequestsYetSub) + '</p></div></section>';
+    }
+    if (!list.length) {
+      return head + '<div class="state">' + icon('search') + '<strong>' + esc(COPY.noMatch) + '</strong><p>' + esc(COPY.noMatchSub) + '</p></div></section>';
+    }
+    return head + '<div class="table-wrap"><table class="mail"><thead><tr>' +
+      '<th>' + esc(COPY.fTitle) + '</th><th>' + esc(COPY.linkedCustomer) + '</th><th>' + esc(COPY.fServiceType) + '</th>' +
+      '<th>' + esc(COPY.fStatus) + '</th><th>' + esc(COPY.fBudget) + '</th><th>' + esc(COPY.fDeliveryDate) + '</th></tr></thead><tbody>' +
+      list.map(function (r) {
+        return '<tr data-rec="requests:' + esc(r.id) + '">' +
+          '<td class="name-cell" data-label="' + esc(COPY.fTitle) + '">' + esc(r.title || '—') + '</td>' +
+          '<td data-label="' + esc(COPY.linkedCustomer) + '">' + esc(customerName(r.customer_id)) + '</td>' +
+          '<td data-label="' + esc(COPY.fServiceType) + '">' + esc(svcLabel(r.service_type)) + '</td>' +
+          '<td data-label="' + esc(COPY.fStatus) + '">' + rStatusPill(r) + '</td>' +
+          '<td class="num" data-label="' + esc(COPY.fBudget) + '">' + esc(r.budget == null ? '—' : money(r.budget, r.currency)) + '</td>' +
+          '<td data-label="' + esc(COPY.fDeliveryDate) + '">' + esc(r.delivery_date ? day(r.delivery_date) : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+
+  /* ---------- projects ---------- */
+  function filteredProjects() {
+    var q = state.pSearch.trim().toLowerCase();
+    return state.projects.filter(function (p) {
+      if (state.pStatus !== 'all' && (p.status || 'new') !== state.pStatus) return false;
+      if (!q) return true;
+      var hay = ((p.name || '') + ' ' + customerName(p.customer_id)).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function projectsHtml() {
+    var list = filteredProjects();
+    var head = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.titleProjects) + '</h3>' +
+      '<div class="status-row"><p>' + state.projects.length + '</p>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-new="projects">' + icon('plus') + esc(COPY.newProject) + '</button></div></div>' +
+      '<div class="toolbar"><label class="search">' + icon('search') +
+      '<input type="search" data-psearch value="' + esc(state.pSearch) + '" placeholder="' + esc(COPY.searchProjects) + '" aria-label="' + esc(COPY.searchProjects) + '"></label>' +
+      '<select class="select" data-pstatus aria-label="' + esc(COPY.fStatus) + '">' + option('all', COPY.allStatus, state.pStatus) +
+      RSTATUS_ORDER.map(function (k) { return option(k, RSTATUS[k].label, state.pStatus); }).join('') + '</select></div>';
+    if (state.loading) return head + '<div class="skel"><span></span><span></span><span></span></div></section>';
+    if (!state.projects.length) {
+      return head + '<div class="state">' + icon('briefcase') + '<strong>' + esc(COPY.noProjectsYet) + '</strong><p>' + esc(COPY.noProjectsYetSub) + '</p></div></section>';
+    }
+    if (!list.length) {
+      return head + '<div class="state">' + icon('search') + '<strong>' + esc(COPY.noMatch) + '</strong><p>' + esc(COPY.noMatchSub) + '</p></div></section>';
+    }
+    return head + '<div class="table-wrap"><table class="mail"><thead><tr>' +
+      '<th>' + esc(COPY.fProjectName) + '</th><th>' + esc(COPY.linkedCustomer) + '</th><th>' + esc(COPY.fServiceType) + '</th>' +
+      '<th>' + esc(COPY.fStatus) + '</th><th>' + esc(COPY.fBudget) + '</th><th>' + esc(COPY.fStartDate) + '</th><th>' + esc(COPY.fDeliveryDate) + '</th></tr></thead><tbody>' +
+      list.map(function (p) {
+        return '<tr data-rec="projects:' + esc(p.id) + '">' +
+          '<td class="name-cell" data-label="' + esc(COPY.fProjectName) + '">' + esc(p.name || '—') + '</td>' +
+          '<td data-label="' + esc(COPY.linkedCustomer) + '">' + esc(customerName(p.customer_id)) + '</td>' +
+          '<td data-label="' + esc(COPY.fServiceType) + '">' + esc(svcLabel(p.service_type)) + '</td>' +
+          '<td data-label="' + esc(COPY.fStatus) + '">' + rStatusPill(p) + '</td>' +
+          '<td class="num" data-label="' + esc(COPY.fBudget) + '">' + esc(p.budget == null ? '—' : money(p.budget, p.currency)) + '</td>' +
+          '<td data-label="' + esc(COPY.fStartDate) + '">' + esc(p.start_date ? day(p.start_date) : '—') + '</td>' +
+          '<td data-label="' + esc(COPY.fDeliveryDate) + '">' + esc(p.delivery_date ? day(p.delivery_date) : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var route = currentRoute();
+    setActive(route);
+    if (!app || app.hidden) return;
+    if (route === 'inbox') view.innerHTML = inboxHtml();
+    else if (route === 'customers') view.innerHTML = customersHtml();
+    else if (route === 'requests') view.innerHTML = requestsHtml();
+    else if (route === 'projects') view.innerHTML = projectsHtml();
+    else if (route === 'reports') view.innerHTML = reportsHtml();
+    else if (route === 'settings') view.innerHTML = settingsHtml();
+    else view.innerHTML = dashboardHtml();
+    bindAvatarFallback();
+    if (route === 'inbox' && state.openId) loadDetail(state.openId);
+    else if (route === 'inbox') closeDrawer(true);
+    if (state.recordId && (route === 'customers' || route === 'requests' || route === 'projects')) {
+      if (!state.record || state.record.entity !== route || String(state.record.id) !== String(state.recordId)) openRecord(route, state.recordId);
+    } else if (state.record) {
+      closeDrawer(true);
+    }
+    paintBadges();
   }
 
   /* ---------- settings ---------- */
@@ -699,6 +1307,7 @@
     var notifyOn = false;
     try { notifyOn = localStorage.getItem('mubarmeg-notify') === 'on'; } catch (e) {}
     var otherLang = isAr ? '/mubarmeg/admin/' : '/mubarmeg/ar/admin/';
+    var theme = document.documentElement.getAttribute('data-theme');
     return '<div class="settings">' +
       '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.setProfile) + '</h3></div>' +
       '<fieldset class="fieldset"><legend>' + esc(COPY.displayName) + '</legend>' +
@@ -721,37 +1330,15 @@
       '</section>' +
       '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.appearance) + '</h3></div>' +
       '<fieldset class="fieldset"><legend>' + esc(COPY.themeLabel) + '</legend>' +
-      '<div class="status-row"><button class="btn btn-ghost btn-sm" type="button" data-set-theme="dark">' + esc(COPY.themeDark) + '</button>' +
-      '<button class="btn btn-ghost btn-sm" type="button" data-set-theme="light">' + esc(COPY.themeLight) + '</button></div></fieldset>' +
+      '<div class="status-row"><button class="btn ' + (theme === 'dark' ? 'btn-primary' : 'btn-ghost') + ' btn-sm" type="button" data-set-theme="dark">' + esc(COPY.themeDark) + '</button>' +
+      '<button class="btn ' + (theme === 'light' ? 'btn-primary' : 'btn-ghost') + ' btn-sm" type="button" data-set-theme="light">' + esc(COPY.themeLight) + '</button></div></fieldset>' +
       '<fieldset class="fieldset" style="margin-block-start:1.2rem"><legend>' + esc(COPY.languageLabel) + '</legend>' +
       '<p class="hint">' + esc(COPY.langHint) + '</p>' +
       '<a class="btn btn-ghost btn-sm" href="' + otherLang + '" hreflang="' + (isAr ? 'en' : 'ar') + '">' + (isAr ? 'English' : 'العربية') + '</a>' +
       '</fieldset></section></div>';
   }
 
-  /* ---------- render ---------- */
-  function render() {
-    var route = currentRoute();
-    setActive(route);
-    if (!app || app.hidden) return;
-    if (route === 'inbox') view.innerHTML = inboxHtml();
-    else if (route === 'customers') view.innerHTML = customersHtml();
-    else if (route === 'settings') view.innerHTML = settingsHtml();
-    else view.innerHTML = dashboardHtml();
-    bindAvatarFallback();
-    if (route === 'inbox' && state.openId) loadDetail(state.openId);
-    else if (route === 'inbox') closeDrawer(true);
-  }
-
-  function bindAvatarFallback() {
-    var img = view.querySelector('[data-avatar] img');
-    if (!img) return;
-    var drop = function () { img.style.display = 'none'; };
-    img.addEventListener('error', drop);
-    if (img.complete && img.naturalWidth === 0) drop();
-  }
-
-  /* ---------- drawer ---------- */
+  /* ---------- message drawer ---------- */
   function eventLine(ev) {
     var key = 'ev_' + ev.kind;
     var label = COPY[key] || ev.kind;
@@ -807,6 +1394,7 @@
       '<div><span class="section-label">' + esc(COPY.log) + '</span><ul class="timeline">' + log + '</ul></div>' +
       '</div>' +
       '<div class="drawer-foot">' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-make-request="' + esc(row.id) + '">' + icon('file') + esc(COPY.newRequest) + '</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-toggle-read="' + esc(row.id) + '">' + esc(row.is_read ? COPY.markUnread : COPY.markRead) + '</button>' +
       '<button class="btn btn-ghost btn-sm" type="button" data-archive="' + esc(row.id) + '">' + esc(row.is_archived ? COPY.unarchive : COPY.archive) + '</button>' +
       '<button class="btn btn-danger btn-sm" type="button" data-ask-delete="' + esc(row.id) + '">' + icon('trash') + esc(COPY.deleteBtn) + '</button>' +
@@ -820,9 +1408,266 @@
     drawer.hidden = true;
     drawer.innerHTML = '';
     state.detail = null;
+    state.record = null;
+    state.stages = null;
     state.openId = null;
+    state.recordId = null;
     if (scrim) scrim.classList.remove('is-on');
-    if (!silent && /^#\/inbox\/.+/.test(location.hash)) go('inbox');
+    if (!silent) {
+      if (/^#\/inbox\/.+/.test(location.hash)) go('inbox');
+      else if (/^#\/(customers|requests|projects)\/.+/.test(location.hash)) go(currentRouteName());
+    }
+  }
+
+  function currentRouteName() {
+    var hash = String(location.hash || '').replace(/^#\/?/, '');
+    return hash.split('/').filter(Boolean)[0] || 'dashboard';
+  }
+
+  /* ---------- record forms ---------- */
+  function customerOptions(current) {
+    var opts = '<option value="">' + esc(COPY.pickCustomer) + '</option>';
+    state.customers.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || '')); })
+      .forEach(function (c) {
+        opts += '<option value="' + esc(c.id) + '"' + (String(current) === String(c.id) ? ' selected' : '') + '>' + esc(c.name || c.email || c.phone || '—') + '</option>';
+      });
+    return opts;
+  }
+
+  var ENT = {
+    customers: {
+      table: 'customers',
+      name: function (r) { return r.name || COPY.newCustomer; },
+      required: 'name',
+      fields: [
+        { name: 'name', label: COPY.fName, type: 'text', required: true },
+        { name: 'company', label: COPY.fCompany, type: 'text' },
+        { name: 'email', label: COPY.fEmail, type: 'email', dir: 'ltr' },
+        { name: 'phone', label: COPY.fPhone, type: 'tel', dir: 'ltr' },
+        { name: 'business_type', label: COPY.fBusinessType, type: 'select', options: BIZTYPES, labeler: bizLabel, blank: true },
+        { name: 'service', label: COPY.fService, type: 'select', options: SERVICES, labeler: svcLabel, blank: true },
+        { name: 'contact_date', label: COPY.fContactDate, type: 'date' },
+        { name: 'status', label: COPY.fStatus, type: 'select', options: CSTATUS_ORDER, labeler: function (k) { return labelOf(CSTATUS, k); } },
+        { name: 'notes', label: COPY.fNotes, type: 'textarea', wide: true }
+      ]
+    },
+    requests: {
+      table: 'service_requests',
+      name: function (r) { return r.title || COPY.newRequest; },
+      required: 'title',
+      fields: [
+        { name: 'title', label: COPY.fTitle, type: 'text', required: true, wide: true },
+        { name: 'customer_id', label: COPY.fCustomer, type: 'customers' },
+        { name: 'service_type', label: COPY.fServiceType, type: 'select', options: SERVICES, labeler: svcLabel },
+        { name: 'budget', label: COPY.fBudget, type: 'number' },
+        { name: 'currency', label: COPY.fCurrency, type: 'select', options: CURRENCIES, labeler: function (c) { return COPY['cur_' + c] || c; } },
+        { name: 'delivery_date', label: COPY.fDeliveryDate, type: 'date' },
+        { name: 'status', label: COPY.fStatus, type: 'select', options: RSTATUS_ORDER, labeler: function (k) { return labelOf(RSTATUS, k); } },
+        { name: 'details', label: COPY.fDetails, type: 'textarea', wide: true },
+        { name: 'notes', label: COPY.fNotes, type: 'textarea', wide: true }
+      ]
+    },
+    projects: {
+      table: 'projects',
+      name: function (r) { return r.name || COPY.newProject; },
+      required: 'name',
+      fields: [
+        { name: 'name', label: COPY.fProjectName, type: 'text', required: true, wide: true },
+        { name: 'customer_id', label: COPY.fCustomer, type: 'customers' },
+        { name: 'service_type', label: COPY.fServiceType, type: 'select', options: SERVICES, labeler: svcLabel },
+        { name: 'budget', label: COPY.fBudget, type: 'number' },
+        { name: 'currency', label: COPY.fCurrency, type: 'select', options: CURRENCIES, labeler: function (c) { return COPY['cur_' + c] || c; } },
+        { name: 'start_date', label: COPY.fStartDate, type: 'date' },
+        { name: 'delivery_date', label: COPY.fDeliveryDate, type: 'date' },
+        { name: 'notes', label: COPY.fNotes, type: 'textarea', wide: true }
+      ]
+    }
+  };
+
+  function fieldHtml(f, rec) {
+    var value = rec && rec[f.name] != null ? rec[f.name] : '';
+    var id = 'f-' + f.name;
+    var cls = 'field' + (f.wide ? ' field-wide' : '');
+    var input;
+    if (f.type === 'select' || f.type === 'customers') {
+      var opts;
+      if (f.type === 'customers') opts = customerOptions(value);
+      else {
+        opts = f.blank ? '<option value="">—</option>' : '';
+        f.options.forEach(function (o) {
+          opts += '<option value="' + esc(o) + '"' + (String(value) === String(o) ? ' selected' : '') + '>' + esc(f.labeler ? f.labeler(o) : o) + '</option>';
+        });
+      }
+      input = '<select class="select" id="' + id + '" name="' + f.name + '">' + opts + '</select>';
+    } else if (f.type === 'textarea') {
+      input = '<textarea class="input" id="' + id + '" name="' + f.name + '" rows="3">' + esc(value) + '</textarea>';
+    } else {
+      var step = f.type === 'number' ? ' step="0.01" min="0"' : '';
+      input = '<input class="input" id="' + id + '" name="' + f.name + '" type="' + f.type + '" value="' + esc(value) + '"' +
+        (f.dir ? ' dir="' + f.dir + '"' : '') + (f.required ? ' required' : '') + step + '>';
+    }
+    return '<div class="' + cls + '"><label for="' + id + '">' + esc(f.label) + '</label>' + input + '</div>';
+  }
+
+  function recordForm(entity, rec, mode) {
+    var conf = ENT[entity];
+    return '<form class="rec-form" data-record-form data-entity="' + entity + '" data-id="' + esc(mode === 'new' ? '' : (rec && rec.id) || '') + '">' +
+      '<div class="field-grid">' + conf.fields.map(function (f) { return fieldHtml(f, rec); }).join('') + '</div>' +
+      '<div class="rec-actions"><button class="btn btn-primary btn-sm" type="submit">' +
+      esc(mode === 'new' ? COPY.create : COPY.saveChanges) + '</button></div></form>';
+  }
+
+  function linkedList(items, hrefFor, labelFor, emptyText) {
+    if (!items.length) return '<p class="card-note">' + esc(emptyText) + '</p>';
+    return '<ul class="link-list">' + items.map(function (it) {
+      return '<li><a href="' + hrefFor(it) + '">' + esc(labelFor(it)) + '</a></li>';
+    }).join('') + '</ul>';
+  }
+
+  function openRecord(entity, id) {
+    var conf = ENT[entity];
+    if (!conf) return;
+    var isNew = id === 'new';
+    var rec = isNew ? (state.prefill || {}) : (entity === 'customers' ? findCustomer(id) : entity === 'requests' ? findRequest(id) : findProject(id));
+    if (!isNew && !rec) { closeDrawer(true); return; }
+    state.record = { entity: entity, id: isNew ? 'new' : id, row: rec || {}, mode: isNew ? 'new' : 'edit' };
+    if (entity === 'projects' && !isNew) loadStages(id);
+    renderRecord();
+  }
+
+  function loadStages(projectId) {
+    state.stages = null;
+    sb.from('project_stages').select('id,created_at,status,note').eq('project_id', projectId).order('created_at', { ascending: true }).then(function (res) {
+      state.stages = pick(res);
+      if (state.record && state.record.entity === 'projects') renderRecord();
+    }, function () { state.stages = []; });
+  }
+
+  function renderRecord() {
+    if (!drawer || !state.record) return;
+    var r = state.record;
+    var rec = r.row || {};
+    var conf = ENT[r.entity];
+    var body = '';
+
+    if (r.entity === 'customers' && r.mode === 'edit') {
+      var reqs = requestsOf(rec.id);
+      var projs = projectsOf(rec.id);
+      var msgs = state.rows.filter(function (m) {
+        return (rec.email && m.email && m.email.toLowerCase() === String(rec.email).toLowerCase()) ||
+          (rec.phone && m.phone && String(m.phone).replace(/\D/g, '') === String(rec.phone).replace(/\D/g, ''));
+      });
+      body += '<div class="rec-stats">' +
+        '<span><strong>' + reqs.length + '</strong>' + esc(COPY.openRequests) + '</span>' +
+        '<span><strong>' + projs.length + '</strong>' + esc(COPY.openProjects) + '</span>' +
+        '<span><strong>' + msgs.length + '</strong>' + esc(COPY.openMessages) + '</span></div>';
+      body += '<div><span class="section-label">' + esc(COPY.openRequests) + '</span>' +
+        linkedList(reqs, function (x) { return '#/requests/' + x.id; }, function (x) { return x.title || '—'; }, COPY.reqEmptySub) + '</div>';
+      body += '<div><span class="section-label">' + esc(COPY.openProjects) + '</span>' +
+        linkedList(projs, function (x) { return '#/projects/' + x.id; }, function (x) { return x.name || '—'; }, COPY.projEmptySub) + '</div>';
+      if (msgs.length) {
+        body += '<div><span class="section-label">' + esc(COPY.openMessages) + '</span>' +
+          linkedList(msgs, function (x) { return '#/inbox/' + x.id; }, function (x) { return when(x.created_at) + ' — ' + String(x.message || '').slice(0, 60); }, '') + '</div>';
+      }
+    }
+
+    if (r.entity === 'requests' && r.mode === 'edit') {
+      body += '<div class="rec-stats">' +
+        '<span><strong>' + esc(svcLabel(rec.service_type)) + '</strong>' + esc(COPY.fServiceType) + '</span>' +
+        '<span><strong>' + esc(rec.budget == null ? '—' : money(rec.budget, rec.currency)) + '</strong>' + esc(COPY.fBudget) + '</span>' +
+        '<span><strong>' + esc(rec.delivery_date ? day(rec.delivery_date) : '—') + '</strong>' + esc(COPY.fDeliveryDate) + '</span></div>';
+      if (rec.customer_id) {
+        body += '<div><span class="section-label">' + esc(COPY.linkedCustomer) + '</span><p><a class="link" href="#/customers/' + esc(rec.customer_id) + '">' + esc(customerName(rec.customer_id)) + '</a></p></div>';
+      }
+      if (rec.message_id) {
+        body += '<div><span class="section-label">' + esc(COPY.fromMessage) + '</span><p><a class="link" href="#/inbox/' + esc(rec.message_id) + '">' + esc(COPY.openIt) + '</a></p></div>';
+      }
+      body += '<div><button class="btn btn-ghost btn-sm" type="button" data-make-project="' + esc(rec.id) + '">' + icon('briefcase') + esc(COPY.makeProject) + '</button></div>';
+    }
+
+    if (r.entity === 'projects' && r.mode === 'edit') {
+      var stages = state.stages;
+      var stageHtml = stages === null ? '<div class="skel"><span style="height:44px"></span></div>'
+        : stages.length ? '<ul class="timeline">' + stages.map(function (s) {
+            return '<li><span class="dot"></span><span>' + esc(labelOf(RSTATUS, s.status)) + (s.note ? ' · ' + esc(s.note) : '') + '<time>' + esc(when(s.created_at)) + '</time></span></li>';
+          }).join('') + '</ul>' : '<p class="card-note">' + esc(COPY.noStages) + '</p>';
+      body += '<div class="rec-stats">' +
+        '<span><strong>' + esc(svcLabel(rec.service_type)) + '</strong>' + esc(COPY.fServiceType) + '</span>' +
+        '<span><strong>' + esc(rec.budget == null ? '—' : money(rec.budget, rec.currency)) + '</strong>' + esc(COPY.fBudget) + '</span>' +
+        '<span><strong>' + esc(rec.delivery_date ? day(rec.delivery_date) : '—') + '</strong>' + esc(COPY.fDeliveryDate) + '</span></div>';
+      if (rec.customer_id) {
+        body += '<div><span class="section-label">' + esc(COPY.linkedCustomer) + '</span><p><a class="link" href="#/customers/' + esc(rec.customer_id) + '">' + esc(customerName(rec.customer_id)) + '</a></p></div>';
+      }
+      if (rec.request_id) {
+        body += '<div><span class="section-label">' + esc(COPY.projectFrom) + '</span><p><a class="link" href="#/requests/' + esc(rec.request_id) + '">' + esc(COPY.openIt) + '</a></p></div>';
+      }
+      body += '<div><span class="section-label">' + esc(COPY.stages) + '</span>' + stageHtml +
+        '<form class="stage-form" data-stage-form>' +
+        '<select class="select" name="status">' + RSTATUS_ORDER.map(function (k) {
+          return '<option value="' + k + '"' + ((rec.status || 'new') === k ? ' selected' : '') + '>' + esc(RSTATUS[k].label) + '</option>';
+        }).join('') + '</select>' +
+        '<input class="input" type="text" name="note" placeholder="' + esc(COPY.stageNote) + '">' +
+        '<button class="btn btn-ghost btn-sm" type="submit">' + esc(COPY.addStage) + '</button></form></div>';
+    }
+
+    drawer.innerHTML =
+      '<div class="drawer-head"><div><h3>' + esc(conf.name(rec)) + '</h3>' +
+      '<div class="status-row" style="margin-block-start:.4rem">' +
+      (r.entity === 'customers' ? cStatusPill(rec) : r.mode === 'edit' ? rStatusPill(rec) : '') + '</div></div>' +
+      '<button class="btn btn-icon drawer-close" type="button" data-close aria-label="' + esc(COPY.close) + '">' + icon('close') + '</button></div>' +
+      '<div class="drawer-body">' + body + recordForm(r.entity, rec, r.mode) + '</div>';
+    drawer.hidden = false;
+    if (scrim) scrim.classList.add('is-on');
+  }
+
+  function saveRecord(form) {
+    var entity = form.getAttribute('data-entity');
+    var id = form.getAttribute('data-id');
+    var conf = ENT[entity];
+    var data = {};
+    conf.fields.forEach(function (f) {
+      var el = form.querySelector('[name="' + f.name + '"]');
+      if (!el) return;
+      var v = el.value;
+      if (v === '') v = null;
+      if (f.type === 'number' && v !== null) v = Number(v);
+      data[f.name] = v;
+    });
+    if (conf.required && !data[conf.required]) { toast(COPY.required, false); return; }
+    if (entity === 'projects' && !id && state.pendingRequestId) data.request_id = state.pendingRequestId;
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) { btn.disabled = true; }
+    var q;
+    if (id) q = sb.from(conf.table).update(data).eq('id', id).select();
+    else q = sb.from(conf.table).insert([data]).select();
+    q.then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res || res.error) { toast(COPY.saveFail, false); return; }
+      var row = res.data && res.data[0];
+      toast(id ? COPY.updated : COPY.created, true);
+      state.record = null;
+      state.prefill = null;
+      load().then(function () {
+        if (row) go(entity + '/' + row.id);
+        else if (!id) go(entity);
+      });
+    }, function () { if (btn) btn.disabled = false; toast(COPY.saveFail, false); });
+  }
+
+  function saveStage(form) {
+    var rec = state.record && state.record.row;
+    if (!rec || !rec.id) return;
+    var status = form.querySelector('[name="status"]').value;
+    var note = form.querySelector('[name="note"]').value.trim();
+    sb.from('project_stages').insert([{ project_id: rec.id, status: status, note: note || null }]).then(function (res) {
+      if (!res || res.error) { toast(COPY.saveFail, false); return; }
+      sb.from('projects').update({ status: status }).eq('id', rec.id).then(function (r2) {
+        if (!r2 || r2.error) { toast(COPY.saveFail, false); return; }
+        toast(COPY.stageSaved, true);
+        state.record = null;
+        load().then(function () { go('projects/' + rec.id); });
+      }, function () { toast(COPY.saveFail, false); });
+    }, function () { toast(COPY.saveFail, false); });
   }
 
   /* ---------- confirm modal ---------- */
@@ -865,6 +1710,37 @@
       if (t.closest('[data-reload]')) { load(); return; }
       var tab = t.closest('[data-tab]');
       if (tab) { state.tab = tab.getAttribute('data-tab'); render(); return; }
+      var preset = t.closest('[data-preset]');
+      if (preset) {
+        state.range.preset = preset.getAttribute('data-preset');
+        state.range.from = '';
+        state.range.to = '';
+        render();
+        return;
+      }
+      if (t.closest('[data-apply-range]')) {
+        var f = view.querySelector('[data-range-from]');
+        var to = view.querySelector('[data-range-to]');
+        state.range.from = f ? f.value : '';
+        state.range.to = to ? to.value : '';
+        state.range.preset = 'custom';
+        render();
+        return;
+      }
+      var csv = t.closest('[data-csv]');
+      if (csv) { exportCsv(csv.getAttribute('data-csv')); return; }
+      var newBtn = t.closest('[data-new]');
+      if (newBtn) {
+        state.prefill = null;
+        go(newBtn.getAttribute('data-new') + '/new');
+        return;
+      }
+      var rec = t.closest('[data-rec]');
+      if (rec) {
+        var bits = rec.getAttribute('data-rec').split(':');
+        go(bits[0] + '/' + bits[1]);
+        return;
+      }
       var star = t.closest('[data-star]');
       if (star) {
         event.stopPropagation();
@@ -889,10 +1765,8 @@
       }
       var bulk = t.closest('[data-bulk]');
       if (bulk) { runBulk(bulk.getAttribute('data-bulk')); return; }
-      var cust = t.closest('[data-cust]');
-      if (cust) { state.search = cust.getAttribute('data-cust'); state.tab = 'all'; go('inbox'); return; }
       var theme = t.closest('[data-set-theme]');
-      if (theme) { applyTheme(theme.getAttribute('data-set-theme')); return; }
+      if (theme) { applyTheme(theme.getAttribute('data-set-theme')); render(); return; }
       if (t.closest('[data-save-name]')) { saveName(); return; }
       if (t.closest('[data-save-email]')) { saveEmail(); return; }
       if (t.closest('[data-save-pass]')) { savePassword(); return; }
@@ -901,18 +1775,27 @@
     });
 
     view.addEventListener('input', function (event) {
-      if (!event.target.matches('[data-search]')) return;
-      state.search = event.target.value;
-      var pos = event.target.selectionStart;
-      render();
-      var again = view.querySelector('[data-search]');
-      if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+      var t = event.target;
+      var map = { '[data-search]': 'search', '[data-csearch]': 'cSearch', '[data-rsearch]': 'rSearch', '[data-psearch]': 'pSearch' };
+      for (var sel in map) {
+        if (!t.matches(sel)) continue;
+        state[map[sel]] = t.value;
+        var pos = t.selectionStart;
+        render();
+        var again = view.querySelector(sel);
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+        return;
+      }
     });
 
     view.addEventListener('change', function (event) {
       var t = event.target;
       if (t.matches('[data-date]')) { state.date = t.value; render(); return; }
       if (t.matches('[data-status-filter]')) { state.status = t.value; render(); return; }
+      if (t.matches('[data-cstatus]')) { state.cStatus = t.value; render(); return; }
+      if (t.matches('[data-rstatus]')) { state.rStatus = t.value; render(); return; }
+      if (t.matches('[data-rservice]')) { state.rService = t.value; render(); return; }
+      if (t.matches('[data-pstatus]')) { state.pStatus = t.value; render(); return; }
       if (t.matches('[data-bulk-status]')) {
         var val = t.value;
         if (!val) return;
@@ -976,7 +1859,45 @@
         return;
       }
       var del = t.closest('[data-ask-delete]');
-      if (del) askDelete([del.getAttribute('data-ask-delete')], 'one');
+      if (del) { askDelete([del.getAttribute('data-ask-delete')], 'one'); return; }
+      var mk = t.closest('[data-make-request]');
+      if (mk) {
+        var m = findRow(mk.getAttribute('data-make-request'));
+        if (m) {
+          var match = state.customers.filter(function (c) {
+            return (m.email && c.email && String(c.email).toLowerCase() === String(m.email).toLowerCase()) ||
+              (m.phone && c.phone && String(c.phone).replace(/\D/g, '') === String(m.phone).replace(/\D/g, ''));
+          })[0];
+          state.prefill = {
+            title: (m.service ? m.service + ' — ' : '') + (m.name || ''),
+            customer_id: match ? match.id : null,
+            details: m.message || '',
+            service_type: 'other',
+            status: 'new',
+            currency: 'EGP'
+          };
+          go('requests/new');
+        }
+        return;
+      }
+      var mp = t.closest('[data-make-project]');
+      if (mp) {
+        var req = findRequest(mp.getAttribute('data-make-project'));
+        if (req) {
+          state.prefill = {
+            name: req.title || '',
+            customer_id: req.customer_id,
+            service_type: req.service_type,
+            budget: req.budget,
+            currency: req.currency,
+            delivery_date: req.delivery_date,
+            notes: req.details || ''
+          };
+          state.pendingRequestId = req.id;
+          go('projects/new');
+        }
+        return;
+      }
     });
 
     drawer.addEventListener('change', function (event) {
@@ -991,10 +1912,22 @@
     });
 
     drawer.addEventListener('submit', function (event) {
-      if (!event.target.matches('[data-note-form]')) return;
-      event.preventDefault();
-      var bodyEl = event.target.querySelector('[data-note-body]');
-      addNote(state.detail.row.id, bodyEl ? bodyEl.value : '');
+      var form = event.target;
+      if (form.matches('[data-note-form]')) {
+        event.preventDefault();
+        var bodyEl = form.querySelector('[data-note-body]');
+        addNote(state.detail.row.id, bodyEl ? bodyEl.value : '');
+        return;
+      }
+      if (form.matches('[data-record-form]')) {
+        event.preventDefault();
+        saveRecord(form);
+        return;
+      }
+      if (form.matches('[data-stage-form]')) {
+        event.preventDefault();
+        saveStage(form);
+      }
     });
   }
 
@@ -1008,7 +1941,53 @@
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
     if (modal && !modal.hidden) { closeModal(); return; }
+    if (state.notifOpen) { closeNotif(); return; }
     if (drawer && !drawer.hidden) closeDrawer();
+  });
+
+  /* ---------- notifications + search wiring ---------- */
+  var bellBtn = document.querySelector('[data-bell]');
+  if (bellBtn) {
+    bellBtn.addEventListener('click', function (event) {
+      event.preventDefault();
+      state.notifOpen = !state.notifOpen;
+      renderNotif();
+    });
+  }
+  if (notifPanel) {
+    notifPanel.addEventListener('click', function (event) {
+      if (event.target.closest('[data-notif-clear]')) { markAllRead(); return; }
+      if (event.target.closest('[data-notif-go]')) { closeNotif(); }
+    });
+  }
+  document.addEventListener('click', function (event) {
+    if (!state.notifOpen) return;
+    if (notifPanel && notifPanel.contains(event.target)) return;
+    if (bellBtn && bellBtn.contains(event.target)) return;
+    closeNotif();
+  });
+  if (searchBox) {
+    searchBox.addEventListener('input', function () { runSearch(searchBox.value); });
+    searchBox.addEventListener('focus', function () { if (state.results) renderSearch(); });
+    searchBox.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { searchBox.value = ''; state.results = null; renderSearch(); searchBox.blur(); }
+      if (event.key === 'Enter' && state.results && state.results.length) { location.hash = state.results[0].href; searchBox.value = ''; state.results = null; renderSearch(); }
+    });
+  }
+  if (searchOut) {
+    searchOut.addEventListener('click', function (event) {
+      if (event.target.closest('[data-search-go]')) {
+        if (searchBox) searchBox.value = '';
+        state.results = null;
+        renderSearch();
+      }
+    });
+  }
+  document.addEventListener('click', function (event) {
+    if (!searchOut || searchOut.hidden) return;
+    if (searchOut.contains(event.target)) return;
+    if (searchBox && searchBox.contains(event.target)) return;
+    searchOut.hidden = true;
   });
 
   /* ---------- settings actions ---------- */
