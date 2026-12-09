@@ -23,7 +23,7 @@
       deleted: 'Message deleted.', deleteFail: 'That did not delete. Try again.',
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
       titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleReports: 'Reports', titleSettings: 'Settings',
-      reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.',
+      reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.', crmCustomerIntro: 'Manage your customer contacts and their details.', crmRequestIntro: 'Track incoming work requests and update their progress.', crmProjectIntro: 'Keep project budgets, delivery dates and progress in one place.',
       crmSetup: 'Run gen/migrations/2026-12-09_crm.sql in the Supabase SQL Editor to enable CRM records.', crmLoadFail: 'CRM data could not be loaded. Check that the CRM migration has been applied.',
       addCustomer: 'Add customer', addRequest: 'New request', addProject: 'New project', addRecord: 'Save record', crmName: 'Name', crmCompany: 'Company', crmEmail: 'Email', crmPhone: 'Phone', crmService: 'Service', crmStatus: 'Status', crmNotes: 'Notes', crmCustomer: 'Customer', crmTitle: 'Title', crmBudget: 'Budget', crmCurrency: 'Currency', crmDelivery: 'Delivery date', crmStart: 'Start date', crmType: 'Service type', crmEmpty: 'No records yet.', crmNew: 'New', crmReview: 'Under review', crmProgress: 'In progress', crmCompleted: 'Completed', crmCancelled: 'Cancelled', crmLead: 'Lead', crmActive: 'Active', crmPast: 'Past', crmActivity: 'Recent activity', crmNoActivity: 'No activity yet.', crmRequests: 'Requests', crmProjects: 'Projects', crmTimeline: 'Activity log', crmRequestTitle: 'Service requests', crmProjectTitle: 'Projects', crmCustomerTitle: 'Customer management', crmSaveFail: 'Could not save. Check the fields and try again.', crmSaved: 'Saved successfully.', crmOther: 'Other', crmWebsite: 'Websites', crmSystems: 'Systems', crmAutomation: 'Automation', crmSupport: 'Support', crmClinic: 'Clinic', crmRestaurant: 'Restaurant', crmShop: 'Shop', crmOffice: 'Office', crmEducation: 'Education', crmNoCustomer: 'No customer selected',
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
@@ -84,7 +84,7 @@
       deleted: 'الرسالة اتمسحت.', deleteFail: 'مش اتمسحت. جرب تاني.',
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
       titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleReports: 'التقارير', titleSettings: 'الإعدادات',
-      reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.',
+      reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.', crmCustomerIntro: 'نظّم بيانات العملاء ووسائل التواصل معاهم.', crmRequestIntro: 'تابع طلبات الشغل وحدّث حالتها أول بأول.', crmProjectIntro: 'تابع ميزانيات المشاريع ومواعيد التسليم والتقدم.',
       crmSetup: 'شغّل ملف gen/migrations/2026-12-09_crm.sql من SQL Editor في Supabase لتفعيل إدارة العملاء والمشاريع.', crmLoadFail: 'مش قادرين نحمّل بيانات إدارة العملاء. اتأكد إنك شغّلت ملف إعداد قاعدة البيانات.',
       addCustomer: 'إضافة عميل', addRequest: 'طلب جديد', addProject: 'مشروع جديد', addRecord: 'حفظ البيانات', crmName: 'الاسم', crmCompany: 'الشركة', crmEmail: 'الإيميل', crmPhone: 'الموبايل', crmService: 'الخدمة', crmStatus: 'الحالة', crmNotes: 'ملاحظات', crmCustomer: 'العميل', crmTitle: 'العنوان', crmBudget: 'الميزانية', crmCurrency: 'العملة', crmDelivery: 'موعد التسليم', crmStart: 'تاريخ البداية', crmType: 'نوع الخدمة', crmEmpty: 'مفيش سجلات لسه.', crmNew: 'جديد', crmReview: 'قيد المراجعة', crmProgress: 'قيد التنفيذ', crmCompleted: 'مكتمل', crmCancelled: 'ملغي', crmLead: 'عميل محتمل', crmActive: 'نشط', crmPast: 'سابق', crmActivity: 'آخر النشاطات', crmNoActivity: 'مفيش نشاطات لسه.', crmRequests: 'الطلبات', crmProjects: 'المشاريع', crmTimeline: 'سجل النشاط', crmRequestTitle: 'طلبات الخدمات', crmProjectTitle: 'المشاريع', crmCustomerTitle: 'إدارة العملاء', crmSaveFail: 'محصلش حفظ. راجع البيانات وجرب تاني.', crmSaved: 'اتحفظت بنجاح.', crmOther: 'أخرى', crmWebsite: 'مواقع إلكترونية', crmSystems: 'أنظمة', crmAutomation: 'أتمتة', crmSupport: 'دعم فني', crmClinic: 'عيادة', crmRestaurant: 'مطعم', crmShop: 'متجر', crmOffice: 'مكتب', crmEducation: 'تعليم', crmNoCustomer: 'من غير عميل محدد',
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
@@ -546,7 +546,7 @@
     var unread = unreadCount();
     var handled = state.rows.filter(function (r) { return r.status === 'done' || r.status === 'rejected'; }).length;
     var requests = state.rows.filter(function (r) { return r.service && String(r.service).trim(); }).length;
-    var customerCount = customers().length;
+    var customerCount = state.crmReady ? state.crmCustomers.length : customers().length;
     var inProgress = state.rows.filter(function (r) { return r.status === 'progress' || r.status === 'review'; }).length;
     var cards = [
       { label: COPY.total, value: total, note: COPY.totalNote, ic: 'inbox' },
@@ -796,7 +796,7 @@
   function crmGate() {
     if (state.crmLoading) return '<section class="panel"><div class="skel"><span></span><span></span><span></span></div></section>';
     if (state.crmError || !state.crmReady) return '<section class="panel"><div class="state">' + icon('alert') +
-      '<strong>' + esc(COPY.crmLoadFail) + '</strong><p>' + esc(COPY.crmSetup) + '</p></div></section>';
+      '<strong>' + esc(COPY.crmLoadFail) + '</strong><p>' + esc(COPY.crmSetup) + '</p><a class="btn btn-ghost btn-sm" href="https://github.com/ahmedadlyabodhb/mubarmeg/blob/main/gen/migrations/2026-12-09_crm.sql" target="_blank" rel="noopener">Open CRM SQL migration</a></div></section>';
     return '';
   }
   function crmStatusOptions(current, kind) {
@@ -842,7 +842,7 @@
       '</td><td dir="ltr">' + esc(c.email || '—') + '</td><td dir="ltr">' + esc(c.phone || '—') + '</td><td><select class="select" data-crm-status="customer" data-id="' +
       esc(c.id) + '">' + crmStatusOptions(c.status,'customer') + '</select></td><td>' + esc(c.service || '—') + '</td></tr>';}).join('') +
       '</tbody></table></div>' : '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
-    return crmSetupPage(COPY.crmCustomerTitle, COPY.crmSetup, form, rows);
+    return crmSetupPage(COPY.crmCustomerTitle, COPY.crmCustomerIntro, form, rows);
   }
   function requestsHtml() {
     var form = '<form class="crm-form" data-crm-form="request"><div class="crm-form-grid">' +
@@ -863,7 +863,7 @@
       '</td><td><select class="select" data-crm-status="request" data-id="' + esc(r.id) + '">' + crmStatusOptions(r.status,'request') +
       '</select></td><td>' + esc(r.delivery_date || '—') + '</td></tr>';}).join('') + '</tbody></table></div>' :
       '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
-    return crmSetupPage(COPY.crmRequestTitle, COPY.crmSetup, form, rows);
+    return crmSetupPage(COPY.crmRequestTitle, COPY.crmRequestIntro, form, rows);
   }
   function projectsHtml() {
     var form = '<form class="crm-form" data-crm-form="project"><div class="crm-form-grid">' +
@@ -884,7 +884,7 @@
       '</td><td><select class="select" data-crm-status="project" data-id="' + esc(p.id) + '">' + crmStatusOptions(p.status,'project') +
       '</select></td><td>' + esc(p.delivery_date || '—') + '</td></tr>';}).join('') + '</tbody></table></div>' :
       '<div class="state"><p>' + esc(COPY.crmEmpty) + '</p></div>';
-    return crmSetupPage(COPY.crmProjectTitle, COPY.crmSetup, form, rows);
+    return crmSetupPage(COPY.crmProjectTitle, COPY.crmProjectIntro, form, rows);
   }
   function activityHtml() {
     var gate = crmGate(); if (gate) return gate;
@@ -899,7 +899,6 @@
     var data = {};
     new FormData(form).forEach(function(value,key){ if (String(value).trim() !== '') data[key] = String(value).trim(); });
     if (kind === 'customer') {
-      if (!data.email && !data.phone) { toast(COPY.crmSaveFail, false); return; }
       sb.from('customers').insert([data]).then(function(res){ if(res.error){toast(COPY.crmSaveFail,false);return;} toast(COPY.crmSaved,true); form.reset(); loadCrm(); },function(){toast(COPY.crmSaveFail,false);});
     } else if (kind === 'request' || kind === 'project') {
       if (data.budget) data.budget = Number(data.budget);
