@@ -953,7 +953,7 @@
     });
     state.activity.forEach(function (ev) {
       if (new Date(ev.created_at).getTime() <= since) return;
-      out.push({ kind: ev.entity_type, id: ev.entity_id, title: activityLine(ev), body: '', at: ev.created_at, href: activityHref(ev) });
+      out.push({ kind: ev.entity_type, id: ev.entity_id, title: activityLine(ev), html: true, body: '', at: ev.created_at, href: activityHref(ev) });
     });
     out.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
     return out;
@@ -974,7 +974,7 @@
       '<button class="btn btn-ghost btn-sm" type="button" data-notif-clear>' + esc(COPY.notifAllRead) + '</button></div>' +
       (items.length ? '<ul class="notif-list">' + items.map(function (n) {
         return '<li><a href="' + n.href + '" data-notif-go><span class="notif-kind">' + esc(COPY['ent_' + n.kind] || n.kind) + '</span>' +
-          '<span class="notif-body">' + esc(n.title) + '</span><time>' + esc(ago(n.at)) + '</time></a></li>';
+          '<span class="notif-body">' + (n.html ? n.title : esc(n.title)) + '</span><time>' + esc(ago(n.at)) + '</time></a></li>';
       }).join('') + '</ul>' : '<p class="notif-empty">' + esc(COPY.notifNone) + '</p>');
     notifPanel.hidden = false;
   }
