@@ -112,7 +112,7 @@
       searchAll: 'Search messages, customers, requests, projects', searchNone: 'Nothing matches', searchHint: 'Type at least two letters',
       ent_message: 'Message', ent_customer: 'Customer', ent_request: 'Request', ent_project: 'Project',
       act_created: 'created', act_updated: 'updated', act_status: 'status', act_deleted: 'deleted',
-      openIt: 'Open', yesterday: 'Yesterday'
+      openIt: 'Open', yesterday: 'Yesterday', allServices: 'Any service'
     },
     ar: {
       off: 'الصفحة دي لسه مش متظبطة. ضيف رابط Supabase والمفتاح العام في assets/supabase-config.js.',
@@ -214,7 +214,7 @@
       searchAll: 'دوّر في الرسايل والعملاء والطلبات والمشاريع', searchNone: 'مفيش نتايج', searchHint: 'اكتب حرفين على الأقل',
       ent_message: 'رسالة', ent_customer: 'عميل', ent_request: 'طلب', ent_project: 'مشروع',
       act_created: 'اتضاف', act_updated: 'اتعدّل', act_status: 'الحالة', act_deleted: 'اتمسح',
-      openIt: 'افتح', yesterday: 'امبارح'
+      openIt: 'افتح', yesterday: 'امبارح', allServices: 'أي خدمة'
     }
   }[isAr ? 'ar' : 'en'];
 
@@ -869,7 +869,7 @@
       { label: COPY.sumConversion, value: pct + '%' }
     ];
     return '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.range) + '</h3>' +
-      '<p>' + (d.b.from ? day(d.b.from.toISOString()) : '—') + ' — ' + (d.b.to ? day(d.b.to.toISOString()) : day(new Date().toISOString())) + '</p></div>' +
+      '<p>' + (d.b.from ? day(d.b.from.toISOString()) : esc(COPY.presetAll)) + ' — ' + (d.b.to ? day(d.b.to.toISOString()) : day(new Date().toISOString())) + '</p></div>' +
       '<div class="toolbar"><div class="seg">' + presets.map(function (p) {
         return '<button class="tab' + (state.range.preset === p.k ? ' is-active' : '') + '" type="button" data-preset="' + p.k + '">' + esc(p.label) + '</button>';
       }).join('') + '</div>' +
@@ -1210,7 +1210,7 @@
       '<input type="search" data-rsearch value="' + esc(state.rSearch) + '" placeholder="' + esc(COPY.searchRequests) + '" aria-label="' + esc(COPY.searchRequests) + '"></label>' +
       '<select class="select" data-rstatus aria-label="' + esc(COPY.fStatus) + '">' + option('all', COPY.allStatus, state.rStatus) +
       RSTATUS_ORDER.map(function (k) { return option(k, RSTATUS[k].label, state.rStatus); }).join('') + '</select>' +
-      '<select class="select" data-rservice aria-label="' + esc(COPY.fServiceType) + '">' + option('all', COPY.fServiceType, state.rService) +
+      '<select class="select" data-rservice aria-label="' + esc(COPY.fServiceType) + '">' + option('all', COPY.allServices, state.rService) +
       SERVICES.map(function (s) { return option(s, svcLabel(s), state.rService); }).join('') + '</select></div>';
     if (state.loading) return head + '<div class="skel"><span></span><span></span><span></span></div></section>';
     if (!state.requests.length) {
@@ -1298,9 +1298,9 @@
     bindAvatarFallback();
     if (route === 'inbox' && state.openId) loadDetail(state.openId);
     else if (route === 'inbox') closeDrawer(true);
-    if (state.recordId && (route === 'customers' || route === 'requests' || route === 'projects')) {
+    if (state.recordId && !state.loading && (route === 'customers' || route === 'requests' || route === 'projects')) {
       if (!state.record || state.record.entity !== route || String(state.record.id) !== String(state.recordId)) openRecord(route, state.recordId);
-    } else if (state.record) {
+    } else if (state.record && !state.loading) {
       closeDrawer(true);
     }
     paintBadges();
@@ -1570,9 +1570,9 @@
         '<span><strong>' + projs.length + '</strong>' + esc(COPY.openProjects) + '</span>' +
         '<span><strong>' + msgs.length + '</strong>' + esc(COPY.openMessages) + '</span></div>';
       body += '<div><span class="section-label">' + esc(COPY.openRequests) + '</span>' +
-        linkedList(reqs, function (x) { return '#/requests/' + x.id; }, function (x) { return x.title || '—'; }, COPY.reqEmptySub) + '</div>';
+        linkedList(reqs, function (x) { return '#/requests/' + x.id; }, function (x) { return x.title || '—'; }, COPY.noRequestsYet) + '</div>';
       body += '<div><span class="section-label">' + esc(COPY.openProjects) + '</span>' +
-        linkedList(projs, function (x) { return '#/projects/' + x.id; }, function (x) { return x.name || '—'; }, COPY.projEmptySub) + '</div>';
+        linkedList(projs, function (x) { return '#/projects/' + x.id; }, function (x) { return x.name || '—'; }, COPY.noProjectsYet) + '</div>';
       if (msgs.length) {
         body += '<div><span class="section-label">' + esc(COPY.openMessages) + '</span>' +
           linkedList(msgs, function (x) { return '#/inbox/' + x.id; }, function (x) { return when(x.created_at) + ' — ' + String(x.message || '').slice(0, 60); }, '') + '</div>';
