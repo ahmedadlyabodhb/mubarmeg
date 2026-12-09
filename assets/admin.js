@@ -120,6 +120,8 @@
       cmsSave: 'Save this section', cmsSaved: 'Saved. Open the page to see it.', cmsFail: 'That did not save. Try again.',
       cmsOpenPage: 'Open the page', cmsEnglish: 'English', cmsArabic: 'Arabic',
       cmsEdited: 'Edited', cmsNoMap: 'The content list did not load. Reload the page.',
+      demoTag: 'Demo',
+      demoNote: '{n} sample enquiries from the setup are marked Demo and left out of these numbers, the chart and the exports.',
       cmsTabTexts: 'Texts', cmsTabServices: 'Services and prices', cmsTabArticles: 'Articles',
       cmsTabImages: 'Images', cmsTabSections: 'Sections',
       cmsServicesTitle: 'Services and prices', cmsServicesHint: 'The services page reads this list. Leave it empty and the page keeps the four cards it ships with.',
@@ -247,6 +249,8 @@
       cmsSave: 'احفظ القسم ده', cmsSaved: 'اتحفظ. افتح الصفحة تشوفه.', cmsFail: 'متحفظش. جرّب تاني.',
       cmsOpenPage: 'افتح الصفحة', cmsEnglish: 'إنجليزي', cmsArabic: 'عربي',
       cmsEdited: 'متعدّل', cmsNoMap: 'قائمة المحتوى ماجاتش. اعمل ريفريش للصفحة.',
+      demoTag: 'تجريبي',
+      demoNote: '{n} استفسار تجريبي من التجهيز متعلّم «تجريبي» ومش محسوب في الأرقام دي ولا في الشارت ولا في التصدير.',
       cmsTabTexts: 'النصوص', cmsTabServices: 'الخدمات والأسعار', cmsTabArticles: 'المقالات',
       cmsTabImages: 'الصور', cmsTabSections: 'الأقسام',
       cmsServicesTitle: 'الخدمات والأسعار', cmsServicesHint: 'صفحة الخدمات بتقرأ القائمة دي. لو سيبتها فاضية الصفحة بتفضل بالكروت الأربعة بتاعتها.',
@@ -458,13 +462,23 @@
 
   /* ---------- data ---------- */
   var sb = null;
-  var COLS = 'id,created_at,name,phone,email,service,message,lang,path,is_read,status,is_important,is_archived';
-  var CCOLS = 'id,created_at,updated_at,name,email,phone,company,business_type,service,contact_date,status,notes';
-  var RCOLS = 'id,created_at,updated_at,customer_id,message_id,title,service_type,details,budget,currency,delivery_date,status,notes';
-  var PCOLS = 'id,created_at,updated_at,customer_id,request_id,name,service_type,budget,currency,start_date,delivery_date,status,notes';
+  var COLS = 'id,created_at,name,phone,email,service,message,lang,path,is_read,status,is_important,is_archived,is_demo';
+  var CCOLS = 'id,created_at,updated_at,name,email,phone,company,business_type,service,contact_date,status,notes,is_demo';
+  var RCOLS = 'id,created_at,updated_at,customer_id,message_id,title,service_type,details,budget,currency,delivery_date,status,notes,is_demo';
+  var PCOLS = 'id,created_at,updated_at,customer_id,request_id,name,service_type,budget,currency,start_date,delivery_date,status,notes,is_demo';
   var ACOLS = 'id,created_at,entity_type,entity_id,action,detail,actor_email';
 
-  function unreadCount() { return state.rows.filter(function (r) { return !r.is_read; }).length; }
+  function isDemo(row) { return !!(row && row.is_demo === true); }
+
+  function realRows(rows) {
+    return (rows || []).filter(function (r) { return !isDemo(r); });
+  }
+
+  function demoPill(row) {
+    return isDemo(row) ? ' <span class="pill demo-pill">' + esc(COPY.demoTag) + '</span>' : '';
+  }
+
+  function unreadCount() { return state.rows.filter(function (r) { return !r.is_read && !isDemo(r); }).length; }
 
   function paintBadges() {
     var n = unreadCount();
@@ -710,6 +724,7 @@
     out.forEach(function (x) { index[x.key] = x; });
     function bump(rows, field) {
       (rows || []).forEach(function (r) {
+        if (isDemo(r)) return;
         var raw = r[field];
         if (!raw) return;
         var dt = new Date(String(raw).length <= 10 ? String(raw) + 'T00:00:00' : raw);
@@ -780,25 +795,33 @@
 
   /* ---------- dashboard ---------- */
   function statsHtml() {
-    var total = state.rows.length;
+    var realMsgs = realRows(state.rows);
+    var realCusts = realRows(state.customers);
+    var realReqs = realRows(state.requests);
+    var realProjs = realRows(state.projects);
+    var demoN = state.rows.filter(isDemo).length;
+    var total = realMsgs.length;
     var unread = unreadCount();
-    var openReq = state.requests.filter(function (r) { return r.status === 'new' || r.status === 'review' || r.status === 'progress'; }).length;
-    var running = state.projects.filter(function (p) { return p.status === 'review' || p.status === 'progress'; }).length;
-    var collected = state.projects.filter(function (p) { return p.status === 'completed'; })
+    var openReq = realReqs.filter(function (r) { return r.status === 'new' || r.status === 'review' || r.status === 'progress'; }).length;
+    var running = realProjs.filter(function (p) { return p.status === 'review' || p.status === 'progress'; }).length;
+    var collected = realProjs.filter(function (p) { return p.status === 'completed'; })
       .reduce(function (sum, p) { return sum + Number(p.budget || 0); }, 0);
     var cards = [
       { label: COPY.total, value: nf(total), note: COPY.totalNote, ic: 'inbox', href: '#/inbox' },
       { label: COPY.unread, value: nf(unread), note: COPY.unreadNote, ic: 'bell', href: '#/inbox', accent: unread > 0 },
-      { label: COPY.statCustomers, value: nf(state.customers.length), note: COPY.statCustomersNote, ic: 'user', href: '#/customers' },
+      { label: COPY.statCustomers, value: nf(realCusts.length), note: COPY.statCustomersNote, ic: 'user', href: '#/customers' },
       { label: COPY.statOpenRequests, value: nf(openReq), note: COPY.statOpenRequestsNote, ic: 'file', href: '#/requests' },
       { label: COPY.statProjects, value: nf(running), note: COPY.statProjectsNote, ic: 'briefcase', href: '#/projects' },
       { label: COPY.statRevenue, value: money(collected, 'EGP'), note: COPY.statRevenueNote, ic: 'spark', href: '#/reports' }
     ];
+    var note = demoN
+      ? '<p class="demo-note">' + esc(COPY.demoNote.replace('{n}', String(demoN))) + '</p>'
+      : '';
     return '<div class="cards">' + cards.map(function (c) {
       return '<a class="card' + (c.accent ? ' is-accent' : '') + '" href="' + c.href + '"><div class="card-top">' +
         '<span class="card-label">' + esc(c.label) + '</span>' + icon(c.ic) + '</div>' +
         '<span class="card-num">' + esc(c.value) + '</span><span class="card-note">' + esc(c.note) + '</span></a>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + note;
   }
 
   function activityLine(ev) {
@@ -832,7 +855,7 @@
   }
 
   function recentHtml() {
-    var rows = state.rows.slice(0, 5);
+    var rows = realRows(state.rows).slice(0, 5);
     if (!rows.length) {
       return '<div class="state">' + icon('inbox') + '<strong>' + esc(COPY.none) + '</strong><p>' + esc(COPY.noneSub) + '</p></div>';
     }
@@ -892,14 +915,15 @@
 
   function reportData() {
     var b = rangeBounds();
-    var messages = state.rows.filter(function (r) { return inRange(r.created_at, b); });
-    var customers = state.customers.filter(function (c) { return inRange(c.contact_date || c.created_at, b); });
-    var requests = state.requests.filter(function (r) { return inRange(r.created_at, b); });
-    var projects = state.projects.filter(function (p) { return inRange(p.created_at, b); });
+    var messages = realRows(state.rows).filter(function (r) { return inRange(r.created_at, b); });
+    var customers = realRows(state.customers).filter(function (c) { return inRange(c.contact_date || c.created_at, b); });
+    var requests = realRows(state.requests).filter(function (r) { return inRange(r.created_at, b); });
+    var projects = realRows(state.projects).filter(function (p) { return inRange(p.created_at, b); });
     var completed = projects.filter(function (p) { return p.status === 'completed'; });
     var revenue = completed.reduce(function (s, p) { return s + Number(p.budget || 0); }, 0);
     var won = requests.filter(function (r) { return r.status === 'completed'; }).length;
-    return { b: b, messages: messages, customers: customers, requests: requests, projects: projects, completed: completed, revenue: revenue, won: won };
+    var demo = state.rows.filter(function (r) { return isDemo(r) && inRange(r.created_at, b); }).length;
+    return { b: b, messages: messages, customers: customers, requests: requests, projects: projects, completed: completed, revenue: revenue, won: won, demo: demo };
   }
 
   function reportsHtml() {
@@ -946,6 +970,7 @@
           '<td class="num" data-label="' + esc(COPY.fBudget) + '">' + (r.value ? money(r.value, 'EGP') : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>' +
       (!d.requests.length && !d.messages.length ? '<p class="card-note" style="margin-block-start:.8rem">' + esc(COPY.nothingInRange) + '</p>' : '') +
+      (d.demo ? '<p class="demo-note">' + esc(COPY.demoNote.replace('{n}', String(d.demo))) + '</p>' : '') +
       '</section>';
   }
 
@@ -1182,7 +1207,7 @@
           return '<tr data-open="' + esc(r.id) + '" class="' + (r.is_read ? '' : 'is-unread') + '">' +
             '<td class="col-check" data-label=""><input type="checkbox" data-pick="' + esc(r.id) + '"' + (on ? ' checked' : '') + ' aria-label="' + esc(COPY.selected) + '"></td>' +
             '<td class="col-check"><button class="star-btn' + (r.is_important ? ' is-on' : '') + '" type="button" data-star="' + esc(r.id) + '" aria-label="' + esc(COPY.important) + '">' + icon('star') + '</button></td>' +
-            '<td class="name-cell" data-label="' + esc(COPY.colName) + '">' + esc(r.name || '—') + '</td>' +
+            '<td class="name-cell" data-label="' + esc(COPY.colName) + '">' + esc(r.name || '—') + demoPill(r) + '</td>' +
             '<td class="' + (r.email ? '' : 'is-empty') + '" data-label="' + esc(COPY.colEmail) + '" dir="ltr">' + esc(r.email || '—') + '</td>' +
             '<td class="' + (r.phone ? '' : 'is-empty') + '" data-label="' + esc(COPY.colPhone) + '" dir="ltr">' + esc(r.phone || '—') + '</td>' +
             '<td data-label="' + esc(COPY.colDate) + '">' + esc(when(r.created_at)) + '</td>' +
@@ -1234,7 +1259,7 @@
       list.map(function (c) {
         var reqs = requestsOf(c.id).length;
         return '<tr data-rec="customers:' + esc(c.id) + '">' +
-          '<td class="name-cell" data-label="' + esc(COPY.custName) + '">' + esc(c.name || '—') + '</td>' +
+          '<td class="name-cell" data-label="' + esc(COPY.custName) + '">' + esc(c.name || '—') + demoPill(c) + '</td>' +
           '<td data-label="' + esc(COPY.fCompany) + '">' + esc(c.company || '—') + '</td>' +
           '<td data-label="' + esc(COPY.fBusinessType) + '">' + esc(bizLabel(c.business_type)) + '</td>' +
           '<td data-label="' + esc(COPY.custEmail) + '" dir="ltr">' + esc(c.email || '—') + '</td>' +

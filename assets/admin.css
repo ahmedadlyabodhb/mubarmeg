@@ -614,3 +614,8 @@ html[lang="ar"] .cms-field .cms-lang{letter-spacing:0;text-transform:none;font-s
 .cms-thumb{width:80px;height:80px;object-fit:contain;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:.3rem}
 .cms-file{font-size:.78rem;color:var(--muted);max-width:180px}
 .cms-row-tight{padding-block:.5rem;border-block-start:0}
+
+/* ---------- demo rows ---------- */
+.pill.demo-pill{background:rgba(224,165,74,.16);border-color:rgba(224,165,74,.45);color:#E9BC72;font-weight:600}
+.demo-note{margin-block-start:.7rem;font-size:.82rem;color:var(--muted);border-inline-start:2px solid rgba(224,165,74,.55);padding-inline-start:.6rem}
+html[data-theme="light"] .pill.demo-pill{background:rgba(224,165,74,.2);border-color:rgba(196,138,40,.5);color:#835509}
