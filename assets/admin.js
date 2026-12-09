@@ -22,7 +22,8 @@
       load: 'Could not load the messages.', loadRetry: 'Try again',
       deleted: 'Message deleted.', deleteFail: 'That did not delete. Try again.',
       marked: 'Marked as read.', unmarked: 'Marked as unread.', markFail: 'That did not save. Try again.', savedMsg: 'Saved.',
-      titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleSettings: 'Settings',
+      titleDashboard: 'Dashboard', titleInbox: 'Inbox', titleCustomers: 'Customers', titleReports: 'Reports', titleSettings: 'Settings',
+      reportIntro: 'A clear view of the messages and requests received through your site.', reportTotal: 'All messages', report30: 'Last 30 days', reportOpen: 'Open requests', reportDone: 'Completed', reportRejected: 'Rejected', reportStatus: 'Requests by status', reportExport: 'Export CSV', reportNoData: 'There is no data to report yet.', reportExported: 'CSV file prepared.');
       hello: 'Welcome back, Ahmed Adly', helloSub: 'Everything that came in through the site is here.', openInbox: 'Open the inbox',
       total: 'Total messages', unread: 'Unread', handled: 'Handled', requests: 'Service requests', customersMetric: 'Customers', customersMetricNote: 'Unique contacts', progressMetric: 'In progress', progressMetricNote: 'Active requests',
       totalNote: 'Everything received', unreadNote: 'Waiting for you', handledNote: 'Completed or rejected', requestsNote: 'With a service chosen',
@@ -80,7 +81,8 @@
       load: 'الرسايل مجابتش.', loadRetry: 'جرب تاني',
       deleted: 'الرسالة اتمسحت.', deleteFail: 'مش اتمسحت. جرب تاني.',
       marked: 'اتعلمت مقروءة.', unmarked: 'اتعلمت غير مقروءة.', markFail: 'محصلش. جرب تاني.', savedMsg: 'اتحفظ.',
-      titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleSettings: 'الإعدادات',
+      titleDashboard: 'الدشبورد', titleInbox: 'الرسايل', titleCustomers: 'العملاء', titleReports: 'التقارير', titleSettings: 'الإعدادات',
+      reportIntro: 'نظرة واضحة على الرسايل والطلبات اللي وصلت من الموقع.', reportTotal: 'كل الرسايل', report30: 'آخر ٣٠ يوم', reportOpen: 'طلبات مفتوحة', reportDone: 'مكتملة', reportRejected: 'مرفوضة', reportStatus: 'الطلبات حسب الحالة', reportExport: 'تصدير CSV', reportNoData: 'مفيش بيانات للتقرير لسه.', reportExported: 'ملف CSV جاهز للتنزيل.');
       hello: 'أهلاً بيك، احمد عدلي', helloSub: 'كل اللي وصل من الموقع موجود هنا.', openInbox: 'افتح الرسايل',
       total: 'إجمالي الرسايل', unread: 'غير مقروءة', handled: 'اتعاملت', requests: 'طلبات الخدمات', customersMetric: 'العملاء', customersMetricNote: 'عملاء مختلفين', progressMetric: 'قيد التنفيذ', progressMetricNote: 'طلبات شغالة',
       totalNote: 'كل اللي وصل', unreadNote: 'مستنية ردك', handledNote: 'خلصت أو اترفضت', requestsNote: 'فيها خدمة متحددة',
@@ -263,7 +265,7 @@
     if (navBadge) { navBadge.textContent = String(n); navBadge.hidden = n === 0; }
     if (bellDot) bellDot.hidden = n === 0;
     var route = currentRoute();
-    var label = route === 'inbox' ? COPY.titleInbox : route === 'customers' ? COPY.titleCustomers : route === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
+    var label = route === 'inbox' ? COPY.titleInbox : route === 'customers' ? COPY.titleCustomers : route === 'reports' ? COPY.titleReports : route === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
     document.title = (n ? '(' + n + ') ' : '') + label + ' | Mubarmeg';
   }
 
@@ -398,7 +400,7 @@
     var hash = String(location.hash || '').replace(/^#\/?/, '');
     var parts = hash.split('/').filter(Boolean);
     var name = parts[0] || 'dashboard';
-    if (['dashboard', 'inbox', 'customers', 'settings'].indexOf(name) === -1) name = 'dashboard';
+    if (['dashboard', 'inbox', 'customers', 'reports', 'settings'].indexOf(name) === -1) name = 'dashboard';
     state.openId = name === 'inbox' ? (parts[1] || null) : null;
     return name;
   }
@@ -412,7 +414,7 @@
     }
     if (pageTitle) {
       pageTitle.textContent = name === 'inbox' ? COPY.titleInbox : name === 'customers' ? COPY.titleCustomers
-        : name === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
+        : name === 'reports' ? COPY.titleReports : name === 'settings' ? COPY.titleSettings : COPY.titleDashboard;
     }
   }
 
@@ -694,6 +696,72 @@
       }).join('') + '</tbody></table></div></section>';
   }
 
+
+  /* ---------- reports + CSV export ---------- */
+  function reportsHtml() {
+    var now = Date.now();
+    var last30 = state.rows.filter(function (r) {
+      var t = new Date(r.created_at).getTime();
+      return isFinite(t) && t >= now - 30 * 864e5 && t <= now;
+    });
+    var counts = {};
+    STATUS_ORDER.forEach(function (key) { counts[key] = 0; });
+    state.rows.forEach(function (r) { var key = STATUS[r.status] ? r.status : 'new'; counts[key] += 1; });
+    var open = counts.new + counts.review + counts.progress;
+    var max = Math.max(1, state.rows.length);
+    var bars = STATUS_ORDER.map(function (key) {
+      var value = counts[key], width = Math.round(value / max * 100);
+      return '<div class="report-bar-row"><div class="report-bar-label"><span>' + esc(STATUS[key].label) +
+        '</span><strong>' + value + '</strong></div><div class="report-bar-track"><span style="width:' + width + '%"></span></div></div>';
+    }).join('');
+    return '<section class="panel report-head"><div class="panel-head"><div><h3>' + esc(COPY.titleReports) +
+      '</h3><p>' + esc(COPY.reportIntro) + '</p></div><button class="btn btn-primary btn-sm" type="button" data-export>' +
+      esc(COPY.reportExport) + '</button></div></section>' +
+      '<div class="cards report-cards">' +
+      '<article class="card"><span class="card-label">' + esc(COPY.reportTotal) + '</span><span class="card-num">' + state.rows.length + '</span></article>' +
+      '<article class="card"><span class="card-label">' + esc(COPY.report30) + '</span><span class="card-num">' + last30.length + '</span></article>' +
+      '<article class="card"><span class="card-label">' + esc(COPY.reportOpen) + '</span><span class="card-num">' + open + '</span></article>' +
+      '<article class="card"><span class="card-label">' + esc(COPY.reportDone) + '</span><span class="card-num">' + counts.done + '</span></article>' +
+      '<article class="card"><span class="card-label">' + esc(COPY.reportRejected) + '</span><span class="card-num">' + counts.rejected + '</span></article></div>' +
+      '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.reportStatus) + '</h3></div>' +
+      (state.rows.length ? '<div class="report-bars">' + bars + '</div>' : '<div class="state"><p>' + esc(COPY.reportNoData) + '</p></div>') +
+      '</section>';
+  }
+
+  function exportCsv() {
+    if (!state.rows.length) { toast(COPY.reportNoData, false); return; }
+    var columns = [
+      ['created_at', 'Date'], ['name', 'Name'], ['email', 'Email'], ['phone', 'Phone'],
+      ['service', 'Service'], ['status', 'Status'], ['is_read', 'Read'],
+      ['is_important', 'Important'], ['is_archived', 'Archived'], ['lang', 'Language'],
+      ['path', 'Page'], ['message', 'Message']
+    ];
+    function cell(value) {
+      var s = value == null ? '' : String(value);
+      if (/^[=+@\\-\\t\\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    var lines = [columns.map(function (c) { return cell(c[1]); }).join(',')];
+    state.rows.forEach(function (row) {
+      lines.push(columns.map(function (c) {
+        var value = row[c[0]];
+        if (c[0] === 'status') value = STATUS[row.status] ? STATUS[row.status].label : STATUS.new.label;
+        if (c[0] === 'is_read' || c[0] === 'is_important' || c[0] === 'is_archived') value = value ? 'Yes' : 'No';
+        return cell(value);
+      }).join(','));
+    });
+    var blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = 'mubarmeg-messages-' + dayKey(new Date()) + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.parentNode.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast(COPY.reportExported, true);
+  }
+
   /* ---------- settings ---------- */
   function settingsHtml() {
     var user = state.user || {};
@@ -740,6 +808,7 @@
     if (!app || app.hidden) return;
     if (route === 'inbox') view.innerHTML = inboxHtml();
     else if (route === 'customers') view.innerHTML = customersHtml();
+    else if (route === 'reports') view.innerHTML = reportsHtml();
     else if (route === 'settings') view.innerHTML = settingsHtml();
     else view.innerHTML = dashboardHtml();
     bindAvatarFallback();
@@ -867,6 +936,7 @@
     view.addEventListener('click', function (event) {
       var t = event.target;
       if (t.closest('[data-reload]')) { load(); return; }
+      if (t.closest('[data-export]')) { exportCsv(); return; }
       var tab = t.closest('[data-tab]');
       if (tab) { state.tab = tab.getAttribute('data-tab'); render(); return; }
       var star = t.closest('[data-star]');
