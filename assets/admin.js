@@ -119,7 +119,25 @@
       cmsIntro: 'Every text on the public pages, in both languages. Leave a field empty and the page keeps the text it shipped with. Saving writes to Supabase, and the public page picks it up the next time it loads.',
       cmsSave: 'Save this section', cmsSaved: 'Saved. Open the page to see it.', cmsFail: 'That did not save. Try again.',
       cmsOpenPage: 'Open the page', cmsEnglish: 'English', cmsArabic: 'Arabic',
-      cmsEdited: 'Edited', cmsNoMap: 'The content list did not load. Reload the page.'
+      cmsEdited: 'Edited', cmsNoMap: 'The content list did not load. Reload the page.',
+      cmsTabTexts: 'Texts', cmsTabServices: 'Services and prices', cmsTabArticles: 'Articles',
+      cmsTabImages: 'Images', cmsTabSections: 'Sections',
+      cmsServicesTitle: 'Services and prices', cmsServicesHint: 'The services page reads this list. Leave it empty and the page keeps the four cards it ships with.',
+      cmsServicesEmpty: 'No services yet, so the page shows its own list.',
+      cmsArticlesTitle: 'Articles', cmsArticlesHint: 'Published articles replace the list on the insights page. Unpublished ones stay here.',
+      cmsArticlesEmpty: 'No articles yet, so the insights page shows its own three.',
+      cmsImagesTitle: 'Images', cmsImagesHint: 'Upload a replacement or paste a link. Anything left empty keeps the image the site ships with.',
+      cmsSectionsTitle: 'Sections', cmsSectionsHint: 'Switch a section off and it disappears from the public page.',
+      cmsAdd: 'Add', cmsNewItem: 'New item', cmsVisible: 'Visible', cmsPublished: 'Published',
+      cmsUp: 'Move up', cmsDown: 'Move down', cmsRemove: 'Remove',
+      cmsNameEn: 'Name (English)', cmsNameAr: 'Name (Arabic)',
+      cmsDescEn: 'Description (English)', cmsDescAr: 'Description (Arabic)',
+      cmsPriceEn: 'Price (English)', cmsPriceAr: 'Price (Arabic)',
+      cmsTitleEn: 'Title (English)', cmsTitleAr: 'Title (Arabic)',
+      cmsBodyEn: 'Body (English)', cmsBodyAr: 'Body (Arabic)',
+      cmsDate: 'Date (YYYY-MM-DD)', cmsUrl: 'Link',
+      cmsUploading: 'Uploading the image...', cmsUploaded: 'Image uploaded. Save to publish it.',
+      cmsUploadFail: 'The upload did not work. Try a smaller image.',
     },
     ar: {
       off: 'الصفحة دي لسه مش متظبطة. ضيف رابط Supabase والمفتاح العام في assets/supabase-config.js.',
@@ -228,7 +246,25 @@
       cmsIntro: 'كل نص في صفحات الموقع، بالعربي والإنجليزي. سيب الخانة فاضية والنص الأصلي يفضل زي ما هو. الحفظ بيروح على Supabase، والصفحة بتاخده أول ما تتفتح.',
       cmsSave: 'احفظ القسم ده', cmsSaved: 'اتحفظ. افتح الصفحة تشوفه.', cmsFail: 'متحفظش. جرّب تاني.',
       cmsOpenPage: 'افتح الصفحة', cmsEnglish: 'إنجليزي', cmsArabic: 'عربي',
-      cmsEdited: 'متعدّل', cmsNoMap: 'قائمة المحتوى ماجاتش. اعمل ريفريش للصفحة.'
+      cmsEdited: 'متعدّل', cmsNoMap: 'قائمة المحتوى ماجاتش. اعمل ريفريش للصفحة.',
+      cmsTabTexts: 'النصوص', cmsTabServices: 'الخدمات والأسعار', cmsTabArticles: 'المقالات',
+      cmsTabImages: 'الصور', cmsTabSections: 'الأقسام',
+      cmsServicesTitle: 'الخدمات والأسعار', cmsServicesHint: 'صفحة الخدمات بتقرأ القائمة دي. لو سيبتها فاضية الصفحة بتفضل بالكروت الأربعة بتاعتها.',
+      cmsServicesEmpty: 'مفيش خدمات لسه، فالصفحة بتعرض قائمتها الأصلية.',
+      cmsArticlesTitle: 'المقالات', cmsArticlesHint: 'المقالات المنشورة بتحل محل القائمة في صفحة المقالات. غير المنشور يفضل هنا بس.',
+      cmsArticlesEmpty: 'مفيش مقالات لسه، فصفحة المقالات بتعرض التلاتة بتوعها.',
+      cmsImagesTitle: 'الصور', cmsImagesHint: 'ارفع صورة بديلة أو الصق لينك. أي خانة فاضية الصورة الأصلية تفضل زي ما هي.',
+      cmsSectionsTitle: 'الأقسام', cmsSectionsHint: 'اقفل أي قسم وهتلاقيه اختفى من صفحة الموقع.',
+      cmsAdd: 'ضيف', cmsNewItem: 'عنصر جديد', cmsVisible: 'ظاهر', cmsPublished: 'منشور',
+      cmsUp: 'طلّع', cmsDown: 'نزّل', cmsRemove: 'شيل',
+      cmsNameEn: 'الاسم (إنجليزي)', cmsNameAr: 'الاسم (عربي)',
+      cmsDescEn: 'الوصف (إنجليزي)', cmsDescAr: 'الوصف (عربي)',
+      cmsPriceEn: 'السعر (إنجليزي)', cmsPriceAr: 'السعر (عربي)',
+      cmsTitleEn: 'العنوان (إنجليزي)', cmsTitleAr: 'العنوان (عربي)',
+      cmsBodyEn: 'النص (إنجليزي)', cmsBodyAr: 'النص (عربي)',
+      cmsDate: 'التاريخ (سنة-شهر-يوم)', cmsUrl: 'اللينك',
+      cmsUploading: 'بنرفع الصورة...', cmsUploaded: 'الصورة اترفعت. احفظ عشان تظهر.',
+      cmsUploadFail: 'الرفع مشي. جرّب صورة أصغر.',
     }
   }[isAr ? 'ar' : 'en'];
 
@@ -357,7 +393,9 @@
     user: null, newest: null, pollTimer: null, profileName: '',
     range: { from: '', to: '', preset: 'all' },
     seenAt: 0, notifOpen: false, query: '', results: null,
-    cms: {},
+    cms: {}, cmsTab: 'texts', svc: [], arts: [], imgs: [], secs: {},
+    svcLoaded: false, artsLoaded: false, imgsLoaded: false, secsLoaded: false,
+    svcGone: [], artsGone: [],
     busy: false
   };
 
@@ -1310,7 +1348,7 @@
     else if (route === 'customers') view.innerHTML = customersHtml();
     else if (route === 'requests') view.innerHTML = requestsHtml();
     else if (route === 'projects') view.innerHTML = projectsHtml();
-    else if (route === 'content') view.innerHTML = contentHtml();
+    else if (route === 'content') { view.innerHTML = contentHtml(); cmsLoad(state.cmsTab); }
     else if (route === 'reports') view.innerHTML = reportsHtml();
     else if (route === 'settings') view.innerHTML = settingsHtml();
     else view.innerHTML = dashboardHtml();
@@ -1367,6 +1405,28 @@
 
   /* ---------- site content (CMS) ---------- */
   var CMS = window.MUBARMEG_CONTENT_MAP || { groups: [] };
+  var CMS_TABS = ['texts', 'services', 'articles', 'images', 'sections'];
+  var CMS_SECTIONS = [
+    { k: 'home-services', en: 'Home: services', ar: 'الرئيسية: الخدمات' },
+    { k: 'home-audience', en: 'Home: who we work with', ar: 'الرئيسية: بنشتغل مع مين' },
+    { k: 'home-process', en: 'Home: how it works', ar: 'الرئيسية: إزاي بنشتغل' },
+    { k: 'home-why', en: 'Home: why us', ar: 'الرئيسية: ليه إحنا' },
+    { k: 'home-engineering', en: 'Home: engineering', ar: 'الرئيسية: الهندسة' },
+    { k: 'home-tech', en: 'Home: technologies', ar: 'الرئيسية: التقنيات' },
+    { k: 'home-faq', en: 'Home: FAQ', ar: 'الرئيسية: الأسئلة' },
+    { k: 'home-insights', en: 'Home: articles', ar: 'الرئيسية: المقالات' },
+    { k: 'home-cta', en: 'Home: closing call', ar: 'الرئيسية: قسم التواصل' },
+    { k: 'services-list', en: 'Services: the list', ar: 'الخدمات: القائمة' },
+    { k: 'services-price', en: 'Services: pricing', ar: 'الخدمات: التسعير' },
+    { k: 'services-cta', en: 'Services: closing call', ar: 'الخدمات: قسم التواصل' },
+    { k: 'contact-form', en: 'Contact: the form', ar: 'التواصل: الفورم' },
+    { k: 'faq-list', en: 'FAQ: the questions', ar: 'الأسئلة: القائمة' },
+    { k: 'faq-cta', en: 'FAQ: closing call', ar: 'الأسئلة: قسم التواصل' }
+  ];
+  var CMS_IMAGES = [
+    { k: 'logo', en: 'Logo', ar: 'اللوجو' },
+    { k: 'og', en: 'Social preview image', ar: 'صورة المشاركة' }
+  ];
 
   function cmsGroups() { return (CMS && CMS.groups) || []; }
 
@@ -1410,14 +1470,41 @@
       '</label>';
   }
 
+  function cmsTabBar() {
+    var tabs = [
+      ['texts', COPY.cmsTabTexts],
+      ['services', COPY.cmsTabServices],
+      ['articles', COPY.cmsTabArticles],
+      ['images', COPY.cmsTabImages],
+      ['sections', COPY.cmsTabSections]
+    ];
+    var out = '<div class="cms-tabs" role="tablist">';
+    for (var i = 0; i < tabs.length; i++) {
+      out += '<button class="cms-tab' + (state.cmsTab === tabs[i][0] ? ' is-active' : '') + '" type="button"' +
+        ' role="tab" aria-selected="' + (state.cmsTab === tabs[i][0] ? 'true' : 'false') + '"' +
+        ' data-cms-tab="' + tabs[i][0] + '">' + esc(tabs[i][1]) + '</button>';
+    }
+    return out + '</div>';
+  }
+
   function contentHtml() {
+    var intro = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsIntroTitle) + '</h3></div>' +
+      '<p class="hint">' + esc(COPY.cmsIntro) + '</p></section>';
+    var body;
+    if (state.cmsTab === 'services') body = servicesHtml();
+    else if (state.cmsTab === 'articles') body = articlesHtml();
+    else if (state.cmsTab === 'images') body = imagesHtml();
+    else if (state.cmsTab === 'sections') body = sectionsHtml();
+    else body = textsHtml();
+    return '<div class="cms">' + intro + cmsTabBar() + body + '</div>';
+  }
+
+  function textsHtml() {
     var groups = cmsGroups();
     if (!groups.length) {
-      return '<div class="cms"><section class="panel"><div class="panel-head"><h3>' + esc(COPY.titleContent) +
-        '</h3></div><p class="hint">' + esc(COPY.cmsNoMap) + '</p></section></div>';
+      return '<section class="panel"><p class="hint">' + esc(COPY.cmsNoMap) + '</p></section>';
     }
-    var out = '<div class="cms"><section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsIntroTitle) +
-      '</h3></div><p class="hint">' + esc(COPY.cmsIntro) + '</p></section>';
+    var out = '';
     for (var g = 0; g < groups.length; g++) {
       var group = groups[g];
       var page = group.keys.length ? group.keys[0].page : 'index.html';
@@ -1435,7 +1522,269 @@
       out += '<div class="cms-actions"><button class="btn btn-primary btn-sm" type="button" data-cms-save="' +
         esc(group.id) + '">' + esc(COPY.cmsSave) + '</button></div></section>';
     }
-    return out + '</div>';
+    return out;
+  }
+
+  function fieldInput(scope, id, field, lang, value, rows) {
+    var dir = lang === 'ar' ? ' dir="rtl"' : '';
+    if (rows > 1) {
+      return '<textarea class="input" rows="' + rows + '"' + dir + ' data-' + scope + '-id="' + esc(id) + '" data-' + scope + '-field="' +
+        field + '" data-' + scope + '-lang="' + lang + '">' + esc(value == null ? '' : value) + '</textarea>';
+    }
+    return '<input class="input" type="text"' + dir + ' data-' + scope + '-id="' + esc(id) + '" data-' + scope + '-field="' +
+      field + '" data-' + scope + '-lang="' + lang + '" value="' + esc(value == null ? '' : value) + '">';
+  }
+
+  function servicesHtml() {
+    var rows = state.svc || [];
+    var out = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsServicesTitle) + '</h3>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-svc-add>' + esc(COPY.cmsAdd) + '</button></div>' +
+      '<p class="hint">' + esc(COPY.cmsServicesHint) + '</p>';
+    if (!rows.length) out += '<p class="hint">' + esc(COPY.cmsServicesEmpty) + '</p>';
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      out += '<div class="cms-item">' +
+        '<div class="cms-item-head"><b>' + esc((isAr ? row.name_ar : row.name_en) || COPY.cmsNewItem) + '</b>' +
+        '<span class="cms-item-tools">' +
+        '<label class="switch"><input type="checkbox" data-svc-id="' + esc(row._id) + '" data-svc-field="visible"' + (row.visible === false ? '' : ' checked') + '><span>' + esc(COPY.cmsVisible) + '</span></label>' +
+        '<button class="btn btn-icon btn-sm" type="button" data-svc-move="up" data-svc-id="' + esc(row._id) + '" aria-label="' + esc(COPY.cmsUp) + '">↑</button>' +
+        '<button class="btn btn-icon btn-sm" type="button" data-svc-move="down" data-svc-id="' + esc(row._id) + '" aria-label="' + esc(COPY.cmsDown) + '">↓</button>' +
+        '<button class="btn btn-icon btn-sm" type="button" data-svc-del="' + esc(row._id) + '" aria-label="' + esc(COPY.cmsRemove) + '">✕</button>' +
+        '</span></div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsNameEn) + '</span>' + fieldInput('svc', row._id, 'name_en', 'en', row.name_en, 1) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsNameAr) + '</span>' + fieldInput('svc', row._id, 'name_ar', 'ar', row.name_ar, 1) + '</label>' +
+        '</div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsDescEn) + '</span>' + fieldInput('svc', row._id, 'desc_en', 'en', row.desc_en, 2) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsDescAr) + '</span>' + fieldInput('svc', row._id, 'desc_ar', 'ar', row.desc_ar, 2) + '</label>' +
+        '</div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsPriceEn) + '</span>' + fieldInput('svc', row._id, 'price_en', 'en', row.price_en, 1) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsPriceAr) + '</span>' + fieldInput('svc', row._id, 'price_ar', 'ar', row.price_ar, 1) + '</label>' +
+        '</div></div>';
+    }
+    out += '<div class="cms-actions"><button class="btn btn-primary btn-sm" type="button" data-svc-save>' + esc(COPY.cmsSave) + '</button></div></section>';
+    return out;
+  }
+
+  function articlesHtml() {
+    var rows = state.arts || [];
+    var out = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsArticlesTitle) + '</h3>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-art-add>' + esc(COPY.cmsAdd) + '</button></div>' +
+      '<p class="hint">' + esc(COPY.cmsArticlesHint) + '</p>';
+    if (!rows.length) out += '<p class="hint">' + esc(COPY.cmsArticlesEmpty) + '</p>';
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      out += '<div class="cms-item">' +
+        '<div class="cms-item-head"><b>' + esc((isAr ? row.title_ar : row.title_en) || COPY.cmsNewItem) + '</b>' +
+        '<span class="cms-item-tools">' +
+        '<label class="switch"><input type="checkbox" data-art-id="' + esc(row._id) + '" data-art-field="published"' + (row.published ? ' checked' : '') + '><span>' + esc(COPY.cmsPublished) + '</span></label>' +
+        '<button class="btn btn-icon btn-sm" type="button" data-art-del="' + esc(row._id) + '" aria-label="' + esc(COPY.cmsRemove) + '">✕</button>' +
+        '</span></div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsTitleEn) + '</span>' + fieldInput('art', row._id, 'title_en', 'en', row.title_en, 1) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsTitleAr) + '</span>' + fieldInput('art', row._id, 'title_ar', 'ar', row.title_ar, 1) + '</label>' +
+        '</div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsBodyEn) + '</span>' + fieldInput('art', row._id, 'body_en', 'en', row.body_en, 4) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsBodyAr) + '</span>' + fieldInput('art', row._id, 'body_ar', 'ar', row.body_ar, 4) + '</label>' +
+        '</div>' +
+        '<div class="cms-fields">' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsDate) + '</span>' + fieldInput('art', row._id, 'published_on', 'en', row.published_on, 1) + '</label>' +
+        '<label class="cms-field"><span class="cms-lang">' + esc(COPY.cmsUrl) + '</span>' + fieldInput('art', row._id, 'url', 'en', row.url, 1) + '</label>' +
+        '</div></div>';
+    }
+    out += '<div class="cms-actions"><button class="btn btn-primary btn-sm" type="button" data-art-save>' + esc(COPY.cmsSave) + '</button></div></section>';
+    return out;
+  }
+
+  function imagesHtml() {
+    var rows = state.imgs || [];
+    var out = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsImagesTitle) + '</h3></div>' +
+      '<p class="hint">' + esc(COPY.cmsImagesHint) + '</p>';
+    for (var i = 0; i < CMS_IMAGES.length; i++) {
+      var item = CMS_IMAGES[i];
+      var row = null;
+      for (var j = 0; j < rows.length; j++) if (rows[j].key === item.k) row = rows[j];
+      var url = row ? row.url : '';
+      out += '<div class="cms-item"><div class="cms-item-head"><b>' + esc(isAr ? item.ar : item.en) + '</b>' +
+        '<code dir="ltr">' + esc(item.k) + '</code></div>' +
+        '<div class="cms-image-row">' +
+        '<img class="cms-thumb" src="' + esc(url || '/mubarmeg/assets/logo-mark.png') + '" alt="">' +
+        '<input class="input" type="url" dir="ltr" placeholder="https://" data-img-key="' + esc(item.k) + '" value="' + esc(url) + '">' +
+        '<input class="cms-file" type="file" accept="image/*" data-img-upload="' + esc(item.k) + '">' +
+        '</div></div>';
+    }
+    out += '<div class="cms-actions"><button class="btn btn-primary btn-sm" type="button" data-img-save>' + esc(COPY.cmsSave) + '</button></div></section>';
+    return out;
+  }
+
+  function sectionsHtml() {
+    var map = state.secs || {};
+    var out = '<section class="panel"><div class="panel-head"><h3>' + esc(COPY.cmsSectionsTitle) + '</h3></div>' +
+      '<p class="hint">' + esc(COPY.cmsSectionsHint) + '</p>';
+    for (var i = 0; i < CMS_SECTIONS.length; i++) {
+      var item = CMS_SECTIONS[i];
+      var visible = map[item.k] !== false;
+      out += '<div class="cms-row cms-row-tight"><label class="switch">' +
+        '<input type="checkbox" data-sec-key="' + esc(item.k) + '"' + (visible ? ' checked' : '') + '>' +
+        '<span>' + esc(isAr ? item.ar : item.en) + '</span></label></div>';
+    }
+    return out + '</section>';
+  }
+
+  function cmsLoad(kind) {
+    if (!sb) return;
+    if (kind === 'services' && !state.svcLoaded) {
+      sb.from('site_services').select('*').order('sort').then(function (res) {
+        state.svc = pick(res).map(function (row) { row._id = row.id; return row; });
+        state.svcLoaded = true;
+        render();
+      }, function () { toast(COPY.cmsFail, false); });
+    } else if (kind === 'articles' && !state.artsLoaded) {
+      sb.from('site_articles').select('*').order('sort').then(function (res) {
+        state.arts = pick(res).map(function (row) { row._id = row.id; return row; });
+        state.artsLoaded = true;
+        render();
+      }, function () { toast(COPY.cmsFail, false); });
+    } else if (kind === 'images' && !state.imgsLoaded) {
+      sb.from('site_images').select('*').then(function (res) {
+        state.imgs = pick(res);
+        state.imgsLoaded = true;
+        render();
+      }, function () { toast(COPY.cmsFail, false); });
+    } else if (kind === 'sections' && !state.secsLoaded) {
+      sb.from('site_sections').select('*').then(function (res) {
+        var map = {};
+        pick(res).forEach(function (row) { map[row.key] = row.visible !== false; });
+        state.secs = map;
+        state.secsLoaded = true;
+        render();
+      }, function () { toast(COPY.cmsFail, false); });
+    }
+  }
+
+  function saveServices() {
+    var rows = state.svc || [];
+    var jobs = [];
+    var keep = [];
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row._deleted) continue;
+      var payload = {
+        sort: i,
+        visible: row.visible !== false,
+        name_en: row.name_en || '', name_ar: row.name_ar || '',
+        desc_en: row.desc_en || '', desc_ar: row.desc_ar || '',
+        price_en: row.price_en || '', price_ar: row.price_ar || ''
+      };
+      if (row.id) { payload.id = row.id; keep.push(row.id); }
+      jobs.push(payload);
+    }
+    var chain = Promise.resolve();
+    var gone = (state.svcGone || []);
+    if (gone.length) chain = chain.then(function () { return sb.from('site_services').delete().in('id', gone); });
+    chain.then(function () {
+      if (!jobs.length) return { data: [] };
+      return sb.from('site_services').upsert(jobs, { onConflict: 'id' }).select('*');
+    }).then(function (res) {
+      if (res && res.error) { toast(COPY.cmsFail, false); return; }
+      state.svcGone = [];
+      state.svc = pick(res).map(function (row) { row._id = row.id; return row; });
+      toast(COPY.cmsSaved, true);
+      render();
+    }, function () { toast(COPY.cmsFail, false); });
+  }
+
+  function saveArticles() {
+    var rows = state.arts || [];
+    var jobs = [];
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row._deleted) continue;
+      var payload = {
+        sort: i,
+        published: row.published === true,
+        published_on: row.published_on || null,
+        title_en: row.title_en || '', title_ar: row.title_ar || '',
+        body_en: row.body_en || '', body_ar: row.body_ar || '',
+        url: row.url || ''
+      };
+      if (row.id) payload.id = row.id;
+      jobs.push(payload);
+    }
+    var gone = (state.artsGone || []);
+    var chain = Promise.resolve();
+    if (gone.length) chain = chain.then(function () { return sb.from('site_articles').delete().in('id', gone); });
+    chain.then(function () {
+      if (!jobs.length) return { data: [] };
+      return sb.from('site_articles').upsert(jobs, { onConflict: 'id' }).select('*');
+    }).then(function (res) {
+      if (res && res.error) { toast(COPY.cmsFail, false); return; }
+      state.artsGone = [];
+      state.arts = pick(res).map(function (row) { row._id = row.id; return row; });
+      toast(COPY.cmsSaved, true);
+      render();
+    }, function () { toast(COPY.cmsFail, false); });
+  }
+
+  function saveImages() {
+    var rows = [];
+    for (var i = 0; i < CMS_IMAGES.length; i++) {
+      var key = CMS_IMAGES[i].k;
+      var row = null;
+      for (var j = 0; j < (state.imgs || []).length; j++) if (state.imgs[j].key === key) row = state.imgs[j];
+      var url = row && row.url ? row.url : '';
+      if (url) rows.push({ key: key, url: url, alt_en: row.alt_en || '', alt_ar: row.alt_ar || '' });
+    }
+    var chain = Promise.resolve();
+    var keys = CMS_IMAGES.map(function (item) { return item.k; });
+    chain = chain.then(function () {
+      var empty = keys.filter(function (key) {
+        var found = rows.some(function (row) { return row.key === key; });
+        return !found;
+      });
+      if (!empty.length) return { data: [] };
+      return sb.from('site_images').delete().in('key', empty);
+    });
+    chain.then(function () {
+      if (!rows.length) return { data: [] };
+      return sb.from('site_images').upsert(rows, { onConflict: 'key' }).select('*');
+    }).then(function (res) {
+      if (res && res.error) { toast(COPY.cmsFail, false); return; }
+      state.imgs = rows;
+      toast(COPY.cmsSaved, true);
+      render();
+    }, function () { toast(COPY.cmsFail, false); });
+  }
+
+  function uploadImage(key, file) {
+    if (!sb || !file) return;
+    var ext = (file.name.split('.').pop() || 'png').toLowerCase();
+    var path = key + '-' + Date.now() + '.' + ext;
+    toast(COPY.cmsUploading, true);
+    sb.storage.from('site').upload(path, file, { upsert: true }).then(function (res) {
+      if (res && res.error) { toast(COPY.cmsUploadFail, false); return; }
+      var pub = sb.storage.from('site').getPublicUrl(path);
+      var url = pub && pub.data ? pub.data.publicUrl : '';
+      var rows = state.imgs || [];
+      var found = false;
+      for (var i = 0; i < rows.length; i++) if (rows[i].key === key) { rows[i].url = url; found = true; }
+      if (!found) rows.push({ key: key, url: url, alt_en: '', alt_ar: '' });
+      state.imgs = rows;
+      toast(COPY.cmsUploaded, true);
+      render();
+    }, function () { toast(COPY.cmsUploadFail, false); });
+  }
+
+  function saveSection(key, visible) {
+    if (!sb) return;
+    sb.from('site_sections').upsert([{ key: key, visible: visible }], { onConflict: 'key' }).then(function (res) {
+      if (res && res.error) { toast(COPY.cmsFail, false); return; }
+      state.secs[key] = visible;
+      toast(COPY.cmsSaved, true);
+    }, function () { toast(COPY.cmsFail, false); });
   }
 
   /* Empty or back-to-the-original fields delete their row, so the page falls
@@ -1474,6 +1823,71 @@
         render();
       });
     }, function () { toast(COPY.cmsFail, false); });
+  }
+
+
+  function cmsRowById(list, id) {
+    for (var i = 0; i < list.length; i++) if (String(list[i]._id) === String(id)) return list[i];
+    return null;
+  }
+
+  function setSvcField(t) {
+    var row = cmsRowById(state.svc || [], t.getAttribute('data-svc-id'));
+    if (!row) return;
+    var field = t.getAttribute('data-svc-field');
+    row[field] = t.type === 'checkbox' ? t.checked : t.value;
+  }
+
+  function setArtField(t) {
+    var row = cmsRowById(state.arts || [], t.getAttribute('data-art-id'));
+    if (!row) return;
+    var field = t.getAttribute('data-art-field');
+    row[field] = t.type === 'checkbox' ? t.checked : t.value;
+  }
+
+  function setImgUrl(t) {
+    var key = t.getAttribute('data-img-key');
+    var rows = state.imgs || [];
+    var row = null;
+    for (var i = 0; i < rows.length; i++) if (rows[i].key === key) row = rows[i];
+    if (!row) { row = { key: key, url: '' }; rows.push(row); }
+    row.url = t.value;
+    state.imgs = rows;
+  }
+
+  function removeSvc(id) {
+    var rows = state.svc || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i]._id) !== String(id)) continue;
+      if (rows[i].id) { state.svcGone = state.svcGone || []; state.svcGone.push(rows[i].id); }
+      rows.splice(i, 1);
+      break;
+    }
+    render();
+  }
+
+  function moveSvc(id, dir) {
+    var rows = state.svc || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i]._id) !== String(id)) continue;
+      var to = dir === 'up' ? i - 1 : i + 1;
+      if (to < 0 || to >= rows.length) return;
+      var moved = rows.splice(i, 1)[0];
+      rows.splice(to, 0, moved);
+      break;
+    }
+    render();
+  }
+
+  function removeArt(id) {
+    var rows = state.arts || [];
+    for (var i = 0; i < rows.length; i++) {
+      if (String(rows[i]._id) !== String(id)) continue;
+      if (rows[i].id) { state.artsGone = state.artsGone || []; state.artsGone.push(rows[i].id); }
+      rows.splice(i, 1);
+      break;
+    }
+    render();
   }
 
   /* ---------- message drawer ---------- */
@@ -1908,6 +2322,19 @@
       if (t.closest('[data-save-name]')) { saveName(); return; }
       if (t.closest('[data-save-email]')) { saveEmail(); return; }
       if (t.closest('[data-save-pass]')) { savePassword(); return; }
+      var cmsTab = t.closest('[data-cms-tab]');
+      if (cmsTab) { state.cmsTab = cmsTab.getAttribute('data-cms-tab'); render(); cmsLoad(state.cmsTab); return; }
+      if (t.closest('[data-svc-add]')) { state.svc = state.svc || []; state.svc.push({ _id: 'new-' + Date.now(), visible: true }); render(); return; }
+      var svcDel = t.closest('[data-svc-del]');
+      if (svcDel) { removeSvc(svcDel.getAttribute('data-svc-del')); return; }
+      var svcMove = t.closest('[data-svc-move]');
+      if (svcMove) { moveSvc(svcMove.getAttribute('data-svc-id'), svcMove.getAttribute('data-svc-move')); return; }
+      if (t.closest('[data-svc-save]')) { saveServices(); return; }
+      if (t.closest('[data-art-add]')) { state.arts = state.arts || []; state.arts.push({ _id: 'new-' + Date.now(), published: false }); render(); return; }
+      var artDel = t.closest('[data-art-del]');
+      if (artDel) { removeArt(artDel.getAttribute('data-art-del')); return; }
+      if (t.closest('[data-art-save]')) { saveArticles(); return; }
+      if (t.closest('[data-img-save]')) { saveImages(); return; }
       var cmsSave = t.closest('[data-cms-save]');
       if (cmsSave) { saveCms(cmsSave.getAttribute('data-cms-save')); return; }
       var open = t.closest('[data-open]');
@@ -1916,6 +2343,9 @@
 
     view.addEventListener('input', function (event) {
       var t = event.target;
+      if (t.matches('[data-svc-id][data-svc-field]')) { setSvcField(t); return; }
+      if (t.matches('[data-art-id][data-art-field]')) { setArtField(t); return; }
+      if (t.matches('[data-img-key]')) { setImgUrl(t); return; }
       if (t.matches('[data-cms-key]')) {
         var ckey = t.getAttribute('data-cms-key');
         var clang = t.getAttribute('data-cms-lang');
@@ -1952,6 +2382,10 @@
         updateRows(ids, { status: val }, 'status', null, COPY.savedMsg);
         return;
       }
+      if (t.matches('[data-svc-id][data-svc-field]')) { setSvcField(t); return; }
+      if (t.matches('[data-art-id][data-art-field]')) { setArtField(t); return; }
+      if (t.matches('[data-sec-key]')) { saveSection(t.getAttribute('data-sec-key'), t.checked); return; }
+      if (t.matches('[data-img-upload]')) { uploadImage(t.getAttribute('data-img-upload'), t.files && t.files[0]); return; }
       if (t.matches('[data-notify]')) {
         setNotify(t.checked);
       }
