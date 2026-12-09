@@ -186,6 +186,7 @@ html[lang="ar"] .gate-form label{text-transform:none;letter-spacing:0;font-size:
 .topbar h1{font-size:1.15rem;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar-right{display:flex;align-items:center;gap:.6rem}
 .burger{display:none}
+.only-mobile{display:none}
 .bell{position:relative}
 .bell-dot{
   position:absolute;top:8px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;
@@ -377,7 +378,17 @@ html[lang="ar"] .msg-label{text-transform:none;letter-spacing:0;font-size:.85rem
 }
 @media (max-width:720px){
   .who-text{display:none}
+  .topbar{gap:.5rem;padding-inline:.7rem}
+  .topbar-right{gap:.3rem}
   .topbar h1{font-size:1rem}
+  .signout .lbl{display:none}
+  .signout .only-mobile{display:inline-block}
+  .signout{padding-inline:.45rem}
+  .topbar .btn-sm{padding-inline:.55rem}
+  table.mail td.col-check{display:inline-flex;align-items:center;width:auto;padding-block:.15rem}
+  table.mail td.col-check:first-child{padding-inline-start:.9rem}
+  table.mail td.is-empty{display:none}
+  table.mail td.name-cell{padding-block-start:.2rem}
   table.mail thead{display:none}
   table.mail,table.mail tbody,table.mail tr,table.mail td{display:block;width:100%}
   table.mail tr{border-block-end:1px solid var(--line);padding:.35rem 0}

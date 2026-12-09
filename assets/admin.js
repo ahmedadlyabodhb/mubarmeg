@@ -1127,8 +1127,8 @@
             '<td class="col-check" data-label=""><input type="checkbox" data-pick="' + esc(r.id) + '"' + (on ? ' checked' : '') + ' aria-label="' + esc(COPY.selected) + '"></td>' +
             '<td class="col-check"><button class="star-btn' + (r.is_important ? ' is-on' : '') + '" type="button" data-star="' + esc(r.id) + '" aria-label="' + esc(COPY.important) + '">' + icon('star') + '</button></td>' +
             '<td class="name-cell" data-label="' + esc(COPY.colName) + '">' + esc(r.name || '—') + '</td>' +
-            '<td data-label="' + esc(COPY.colEmail) + '" dir="ltr">' + esc(r.email || '—') + '</td>' +
-            '<td data-label="' + esc(COPY.colPhone) + '" dir="ltr">' + esc(r.phone || '—') + '</td>' +
+            '<td class="' + (r.email ? '' : 'is-empty') + '" data-label="' + esc(COPY.colEmail) + '" dir="ltr">' + esc(r.email || '—') + '</td>' +
+            '<td class="' + (r.phone ? '' : 'is-empty') + '" data-label="' + esc(COPY.colPhone) + '" dir="ltr">' + esc(r.phone || '—') + '</td>' +
             '<td data-label="' + esc(COPY.colDate) + '">' + esc(when(r.created_at)) + '</td>' +
             '<td data-label="' + esc(COPY.colStatus) + '">' + statusPill(r) + '</td>' +
             '<td class="msg-cell" data-label="' + esc(COPY.colMessage) + '">' + esc(r.message || '') + '</td></tr>';
